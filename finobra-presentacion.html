@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinObra — Presentación 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void:    #020C1B;
+  --blue:    #001F3F;
+  --mid:     #0A1628;
+  --surface: #081220;
+  --cream:   #F7F4EF;
+  --muted:   #6B7C93;
+  --dim:     #3A4A60;
+  --orange:  #FF6B00;
+  --gold:    #C9933A;
+  --green:   #00FF66;
+  --red:     #FF3B30;
+  --border:  #1A3050;
+  --border2: #2A4A70;
+  --serif:   'Cormorant Garamond', Georgia, serif;
+  --sans:    'Inter Tight', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--void);
+  color: var(--cream);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+/* PROGRESS */
+#progress {
+  position: fixed; top: 0; left: 0;
+  height: 2px; width: 0;
+  background: linear-gradient(90deg, var(--orange), var(--gold));
+  z-index: 2000;
+  transition: width 0.1s;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 2px; left: 0; right: 0;
+  z-index: 1000;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 3rem;
+  background: rgba(2,12,27,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-wordmark {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: -0.01em;
+}
+
+.nav-wordmark span { color: var(--orange); }
+
+.nav-items {
+  display: flex; gap: 2rem; list-style: none;
+}
+
+.nav-items a {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-items a:hover { color: var(--cream); }
+
+.nav-cta {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--void);
+  background: var(--orange);
+  padding: 0.5rem 1.25rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--gold); }
+
+/* SECTIONS */
+section {
+  position: relative;
+  border-bottom: 1px solid var(--border);
+}
+
+.s-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--orange);
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2rem;
+}
+.s-label::after {
+  content: '';
+  flex: 1; max-width: 80px;
+  height: 1px; background: var(--border2);
+}
+
+/* ── 01 COVER ── */
+#cover {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.cover-left {
+  background: var(--void);
+  padding: 10rem 4rem 6rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.cover-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+
+.cover-title {
+  font-family: var(--serif);
+  font-size: clamp(5rem, 8vw, 8rem);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
+  color: var(--cream);
+  margin-bottom: 1rem;
+}
+
+.cover-title .accent { color: var(--orange); }
+
+.cover-tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--muted);
+  margin-bottom: 3.5rem;
+  line-height: 1.3;
+}
+
+.cover-badges {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  margin-bottom: 4rem;
+}
+
+.badge {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+}
+.badge.active { border-color: var(--orange); color: var(--orange); }
+
+.cover-scroll {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--dim);
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 1rem;
+}
+
+.arrow-anim {
+  display: inline-block;
+  animation: arrowBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes arrowBounce {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+
+.cover-right {
+  background: var(--mid);
+  border-left: 1px solid var(--border2);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-right::before {
+  content: 'FINOBRA';
+  position: absolute;
+  top: -0.15em; right: -0.1em;
+  font-family: var(--serif);
+  font-size: 18vw;
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.cover-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border2);
+  border: 1px solid var(--border2);
+  position: relative;
+  z-index: 2;
+}
+
+.cover-kpi {
+  background: var(--surface);
+  padding: 1.75rem;
+}
+
+.kpi-val {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.kpi-val.orange { color: var(--orange); }
+.kpi-val.gold { color: var(--gold); }
+.kpi-val.green { color: var(--green); }
+.kpi-val.cream { color: var(--cream); }
+
+.kpi-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ── 02 PROBLEMA ── */
+#problema {
+  padding: 9rem 4rem;
+  background: var(--mid);
+}
+
+.prob-grid {
+  display: grid;
+  grid-template-columns: 5fr 4fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.prob-title {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 0.93;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-bottom: 2.5rem;
+}
+
+.prob-title em { font-style: italic; color: var(--red); }
+
+.prob-body {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 520px;
+  margin-bottom: 3rem;
+}
+
+.prob-body strong { color: var(--cream); font-weight: 600; }
+
+.prob-quote {
+  border-left: 3px solid var(--orange);
+  padding: 1.5rem 2rem;
+  background: rgba(255,107,0,0.05);
+  margin-top: 2rem;
+}
+
+.prob-quote-text {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cream);
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+}
+
+.prob-quote-src {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.prob-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border2);
+}
+
+.prob-stat {
+  padding: 2rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+.prob-stat:last-child { border-bottom: none; }
+.prob-stat:hover { background: rgba(255,107,0,0.04); }
+
+.prob-stat-n {
+  font-family: var(--mono);
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--red);
+  display: block;
+  margin-bottom: 0.4rem;
+  line-height: 1;
+}
+
+.prob-stat-n.warn { color: var(--orange); }
+
+.prob-stat-d {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* ── 03 SOLUCIÓN ── */
+#solucion {
+  padding: 9rem 4rem;
+  background: var(--void);
+}
+
+.sol-hero {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto 6rem;
+}
+
+.sol-title {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+
+.sol-title em { font-style: italic; color: var(--green); }
+
+.sol-sub {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.sol-flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border2);
+}
+
+.sol-step {
+  padding: 3rem 2rem;
+  border-right: 1px solid var(--border2);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.sol-step.visible { opacity: 1; transform: none; }
+.sol-step:last-child { border-right: none; }
+
+.sol-step::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+}
+
+.sol-step:nth-child(1)::before { background: var(--blue); }
+.sol-step:nth-child(2)::before { background: var(--gold); }
+.sol-step:nth-child(3)::before { background: var(--orange); }
+.sol-step:nth-child(4)::before { background: var(--green); }
+
+.sol-arrow {
+  position: absolute;
+  right: -12px; top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--border2);
+  z-index: 1;
+}
+
+.sol-step-num {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.sol-step-icon {
+  font-family: var(--mono);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.sol-step:nth-child(1) .sol-step-icon { color: var(--dim); }
+.sol-step:nth-child(2) .sol-step-icon { color: var(--gold); }
+.sol-step:nth-child(3) .sol-step-icon { color: var(--orange); }
+.sol-step:nth-child(4) .sol-step-icon { color: var(--green); }
+
+.sol-step-title {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.75rem;
+}
+
+.sol-step-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── 04 PLATAFORMA ── */
+#plataforma {
+  padding: 9rem 4rem;
+  background: var(--mid);
+}
+
+.plat-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 5rem;
+  max-width: 700px;
+}
+
+.plat-heading em { font-style: italic; color: var(--gold); }
+
+.plat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.plat-card {
+  border: 1px solid var(--border2);
+  padding: 2.5rem;
+  position: relative;
+  transition: border-color 0.3s, background 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s, border-color 0.3s;
+}
+
+.plat-card.visible { opacity: 1; transform: none; }
+.plat-card:hover { border-color: var(--gold); background: rgba(201,147,58,0.03); }
+
+.plat-card-tag {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid currentColor;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.plat-card-tag.bio { color: var(--blue); border-color: var(--border2); color: var(--muted); }
+.plat-card-tag.comp { color: var(--gold); }
+.plat-card-tag.pay { color: var(--orange); }
+.plat-card-tag.fin { color: var(--green); }
+.plat-card-tag.edge { color: var(--muted); }
+.plat-card-tag.ai { color: var(--cream); border-color: var(--dim); }
+
+.plat-card-title {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.plat-card-desc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.plat-specs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.plat-specs li {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.plat-specs li::before {
+  content: '›';
+  color: var(--orange);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* ── 05 ARQUITECTURA ── */
+#arquitectura {
+  padding: 9rem 4rem;
+  background: var(--void);
+}
+
+.arch-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 4rem;
+  max-width: 700px;
+}
+
+.arch-heading em { font-style: italic; color: var(--gold); }
+
+.arch-diagram {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border2);
+  font-family: var(--mono);
+}
+
+.arch-layer {
+  background: var(--surface);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+
+.arch-layer:last-child { border-bottom: none; }
+.arch-layer:hover { background: var(--mid); }
+
+.arch-layer-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  width: 120px;
+  flex-shrink: 0;
+}
+
+.arch-layer-content {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.arch-chip {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--border2);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--cream);
+  transition: border-color 0.2s, color 0.2s;
+  cursor: default;
+}
+
+.arch-chip:hover { border-color: var(--orange); color: var(--orange); }
+
+.arch-chip.supervisor { border-color: var(--orange); color: var(--orange); font-weight: 700; }
+.arch-chip.gemini { border-color: #4285F4; color: #4285F4; }
+.arch-chip.claude { border-color: var(--gold); color: var(--gold); }
+.arch-chip.edge { border-color: var(--green); color: var(--green); }
+.arch-chip.db { border-color: var(--dim); color: var(--muted); }
+.arch-chip.hw { border-color: var(--muted); color: var(--muted); }
+
+.arch-connector {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 2rem;
+  background: var(--void);
+  gap: 1rem;
+}
+
+.arch-connector-line {
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--border2) 0, var(--border2) 4px, transparent 4px, transparent 8px);
+}
+
+.arch-connector-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+/* ── 06 MODELO ── */
+#modelo {
+  padding: 9rem 4rem;
+  background: var(--mid);
+}
+
+.modelo-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 4rem;
+}
+
+.modelo-heading em { font-style: italic; color: var(--green); }
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border2);
+}
+
+.pricing-tier {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid var(--border2);
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.pricing-tier.visible { opacity: 1; transform: none; }
+.pricing-tier:last-child { border-right: none; }
+.pricing-tier.featured { background: rgba(255,107,0,0.05); }
+
+.pricing-tier.featured::before {
+  content: 'PRINCIPAL';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  background: var(--orange);
+  color: var(--void);
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.35rem;
+}
+
+.pricing-who {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.pricing-tier.featured .pricing-who { margin-top: 1.5rem; }
+
+.pricing-title {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.pricing-price {
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.pricing-price.free { color: var(--muted); }
+.pricing-price.paid { color: var(--orange); }
+.pricing-price.fintech { color: var(--green); }
+
+.pricing-freq {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+}
+
+.pricing-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pricing-items li {
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  line-height: 1.4;
+}
+
+.pricing-items li::before {
+  content: '✓';
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 0.1em;
+}
+
+.hardware-banner {
+  margin-top: 3rem;
+  border: 1px solid var(--border2);
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+}
+
+.hw-title {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.hw-name {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.hw-specs {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  line-height: 1.8;
+  text-align: right;
+}
+
+/* ── 07 ROADMAP ── */
+#roadmap {
+  padding: 9rem 4rem;
+  background: var(--void);
+}
+
+.road-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 5rem;
+}
+
+.road-heading em { font-style: italic; color: var(--orange); }
+
+.road-phases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border2);
+}
+
+.road-phase {
+  padding: 3rem 2rem;
+  border-right: 1px solid var(--border2);
+  position: relative;
+  opacity: 0;
+  transform: translateX(-15px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.road-phase.visible { opacity: 1; transform: none; }
+.road-phase:last-child { border-right: none; }
+
+.road-phase-bar {
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 3px;
+}
+
+.road-phase:nth-child(1) .road-phase-bar { background: var(--dim); width: 100%; }
+.road-phase:nth-child(2) .road-phase-bar { background: var(--gold); width: 80%; }
+.road-phase:nth-child(3) .road-phase-bar { background: var(--orange); width: 50%; }
+.road-phase:nth-child(4) .road-phase-bar { background: var(--green); width: 25%; }
+
+.road-num {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.road-title {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
+.road-duration {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--orange);
+  margin-bottom: 2rem;
+}
+
+.road-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.road-items li {
+  font-size: 0.75rem;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.road-items li::before {
+  content: '—';
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--border2);
+  flex-shrink: 0;
+}
+
+.road-status {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.status-active { color: var(--green); }
+.status-next { color: var(--orange); }
+.status-future { color: var(--dim); }
+
+/* ── 08 PILOTO ── */
+#piloto {
+  padding: 9rem 4rem;
+  background: var(--mid);
+}
+
+.piloto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.piloto-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4.5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.0;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+
+.piloto-heading em { font-style: italic; color: var(--gold); }
+
+.piloto-body {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+}
+
+.piloto-body strong { color: var(--cream); font-weight: 600; }
+
+.piloto-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--border2);
+}
+
+.piloto-spec {
+  padding: 1.5rem;
+  border-right: 1px solid var(--border2);
+  border-bottom: 1px solid var(--border2);
+}
+
+.piloto-spec:nth-child(2n) { border-right: none; }
+.piloto-spec:nth-last-child(-n+2) { border-bottom: none; }
+
+.piloto-spec-val {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cream);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.piloto-spec-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.requirements-box {
+  border: 1px solid var(--border2);
+}
+
+.req-header {
+  padding: 1.25rem 1.75rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border2);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+.req-list {
+  list-style: none;
+}
+
+.req-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.75rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+
+.req-item:last-child { border-bottom: none; }
+.req-item:hover { background: rgba(0,255,102,0.03); }
+
+.req-dot {
+  width: 8px; height: 8px;
+  flex-shrink: 0;
+  background: var(--green);
+}
+
+.req-text {
+  font-size: 0.78rem;
+  color: var(--cream);
+  flex: 1;
+}
+
+.req-tag {
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── 09 CTA ── */
+#cta {
+  padding: 9rem 4rem;
+  background: var(--void);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+#cta::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,107,0,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.cta-title {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 6vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+
+.cta-title em { font-style: italic; color: var(--orange); }
+
+.cta-sub {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto 4rem;
+  line-height: 1.65;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 5rem;
+}
+
+.btn-primary {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 1.1rem 2.75rem;
+  background: var(--orange);
+  color: var(--void);
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+
+.btn-secondary {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 1.1rem 2.75rem;
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-secondary:hover { border-color: var(--cream); }
+
+.cta-meta {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.cta-meta-item {
+  text-align: left;
+}
+
+.cta-meta-val {
+  font-family: var(--mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cream);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.cta-meta-label {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* FOOTER */
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border2);
+  padding: 3rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: end;
+}
+
+.footer-word {
+  font-family: var(--serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+.footer-word span { color: var(--orange); }
+
+.footer-info {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  line-height: 2;
+  text-align: right;
+  letter-spacing: 0.05em;
+}
+
+.footer-info strong { color: var(--cream); }
+
+/* ANIMATIONS */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.d1 { transition-delay: 0.1s; }
+.fade-up.d2 { transition-delay: 0.2s; }
+.fade-up.d3 { transition-delay: 0.35s; }
+.fade-up.d4 { transition-delay: 0.5s; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--border2); }
+::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-items { display: none; }
+  #cover { grid-template-columns: 1fr; }
+  .cover-right { min-height: 50vh; }
+  .cover-kpis { grid-template-columns: 1fr 1fr; }
+  section { padding: 5rem 1.5rem; }
+  .prob-grid, .piloto-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .sol-flow, .plat-grid { grid-template-columns: 1fr; }
+  .sol-step { border-right: none; border-bottom: 1px solid var(--border2); }
+  .sol-step:last-child { border-bottom: none; }
+  .pricing-grid, .road-phases { grid-template-columns: 1fr 1fr; }
+  .road-phase { border-right: none; border-bottom: 1px solid var(--border2); }
+  .road-phase:nth-child(even) { border-right: none; }
+  footer { grid-template-columns: 1fr; }
+  .footer-info { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-wordmark">Fin<span>Obra</span></div>
+  <ul class="nav-items">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#solucion">Solución</a></li>
+    <li><a href="#plataforma">Plataforma</a></li>
+    <li><a href="#arquitectura">Tech</a></li>
+    <li><a href="#modelo">Modelo</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#cta">Piloto</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Solicitar piloto →</button>
+</nav>
+
+<!-- COVER -->
+<section id="cover">
+  <div class="cover-left">
+    <div class="cover-eyebrow">Infraestructura de control perimetral & fintech</div>
+    <h1 class="cover-title">Fin<span class="accent">Obra</span></h1>
+    <p class="cover-tagline">De la huella al crédito,<br>sin papel.</p>
+    <div class="cover-badges">
+      <span class="badge active">Biometría offline</span>
+      <span class="badge active">REPSE / SIROC</span>
+      <span class="badge active">Nómina CFDI</span>
+      <span class="badge">Nano-crédito</span>
+      <span class="badge">Edge AI</span>
+    </div>
+    <div class="cover-scroll">
+      Desplaza para explorar <span class="arrow-anim">→</span>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="cover-kpis">
+      <div class="cover-kpi">
+        <div class="kpi-val orange" data-count="40" data-prefix="$" data-suffix="K">—</div>
+        <div class="kpi-label">MXN/semana recuperados por obra</div>
+      </div>
+      <div class="cover-kpi">
+        <div class="kpi-val green" data-count="98.2" data-suffix="%">—</div>
+        <div class="kpi-label">Tasa de sincronización edge</div>
+      </div>
+      <div class="cover-kpi">
+        <div class="kpi-val gold" data-count="1000" data-suffix="+">—</div>
+        <div class="kpi-label">Clientes meta en 18 meses</div>
+      </div>
+      <div class="cover-kpi">
+        <div class="kpi-val cream" data-count="0">—</div>
+        <div class="kpi-label">Competidores con solución completa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div style="padding:9rem 4rem;">
+    <div class="s-label"><span>01</span> El problema</div>
+    <div class="prob-grid">
+      <div>
+        <h2 class="prob-title fade-up">La obra que<br>no se puede<br><em>ver.</em></h2>
+        <p class="prob-body fade-up d1">Cada semana, las constructoras mexicanas pierden <strong>$40,000 MXN promedio</strong> por trabajadores fantasma — personas registradas en nómina que no asistieron, o asistencias marcadas para turnos que no existieron.</p>
+        <p class="prob-body fade-up d2">Pero el dolor mayor es <strong>invisible</strong>: el Contratista General que contrata un subcontratista sin REPSE vigente responde <strong>solidariamente</strong> ante el IMSS, SAT e INFONAVIT. Multas de hasta $2.5M MXN sin aviso previo.</p>
+        <div class="prob-quote fade-up d3">
+          <div class="prob-quote-text">"Nunca supimos que el subcontratista perdió su REPSE. La multa llegó 8 meses después."</div>
+          <div class="prob-quote-src">Testimonio · Constructor Nuevo León · 2025</div>
+        </div>
+      </div>
+      <div class="fade-up d2">
+        <div class="prob-stats">
+          <div class="prob-stat">
+            <span class="prob-stat-n" data-count="40000" data-prefix="$">—</span>
+            <div class="prob-stat-d">MXN perdidos por semana en promedio por fraude de asistencia en una obra mediana</div>
+          </div>
+          <div class="prob-stat">
+            <span class="prob-stat-n warn" data-count="2.5" data-prefix="$" data-suffix="M MXN">—</span>
+            <div class="prob-stat-d">Multa máxima por responsabilidad solidaria ante IMSS/SAT por subcontratistas sin REPSE</div>
+          </div>
+          <div class="prob-stat">
+            <span class="prob-stat-n warn" data-count="18" data-suffix=" hrs">—</span>
+            <div class="prob-stat-d">Horas por mes dedicadas a trámites manuales de IMSS, SIROC y SAT por cada obra</div>
+          </div>
+          <div class="prob-stat">
+            <span class="prob-stat-n" data-count="0">—</span>
+            <div class="prob-stat-d">Plataformas existentes que conecten biometría + cumplimiento + nómina + crédito en una sola solución</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIÓN -->
+<section id="solucion">
+  <div style="padding:9rem 4rem;">
+    <div class="s-label"><span>02</span> La solución</div>
+    <div class="sol-hero fade-up">
+      <h2 class="sol-title">Un ciclo<br><em>completo.</em></h2>
+      <p class="sol-sub">FinObra es la primera plataforma end-to-end para el sector construcción mexicano. Cierra el loop desde la biometría hasta el crédito, funcionando sin internet.</p>
+    </div>
+    <div class="sol-flow">
+      <div class="sol-step">
+        <div class="sol-arrow">›</div>
+        <div class="sol-step-num">Paso 01</div>
+        <div class="sol-step-icon">[BIO]</div>
+        <div class="sol-step-title">Asistencia biométrica</div>
+        <div class="sol-step-desc">ZKTeco SpeedFace V5L captura facial + huella. Funciona offline con Raspberry Pi 5 + Coral TPU. Sin internet, sin excusas.</div>
+      </div>
+      <div class="sol-step">
+        <div class="sol-arrow">›</div>
+        <div class="sol-step-num">Paso 02</div>
+        <div class="sol-step-icon">[COMP]</div>
+        <div class="sol-step-title">Cumplimiento automático</div>
+        <div class="sol-step-desc">Agentes de IA verifican REPSE, SIROC, IMSS, SAT y INFONAVIT en tiempo real. Semáforo verde = pago autorizado.</div>
+      </div>
+      <div class="sol-step">
+        <div class="sol-arrow">›</div>
+        <div class="sol-step-num">Paso 03</div>
+        <div class="sol-step-icon">[NOM]</div>
+        <div class="sol-step-title">Nómina auto-generada</div>
+        <div class="sol-step-desc">Cada jueves 10 AM, la pre-nómina se genera con horas biométricas validadas. CFDI timbrado en SAT automáticamente.</div>
+      </div>
+      <div class="sol-step">
+        <div class="sol-step-num">Paso 04</div>
+        <div class="sol-step-icon">[FIN]</div>
+        <div class="sol-step-title">Nano-crédito</div>
+        <div class="sol-step-desc">El historial biométrico validado se convierte en colateral. $3K-$15K MXN a 1.5-2.5% spread. Sin banco, sin historial previo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATAFORMA -->
+<section id="plataforma">
+  <div style="padding:9rem 4rem;">
+    <div class="s-label"><span>03</span> La plataforma</div>
+    <h2 class="plat-heading fade-up">Seis módulos.<br><em>Un ecosistema.</em></h2>
+    <div class="plat-grid">
+      <div class="plat-card">
+        <div class="plat-card-tag bio">Biometría</div>
+        <div class="plat-card-title">Control de asistencia</div>
+        <div class="plat-card-desc">Verificación facial + huella dactilar anti-spoofing. Opera sin conectividad con procesamiento local en Coral TPU.</div>
+        <ul class="plat-specs">
+          <li>ZKTeco SpeedFace V5L</li>
+          <li>Procesamiento edge AES-256</li>
+          <li>MQTT sync cuando hay señal</li>
+          <li>Corte de asistencia 4-5 PM · Overtime a las 8 PM</li>
+        </ul>
+      </div>
+      <div class="plat-card">
+        <div class="plat-card-tag comp">Cumplimiento</div>
+        <div class="plat-card-title">Dashboard de auditoría</div>
+        <div class="plat-card-desc">Semáforo de cumplimiento OB-001 a OB-015. El GC ve el status de todos sus subcontratistas en tiempo real.</div>
+        <ul class="plat-specs">
+          <li>REPSE vigency tracking</li>
+          <li>SIROC + alta trabajadores automático</li>
+          <li>Alerta 60 días antes de vencimiento</li>
+          <li>Validación SAT + IMSS + INFONAVIT</li>
+        </ul>
+      </div>
+      <div class="plat-card">
+        <div class="plat-card-tag pay">Nómina</div>
+        <div class="plat-card-title">Payroll automático</div>
+        <div class="plat-card-desc">Pre-nómina generada cada jueves 10 AM con datos biométricos verificados. CFDI 4.0 timbrado en SAT sin intervención manual.</div>
+        <ul class="plat-specs">
+          <li>Integración Facturapi / FiscalAPI</li>
+          <li>SUA mensual generado automáticamente</li>
+          <li>Cálculo de overtime desde registro edge</li>
+          <li>ICSOE / SISUB cuatrimestral</li>
+        </ul>
+      </div>
+      <div class="plat-card">
+        <div class="plat-card-tag fin">Fintech</div>
+        <div class="plat-card-title">Nano-crédito laboral</div>
+        <div class="plat-card-desc">Scoring crediticio basado en horas validadas + IMSS continuo + nómina timbrada. El primer crédito sin historial bancario real.</div>
+        <ul class="plat-specs">
+          <li>$3,000 — $15,000 MXN por trabajador</li>
+          <li>Spread 1.5-2.5% (vs 36% informal)</li>
+          <li>Recuperación automática por nómina</li>
+          <li>Neo4j graph para red de riesgo</li>
+        </ul>
+      </div>
+      <div class="plat-card">
+        <div class="plat-card-tag edge">Edge Computing</div>
+        <div class="plat-card-title">Infraestructura offline</div>
+        <div class="plat-card-desc">Cada obra opera de forma autónoma. Raspberry Pi 5 gestiona biometría, almacenamiento SQLite y sync con cola MQTT.</div>
+        <ul class="plat-specs">
+          <li>Raspberry Pi 5 (8GB) por sitio</li>
+          <li>Google Coral M.2 TPU (inferencia local)</li>
+          <li>Dragino LoRaWAN para zonas sin señal</li>
+          <li>PM2 + SQLite + exponential backoff</li>
+        </ul>
+      </div>
+      <div class="plat-card">
+        <div class="plat-card-tag ai">Multi-Agente IA</div>
+        <div class="plat-card-title">Orquestación inteligente</div>
+        <div class="plat-card-desc">LangGraph supervisor coordina agentes especializados. Gemini para OCR, Claude Sonnet para lógica de compliance.</div>
+        <ul class="plat-specs">
+          <li>LangGraph supervisor pattern</li>
+          <li>Gemini 1.5 Flash · OCR + QR</li>
+          <li>Claude Sonnet · normativa + compliance</li>
+          <li>WhatsApp alerts automáticos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARQUITECTURA -->
+<section id="arquitectura">
+  <div style="padding:9rem 4rem;">
+    <div class="s-label"><span>04</span> Arquitectura técnica</div>
+    <h2 class="arch-heading fade-up">Stack diseñado<br>para la <em>obra,</em><br>no para la oficina.</h2>
+    <div class="arch-diagram fade-up d1">
+      <div class="arch-layer">
+        <div class="arch-layer-label">Hardware</div>
+        <div class="arch-layer-content">
+          <span class="arch-chip hw">ZKTeco SpeedFace V5L</span>
+          <span class="arch-chip hw">Raspberry Pi 5 (8GB)</span>
+          <span class="arch-chip hw">Coral M.2 TPU</span>
+          <span class="arch-chip hw">Dragino LoRaWAN</span>
+        </div>
+      </div>
+      <div class="arch-connector">
+        <div class="arch-connector-line"></div>
+        <div class="arch-connector-label">MQTT · AES-256 · Exponential Backoff</div>
+        <div class="arch-connector-line"></div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-label">Edge Daemon</div>
+        <div class="arch-layer-content">
+          <span class="arch-chip edge">SQLite + synced flag</span>
+          <span class="arch-chip edge">PM2 managed</span>
+          <span class="arch-chip edge">Offline queue</span>
+        </div>
+      </div>
+      <div class="arch-connector">
+        <div class="arch-connector-line"></div>
+        <div class="arch-connector-label">FastAPI · AsyncIO · REST</div>
+        <div class="arch-connector-line"></div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-label">Supervisor</div>
+        <div class="arch-layer-content">
+          <span class="arch-chip supervisor">LangGraph Supervisor</span>
+          <span class="arch-chip gemini">Gemini 1.5 Flash · OCR/QR</span>
+          <span class="arch-chip claude">Claude Sonnet · Compliance</span>
+        </div>
+      </div>
+      <div class="arch-connector">
+        <div class="arch-connector-line"></div>
+        <div class="arch-connector-label">Asyncio.gather() · Parallel agents</div>
+        <div class="arch-connector-line"></div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-label">Bases de datos</div>
+        <div class="arch-layer-content">
+          <span class="arch-chip db">PostgreSQL + JSONB</span>
+          <span class="arch-chip db">Neo4j (grafo crews)</span>
+          <span class="arch-chip db">ChromaDB (vectores)</span>
+        </div>
+      </div>
+      <div class="arch-connector">
+        <div class="arch-connector-line"></div>
+        <div class="arch-connector-label">APIs Fiscales · CFDI 4.0 · IDSE IMSS</div>
+        <div class="arch-connector-line"></div>
+      </div>
+      <div class="arch-layer">
+        <div class="arch-layer-label">Frontend</div>
+        <div class="arch-layer-content">
+          <span class="arch-chip">Next.js 15 + TypeScript</span>
+          <span class="arch-chip">TanStack Table</span>
+          <span class="arch-chip">WatermelonDB (offline)</span>
+          <span class="arch-chip">Docker + Kubernetes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELO -->
+<section id="modelo">
+  <div style="padding:9rem 4rem;">
+    <div class="s-label"><span>05</span> Modelo de negocio</div>
+    <h2 class="modelo-heading fade-up">Datos como<br><em>ventaja.</em> Cumplimiento<br>como producto.</h2>
+    <div class="pricing-grid">
+      <div class="pricing-tier">
+        <div class="pricing-who">Subcontratista</div>
+        <div class="pricing-title">Acceso básico</div>
+        <div class="pricing-price free">Gratuito</div>
+        <div class="pricing-freq">Subsidiado por GC · su data genera valor</div>
+        <ul class="pricing-items">
+          <li>Biometría en obra incluida</li>
+          <li>Cumplimiento REPSE/IMSS básico</li>
+          <li>Nómina automática jueves 10 AM</li>
+          <li>Acceso a nano-crédito (Fase 2)</li>
+          <li>WhatsApp alerts de vencimientos</li>
+        </ul>
+      </div>
+      <div class="pricing-tier featured">
+        <div class="pricing-who">Contratista General</div>
+        <div class="pricing-title">FinObra Audit</div>
+        <div class="pricing-price paid">$2,500 — $8,000</div>
+        <div class="pricing-freq">MXN / mes por empresa</div>
+        <ul class="pricing-items">
+          <li>Dashboard multi-obra en tiempo real</li>
+          <li>Semáforo OB-001 a OB-015 completo</li>
+          <li>Validación REPSE de todos los subs</li>
+          <li>Unlock de pagos sin riesgo solidario</li>
+          <li>Reportes ICSOE/SISUB automáticos</li>
+          <li>Exportación a auditoría fiscal</li>
+        </ul>
+      </div>
+      <div class="pricing-tier">
+        <div class="pricing-who">Fase 2+</div>
+        <div class="pricing-title">Fintech Spread</div>
+        <div class="pricing-price fintech">1.5 — 2.5%</div>
+        <div class="pricing-freq">Por transacción de nano-crédito</div>
+        <ul class="pricing-items">
+          <li>Scoring biométrico automático</li>
+          <li>Créditos $3K-$15K MXN por trabajador</li>
+          <li>Recuperación automática por nómina</li>
+          <li>Integración bancaria directa</li>
+          <li>Dashboard de cartera para GC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="hardware-banner fade-up d2">
+      <div>
+        <div class="hw-title">Hardware por sitio</div>
+        <div class="hw-name">Kit FinObra Edge</div>
+      </div>
+      <div class="hw-specs">
+        Raspberry Pi 5 (8GB) + Coral M.2 TPU + ZKTeco SpeedFace V5L<br>
+        <strong style="color:var(--cream);">$9,999 — $15,000 MXN</strong> · lease mensual disponible · PM2 managed
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div style="padding:9rem 4rem;">
+    <div class="s-label"><span>06</span> Roadmap de ejecución</div>
+    <h2 class="road-heading fade-up">De la prueba<br>al <em>mercado</em><br>en seis meses.</h2>
+    <div class="road-phases">
+      <div class="road-phase">
+        <div class="road-phase-bar"></div>
+        <div class="road-num">Fase 00</div>
+        <div class="road-title">Prototipo</div>
+        <div class="road-duration">Semanas 1-3</div>
+        <ul class="road-items">
+          <li>HTML prototype + FastAPI</li>
+          <li>Checklist OB-001 a OB-015</li>
+          <li>QR reader + semáforos</li>
+          <li>Edge sync daemon SQLite</li>
+          <li>Validación REPSE básica</li>
+        </ul>
+        <div class="road-status status-active">● En curso</div>
+      </div>
+      <div class="road-phase">
+        <div class="road-phase-bar"></div>
+        <div class="road-num">Fase 01</div>
+        <div class="road-title">Producción</div>
+        <div class="road-duration">Semanas 4-11</div>
+        <ul class="road-items">
+          <li>ZKTeco biométrico real</li>
+          <li>Multi-agente LangGraph</li>
+          <li>Nómina CFDI automática</li>
+          <li>WhatsApp compliance alerts</li>
+          <li>Docker deployment</li>
+        </ul>
+        <div class="road-status status-next">○ Siguiente</div>
+      </div>
+      <div class="road-phase">
+        <div class="road-phase-bar"></div>
+        <div class="road-num">Fase 02</div>
+        <div class="road-title">Fintech</div>
+        <div class="road-duration">Mes 3-5</div>
+        <ul class="road-items">
+          <li>ICSOE/SISUB automáticos</li>
+          <li>Credit scoring engine</li>
+          <li>Wi-Fi sensing auxiliar</li>
+          <li>React Native supervisores</li>
+          <li>Primer nano-crédito piloto</li>
+        </ul>
+        <div class="road-status status-future">◌ Planificado</div>
+      </div>
+      <div class="road-phase">
+        <div class="road-phase-bar"></div>
+        <div class="road-num">Fase 03</div>
+        <div class="road-title">Escala</div>
+        <div class="road-duration">Mes 6-18</div>
+        <ul class="road-items">
+          <li>Kubernetes production</li>
+          <li>Full mesh network</li>
+          <li>Modelo subsidio subcontratista</li>
+          <li>CMIC expansion nacional</li>
+          <li>Series A fundraising</li>
+        </ul>
+        <div class="road-status status-future">◌ Planificado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILOTO -->
+<section id="piloto">
+  <div style="padding:9rem 4rem;">
+    <div class="s-label"><span>07</span> Cliente piloto</div>
+    <div class="piloto-grid">
+      <div>
+        <h2 class="piloto-heading fade-up">La primera<br><em>obra real.</em></h2>
+        <p class="piloto-body fade-up d1">El piloto inicia con <strong>Flor Ramírez</strong>, constructora con base en Nuevo León. 200-300 trabajadores activos con hasta <strong>1,000 de rotación anual</strong> — el escenario perfecto para validar el sistema end-to-end.</p>
+        <p class="piloto-body fade-up d2">Sus necesidades definen el producto: offline-first, biometría combinada (facial + huella para trabajadores con yemas desgastadas), nómina el jueves 10 AM, corte de asistencia a las 4-5 PM.</p>
+        <div class="piloto-specs fade-up d3">
+          <div class="piloto-spec">
+            <span class="piloto-spec-val" data-count="300">—</span>
+            <span class="piloto-spec-label">trabajadores base</span>
+          </div>
+          <div class="piloto-spec">
+            <span class="piloto-spec-val" data-count="1000" data-suffix="+">—</span>
+            <span class="piloto-spec-label">rotación anual</span>
+          </div>
+          <div class="piloto-spec">
+            <span class="piloto-spec-val">NL</span>
+            <span class="piloto-spec-label">Nuevo León</span>
+          </div>
+          <div class="piloto-spec">
+            <span class="piloto-spec-val">Jue 10:00</span>
+            <span class="piloto-spec-label">nómina auto</span>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up d2">
+        <div class="requirements-box">
+          <div class="req-header">Requerimientos críticos validados</div>
+          <ul class="req-list">
+            <li class="req-item">
+              <div class="req-dot"></div>
+              <div class="req-text">Offline-first con sync automático por MQTT cuando hay señal</div>
+              <div class="req-tag">Edge</div>
+            </li>
+            <li class="req-item">
+              <div class="req-dot"></div>
+              <div class="req-text">Biometría facial + huella (anti-spoofing, yemas desgastadas)</div>
+              <div class="req-tag">Bio</div>
+            </li>
+            <li class="req-item">
+              <div class="req-dot"></div>
+              <div class="req-text">Nómina auto jueves 10 AM con CFDI timbrado en SAT</div>
+              <div class="req-tag">Nómina</div>
+            </li>
+            <li class="req-item">
+              <div class="req-dot"></div>
+              <div class="req-text">Corte de asistencia automático 4-5 PM diario</div>
+              <div class="req-tag">Edge</div>
+            </li>
+            <li class="req-item">
+              <div class="req-dot"></div>
+              <div class="req-text">Overtime registrado automáticamente a las 8 PM</div>
+              <div class="req-tag">HR</div>
+            </li>
+            <li class="req-item">
+              <div class="req-dot"></div>
+              <div class="req-text">Dashboard GC para validar cumplimiento antes de liberar pagos</div>
+              <div class="req-tag">Compliance</div>
+            </li>
+            <li class="req-item">
+              <div class="req-dot"></div>
+              <div class="req-text">Datos biométricos encriptados AES-256 (LFPDPPP)</div>
+              <div class="req-tag">Legal</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div style="padding:9rem 4rem;">
+    <div class="cta-eyebrow">Solicita tu acceso anticipado</div>
+    <h2 class="cta-title">60 días de<br>piloto <em>gratuito.</em></h2>
+    <p class="cta-sub">Implementamos FinObra en tu obra sin costo. Validamos juntos. Si funciona, continuamos. Sin letra chica.</p>
+    <div class="cta-buttons">
+      <button class="btn-primary">Solicitar piloto gratuito →</button>
+      <button class="btn-secondary">Ver estudio de mercado</button>
+    </div>
+    <div class="cta-meta">
+      <div class="cta-meta-item">
+        <span class="cta-meta-val" data-count="60" data-suffix=" días">—</span>
+        <span class="cta-meta-label">Piloto gratuito</span>
+      </div>
+      <div class="cta-meta-item">
+        <span class="cta-meta-val" data-count="3" data-suffix=" semanas">—</span>
+        <span class="cta-meta-label">Setup completo</span>
+      </div>
+      <div class="cta-meta-item">
+        <span class="cta-meta-val" data-count="0" data-suffix=" contratos">—</span>
+        <span class="cta-meta-label">Largos de firmar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-word">Fin<span>Obra</span></div>
+    <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);letter-spacing:0.15em;margin-top:0.5rem;text-transform:uppercase;">
+      Infraestructura regulatoria & capital · México · 2026
+    </div>
+  </div>
+  <div class="footer-info">
+    <strong>Contacto:</strong> Fer — Orchestrator · FinObra<br>
+    <strong>Piloto:</strong> Flor Ramírez · Nuevo León<br>
+    <strong>Expansión:</strong> CMIC NL · CDMX · JAL · Bajío<br>
+    <strong>Stack:</strong> FastAPI + LangGraph + Claude + ZKTeco<br>
+    <span style="color:var(--border);">// FINOBRA SYS_V.26 · CONFIDENCIAL · 2026</span>
+  </div>
+</footer>
+
+<script>
+// PROGRESS
+const prog = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  prog.style.width = Math.min(p, 100) + '%';
+});
+
+// OBSERVER
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('[data-count]').forEach(el => {
+        if (!el.dataset.done) { el.dataset.done = 1; animCount(el); }
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up, .sol-step, .plat-card, .pricing-tier, .road-phase').forEach(el => obs.observe(el));
+document.querySelectorAll('section').forEach(el => obs.observe(el));
+
+// Stagger sol-steps
+const solStepObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const steps = e.target.querySelectorAll('.sol-step');
+      steps.forEach((s, i) => setTimeout(() => s.classList.add('visible'), i * 120));
+    }
+  });
+}, { threshold: 0.05 });
+
+const solFlow = document.querySelector('.sol-flow');
+if (solFlow) solStepObs.observe(solFlow);
+
+// Stagger plat-cards
+const platObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.plat-card').forEach((c, i) => {
+        setTimeout(() => c.classList.add('visible'), i * 100);
+      });
+    }
+  });
+}, { threshold: 0.05 });
+const platGrid = document.querySelector('.plat-grid');
+if (platGrid) platObs.observe(platGrid);
+
+// Stagger road-phases
+const roadObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.road-phase').forEach((p, i) => {
+        setTimeout(() => p.classList.add('visible'), i * 120);
+      });
+    }
+  });
+}, { threshold: 0.05 });
+const roadPhases = document.querySelector('.road-phases');
+if (roadPhases) roadObs.observe(roadPhases);
+
+// COUNT ANIMATION
+function animCount(el) {
+  const target = parseFloat(el.dataset.count);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const dur = 1400;
+  const t0 = performance.now();
+  const isFloat = target % 1 !== 0;
+  function tick(now) {
+    const p = Math.min((now - t0) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    const v = target * ease;
+    el.textContent = prefix + (isFloat ? v.toFixed(1) : Math.round(v).toLocaleString('es-MX')) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// Hero counters
+setTimeout(() => {
+  document.querySelectorAll('#cover [data-count]').forEach(el => animCount(el));
+}, 500);
+
+// Smooth scroll for buttons
+document.querySelector('.btn-secondary')?.addEventListener('click', () => {
+  window.location.href = 'finobra-estudio.html';
+});
+</script>
+</body>
+</html>

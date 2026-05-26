@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinObra — Estudio de Mercado 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600;1,700&family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,700;0,900;1,400&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void: #020C1B;
+  --blue: #001F3F;
+  --mid: #0A1628;
+  --cream: #F7F4EF;
+  --muted: #6B7C93;
+  --orange: #FF6B00;
+  --gold: #C9933A;
+  --green: #00FF66;
+  --red: #FF3B30;
+  --border: #1A3050;
+  --border-2: #2A4A70;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter Tight', 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--void);
+  color: var(--cream);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* PROGRESS BAR */
+#progress-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: var(--orange);
+  z-index: 1000;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 2px; left: 0; right: 0;
+  z-index: 999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background: rgba(2,12,27,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  font-weight: 400;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--cream); }
+
+.nav-tag {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  border: 1px solid var(--border-2);
+  padding: 0.25rem 0.6rem;
+  letter-spacing: 0.1em;
+}
+
+/* CANVAS HERO */
+#hero-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0.4;
+}
+
+/* SECTIONS BASE */
+section {
+  position: relative;
+  padding: 8rem 3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-2);
+  max-width: 120px;
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--border-2);
+  margin-right: 0.5rem;
+}
+
+/* HERO SECTION */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 6rem;
+  background: var(--void);
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  max-width: 900px;
+  margin-bottom: 2rem;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--orange);
+}
+
+.hero-sub {
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.6;
+  margin-bottom: 4rem;
+}
+
+.hero-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border-2);
+  max-width: 900px;
+}
+
+.hero-metric {
+  padding: 1.75rem 2rem;
+  border-right: 1px solid var(--border-2);
+}
+
+.hero-metric:last-child { border-right: none; }
+
+.hero-metric-val {
+  font-family: var(--mono);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.hero-metric-label {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 3rem;
+  left: 3rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.scroll-line {
+  width: 60px;
+  height: 1px;
+  background: var(--border-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: var(--orange);
+  animation: scanline 2s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  to { left: 200%; }
+}
+
+/* MARKET SIZE SECTION */
+#mercado { background: var(--void); }
+
+.market-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.market-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+
+.market-heading em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.market-body {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 2rem;
+}
+
+.tam-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tam-item {
+  position: relative;
+}
+
+.tam-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.tam-name {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.tam-val {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.tam-bar-track {
+  height: 6px;
+  background: var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.tam-bar-fill {
+  height: 100%;
+  width: 0;
+  transition: width 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.tam-bar-fill.tam-1 { background: var(--gold); }
+.tam-bar-fill.tam-2 { background: var(--orange); }
+.tam-bar-fill.tam-3 { background: var(--green); }
+
+.tam-sub {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  letter-spacing: 0.05em;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+.stat-cell {
+  background: var(--void);
+  padding: 1.5rem;
+}
+
+.stat-n {
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--orange);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.stat-d {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+}
+
+/* DOLOR SECTION */
+#dolor { background: var(--mid); }
+
+.dolor-heading {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  margin-bottom: 5rem;
+  max-width: 700px;
+}
+
+.dolor-heading span { color: var(--red); font-style: normal; }
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border-2);
+}
+
+.pain-item {
+  padding: 2.5rem;
+  border-right: 1px solid var(--border-2);
+  border-bottom: 1px solid var(--border-2);
+  transition: background 0.3s;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.pain-item.visible {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.pain-item:hover { background: rgba(255,107,0,0.04); }
+
+.pain-item:nth-child(3n) { border-right: none; }
+.pain-item:nth-last-child(-n+3) { border-bottom: none; }
+
+.pain-num {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--orange);
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.pain-stat {
+  font-family: var(--mono);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.pain-stat.danger { color: var(--red); }
+.pain-stat.warn { color: var(--orange); }
+.pain-stat.ok { color: var(--green); }
+
+.pain-title {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cream);
+  letter-spacing: 0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.pain-desc {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* COMPETITIVE SECTION */
+#competencia { background: var(--void); }
+
+.comp-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 4rem;
+  max-width: 700px;
+}
+
+.comp-heading em { font-style: italic; color: var(--gold); }
+
+.matrix-wrap {
+  overflow-x: auto;
+}
+
+.matrix {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border-2);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.matrix th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-2);
+  border-right: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: var(--mid);
+}
+
+.matrix th.highlight {
+  color: var(--orange);
+  background: rgba(255,107,0,0.06);
+  border-left: 2px solid var(--orange);
+}
+
+.matrix td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  color: var(--cream);
+  vertical-align: middle;
+}
+
+.matrix td.highlight {
+  background: rgba(255,107,0,0.04);
+  border-left: 2px solid var(--orange);
+}
+
+.matrix tr:last-child td { border-bottom: none; }
+
+.matrix td:last-child, .matrix th:last-child { border-right: none; }
+
+.check { color: var(--green); font-size: 0.9rem; }
+.cross { color: var(--red); font-size: 0.9rem; }
+.partial { color: var(--gold); font-size: 0.9rem; }
+
+.comp-name {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+
+.comp-type {
+  font-size: 0.6rem;
+  color: var(--muted);
+  display: block;
+  letter-spacing: 0.1em;
+}
+
+/* SEGMENTS */
+#segmentos { background: var(--mid); }
+
+.seg-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 4rem;
+}
+
+.seg-heading em { font-style: italic; color: var(--gold); }
+
+.seg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.seg-card {
+  border: 1px solid var(--border-2);
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.seg-card.right-card {
+  transform: translateX(20px);
+}
+
+.seg-card.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.seg-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px;
+  height: 100%;
+}
+
+.seg-card.gc::before { background: var(--orange); }
+.seg-card.sub::before { background: var(--gold); }
+
+.seg-tag {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border-2);
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.seg-card.gc .seg-tag { color: var(--orange); border-color: var(--orange); }
+.seg-card.sub .seg-tag { color: var(--gold); border-color: var(--gold); }
+
+.seg-title {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+  line-height: 1.1;
+}
+
+.seg-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.seg-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.seg-items li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--cream);
+  line-height: 1.4;
+}
+
+.seg-items li::before {
+  content: '→';
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  flex-shrink: 0;
+  margin-top: 0.1em;
+}
+
+.seg-price {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.seg-price-val {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+}
+
+.seg-price-label {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* REGULATORY */
+#regulatorio { background: var(--void); }
+
+.reg-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 4rem;
+}
+
+.reg-heading em { font-style: italic; color: var(--gold); }
+
+.reg-timeline {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 0;
+}
+
+.reg-axis {
+  border-right: 1px solid var(--border-2);
+  padding-right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.reg-period {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--orange);
+  text-transform: uppercase;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+}
+
+.reg-items-col {
+  padding-left: 2rem;
+}
+
+.reg-group {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.reg-badge {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-2);
+  padding: 1rem 1.5rem;
+  min-width: 160px;
+  transition: border-color 0.3s;
+}
+
+.reg-badge:hover { border-color: var(--gold); }
+
+.reg-badge-code {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+  letter-spacing: 0.05em;
+}
+
+.reg-badge-name {
+  font-size: 0.72rem;
+  color: var(--cream);
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.reg-badge-risk {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.risk-high { color: var(--red); }
+.risk-med { color: var(--orange); }
+.risk-low { color: var(--green); }
+
+/* FINTECH */
+#fintech { background: var(--mid); }
+
+.fintech-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.fintech-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+
+.fintech-heading em { font-style: italic; color: var(--green); }
+
+.fintech-body {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 3rem;
+}
+
+.fintech-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border-2);
+}
+
+.funnel-step {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.3s;
+}
+
+.funnel-step:last-child { border-bottom: none; }
+.funnel-step:hover { background: rgba(0,255,102,0.03); }
+
+.funnel-n {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green);
+  width: 3rem;
+  flex-shrink: 0;
+}
+
+.funnel-text {
+  flex: 1;
+}
+
+.funnel-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.2rem;
+}
+
+.funnel-desc {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.credit-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border-2);
+  border: 1px solid var(--border-2);
+}
+
+.credit-card {
+  background: var(--void);
+  padding: 2rem;
+}
+
+.credit-val {
+  font-family: var(--mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--green);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.credit-label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* PROJECTIONS */
+#proyecciones { background: var(--void); }
+
+.proj-heading {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--cream);
+  margin-bottom: 5rem;
+}
+
+.proj-heading em { font-style: italic; color: var(--orange); }
+
+.proj-timeline {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border-2);
+}
+
+.proj-phase {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid var(--border-2);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.proj-phase.visible { opacity: 1; transform: none; }
+.proj-phase:last-child { border-right: none; }
+
+.proj-phase::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+}
+
+.proj-phase:nth-child(1)::after { background: var(--gold); }
+.proj-phase:nth-child(2)::after { background: var(--orange); }
+.proj-phase:nth-child(3)::after { background: var(--green); }
+
+.proj-time {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.proj-clients {
+  font-family: var(--mono);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.proj-phase:nth-child(1) .proj-clients { color: var(--gold); }
+.proj-phase:nth-child(2) .proj-clients { color: var(--orange); }
+.proj-phase:nth-child(3) .proj-clients { color: var(--green); }
+
+.proj-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.proj-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.proj-items li {
+  font-size: 0.78rem;
+  color: var(--cream);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.proj-items li::before {
+  content: '▸';
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  flex-shrink: 0;
+  margin-top: 0.2em;
+}
+
+/* FOOTER */
+footer {
+  background: var(--void);
+  padding: 4rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  border-top: 1px solid var(--border-2);
+}
+
+.footer-brand {
+  font-family: var(--serif);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.footer-brand span { color: var(--orange); }
+
+.footer-sub {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  margin-top: 0.75rem;
+  text-transform: uppercase;
+}
+
+.footer-right {
+  text-align: right;
+}
+
+.footer-data {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  line-height: 2;
+}
+
+.footer-data strong {
+  color: var(--cream);
+  font-weight: 700;
+}
+
+/* ANIMATIONS */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.fade-up.delay-1 { transition-delay: 0.1s; }
+.fade-up.delay-2 { transition-delay: 0.2s; }
+.fade-up.delay-3 { transition-delay: 0.35s; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--void); }
+::-webkit-scrollbar-thumb { background: var(--border-2); }
+::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 1rem; }
+  .nav-links { display: none; }
+  section { padding: 5rem 1.5rem; }
+  .market-grid, .seg-grid, .fintech-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-metrics { grid-template-columns: 1fr 1fr; }
+  .pain-grid { grid-template-columns: 1fr; }
+  .proj-timeline { grid-template-columns: 1fr; }
+  .proj-phase { border-right: none; border-bottom: 1px solid var(--border-2); }
+  .proj-phase:last-child { border-bottom: none; }
+  .reg-timeline { grid-template-columns: 1fr; }
+  .reg-axis { border-right: none; padding-right: 0; flex-direction: row; flex-wrap: wrap; gap: 0.5rem; }
+  .reg-period { padding: 0.5rem 1rem; border: 1px solid var(--border-2); border-bottom: none; font-size: 0.55rem; }
+  footer { grid-template-columns: 1fr; }
+  .footer-right { text-align: left; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav>
+  <div class="nav-logo">FinObra // Estudio de Mercado</div>
+  <ul class="nav-links">
+    <li><a href="#mercado">Mercado</a></li>
+    <li><a href="#dolor">Dolor</a></li>
+    <li><a href="#competencia">Competencia</a></li>
+    <li><a href="#segmentos">Segmentos</a></li>
+    <li><a href="#regulatorio">Regulatorio</a></li>
+    <li><a href="#fintech">Fintech</a></li>
+    <li><a href="#proyecciones">Proyecciones</a></li>
+  </ul>
+  <div class="nav-tag">MX · 2026</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div style="position:relative;z-index:2;">
+    <div class="hero-eyebrow">Radiografía del Sector Construcción México</div>
+    <h1 class="hero-title">El mercado que<br>nadie ha <em>cerrado.</em></h1>
+    <p class="hero-sub">5 millones de trabajadores. $2.1 billones MXN en industria. Zero plataformas que conecten biometría, cumplimiento, nómina y crédito en un solo sistema.</p>
+    <div class="hero-metrics">
+      <div class="hero-metric">
+        <div class="hero-metric-val" data-count="40000" data-prefix="$" data-suffix="K">—</div>
+        <div class="hero-metric-label">MXN/semana perdidos por fraude</div>
+      </div>
+      <div class="hero-metric">
+        <div class="hero-metric-val" data-count="5" data-suffix="M+">—</div>
+        <div class="hero-metric-label">trabajadores construcción MX</div>
+      </div>
+      <div class="hero-metric">
+        <div class="hero-metric-val" data-count="50000" data-suffix="+">—</div>
+        <div class="hero-metric-label">empresas CMIC registradas</div>
+      </div>
+      <div class="hero-metric">
+        <div class="hero-metric-val" data-count="0" data-suffix=" soluciones">—</div>
+        <div class="hero-metric-label">end-to-end en el mercado</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    Scroll para explorar
+  </div>
+</section>
+
+<!-- MERCADO -->
+<section id="mercado">
+  <div class="section-label"><span class="section-num">01</span> Tamaño de mercado</div>
+  <div class="market-grid">
+    <div>
+      <h2 class="market-heading fade-up">La industria de<br>la construcción<br>es <em>colosal.</em></h2>
+      <p class="market-body fade-up delay-1">México tiene una industria de construcción valuada en <strong style="color:var(--cream);">$2.1 billones MXN</strong> anuales. La reforma laboral de 2021 (REPSE) creó una nueva capa de cumplimiento que ninguna plataforma existente resuelve completamente.</p>
+      <p class="market-body fade-up delay-2">Las constructoras medianas gastan en promedio <strong style="color:var(--cream);">18 horas/mes por obra</strong> en trámites manuales de IMSS, SAT y REPSE. FinObra elimina ese costo operativo.</p>
+      <div class="stat-row fade-up delay-3">
+        <div class="stat-cell">
+          <span class="stat-n" data-count="2.1" data-suffix="T MXN">—</span>
+          <span class="stat-d">Valor anual del sector construcción en México</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-n" data-count="34" data-suffix="%">—</span>
+          <span class="stat-d">Empresas multadas por errores en SIROC anualmente</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-n" data-count="67" data-suffix="%">—</span>
+          <span class="stat-d">Obras sin conectividad permanente a internet</span>
+        </div>
+        <div class="stat-cell">
+          <span class="stat-n" data-count="23" data-suffix="%">—</span>
+          <span class="stat-d">Disputas de nómina que terminan en litigio</span>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up delay-1">
+      <div style="margin-bottom:1.5rem;">
+        <div class="tam-label">
+          <span class="tam-name">TAM — Total Addressable</span>
+          <span class="tam-val">$2.1T MXN</span>
+        </div>
+        <div class="tam-bar-track"><div class="tam-bar-fill tam-1" data-width="100"></div></div>
+        <div class="tam-sub">Toda la industria de construcción en México</div>
+      </div>
+      <div style="margin-bottom:1.5rem;">
+        <div class="tam-label">
+          <span class="tam-name">SAM — Serviceable</span>
+          <span class="tam-val">$184B MXN</span>
+        </div>
+        <div class="tam-bar-track"><div class="tam-bar-fill tam-2" data-width="64"></div></div>
+        <div class="tam-sub">Empresas CMIC con >50 trabajadores (segmento viable)</div>
+      </div>
+      <div style="margin-bottom:3rem;">
+        <div class="tam-label">
+          <span class="tam-name">SOM — Obtainable (18m)</span>
+          <span class="tam-val">$3.2B MXN</span>
+        </div>
+        <div class="tam-bar-track"><div class="tam-bar-fill tam-3" data-width="28"></div></div>
+        <div class="tam-sub">500-1,000 clientes CMIC en NL, CDMX, JAL, Bajío</div>
+      </div>
+      <div style="border:1px solid var(--border-2); padding:2rem;">
+        <div style="font-family:var(--mono);font-size:0.6rem;letter-spacing:0.2em;color:var(--orange);text-transform:uppercase;margin-bottom:1rem;">Mercado Fintech Adyacente</div>
+        <div style="font-family:var(--mono);font-size:2.5rem;font-weight:700;color:var(--green);margin-bottom:0.5rem;">$8.7B USD</div>
+        <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;">Trabajadores de construcción no bancarizados en México con acceso potencial a nano-crédito vía scoring de horas validadas y cumplimiento IMSS.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOLOR -->
+<section id="dolor">
+  <div class="section-label"><span class="section-num">02</span> El dolor de mercado</div>
+  <h2 class="dolor-heading">Siete fracturas<br>que <span>sangran</span><br>dinero cada semana.</h2>
+  <div class="pain-grid">
+    <div class="pain-item">
+      <span class="pain-num">P-001</span>
+      <div class="pain-stat danger">$40K</div>
+      <div class="pain-title">Trabajadores fantasma</div>
+      <div class="pain-desc">Pérdida promedio semanal por fraude de asistencia en obras medianas. Sin biometría offline, es imposible verificar quién realmente trabajó.</div>
+    </div>
+    <div class="pain-item">
+      <span class="pain-num">P-002</span>
+      <div class="pain-stat danger">$2.5M</div>
+      <div class="pain-title">Responsabilidad solidaria</div>
+      <div class="pain-desc">Multa máxima en MXN para constructoras generales por subcontratistas sin REPSE/IMSS. El GC paga aunque no tenga culpa directa.</div>
+    </div>
+    <div class="pain-item">
+      <span class="pain-num">P-003</span>
+      <div class="pain-stat warn">18 hrs</div>
+      <div class="pain-title">Carga administrativa</div>
+      <div class="pain-desc">Horas por mes que dedica un administrador de obra a trámites manuales de IMSS, SIROC, SAT. Todo en portales fragmentados sin API.</div>
+    </div>
+    <div class="pain-item">
+      <span class="pain-num">P-004</span>
+      <div class="pain-stat danger">60 días</div>
+      <div class="pain-title">Ventana de riesgo REPSE</div>
+      <div class="pain-desc">Días antes de vencimiento en que el sistema genera auto-baja. Si el subcontratista no renueva, el GC pierde la cobertura sin aviso.</div>
+    </div>
+    <div class="pain-item">
+      <span class="pain-num">P-005</span>
+      <div class="pain-stat warn">34%</div>
+      <div class="pain-title">Errores SIROC</div>
+      <div class="pain-desc">Porcentaje de empresas multadas anualmente por errores en SIROC. Los portales del IMSS no tienen validación automática de duplicados o formatos.</div>
+    </div>
+    <div class="pain-item">
+      <span class="pain-num">P-006</span>
+      <div class="pain-stat danger">67%</div>
+      <div class="pain-title">Obras sin conectividad</div>
+      <div class="pain-desc">De las obras activas en México carecen de internet estable. Los sistemas cloud-only fallan justo donde más se necesita la verificación.</div>
+    </div>
+    <div class="pain-item">
+      <span class="pain-num">P-007</span>
+      <div class="pain-stat ok">36%</div>
+      <div class="pain-title">Costo del crédito informal</div>
+      <div class="pain-desc">Tasa anual promedio que pagan los trabajadores de construcción a prestamistas informales. Sin historial crediticio formal, no tienen alternativa.</div>
+    </div>
+    <div class="pain-item">
+      <span class="pain-num">P-008</span>
+      <div class="pain-stat warn">23%</div>
+      <div class="pain-title">Disputas de nómina</div>
+      <div class="pain-desc">Porcentaje de disputas laborales que terminan en litigio formal. Sin registro biométrico de asistencia, el patrón no puede probar las horas trabajadas.</div>
+    </div>
+    <div class="pain-item">
+      <span class="pain-num">P-009</span>
+      <div class="pain-stat danger">72 hrs</div>
+      <div class="pain-title">Tiempo para detectar fraude</div>
+      <div class="pain-desc">Promedio de horas que tarda una empresa en detectar que hay un trabajador fantasma activo. Para entonces, ya cobró nómina completa.</div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETENCIA -->
+<section id="competencia">
+  <div class="section-label"><span class="section-num">03</span> Análisis competitivo</div>
+  <h2 class="comp-heading">Nadie cierra el<br><em>ciclo completo.</em></h2>
+  <div class="matrix-wrap fade-up">
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>Solución</th>
+          <th>Biometría offline</th>
+          <th>REPSE/SIROC auto</th>
+          <th>Nómina CFDI</th>
+          <th>Multi-obra</th>
+          <th>Crédito scoring</th>
+          <th class="highlight">FinObra</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="comp-name">Kioscos Contigo</span><span class="comp-type">Biometría asistencia</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">~</span></td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">RUNA</span><span class="comp-type">Nómina SaaS</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="partial">~</span></td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Worky</span><span class="comp-type">HR SaaS</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">~</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">Excel + IMSS portal</span><span class="comp-type">Proceso manual</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="partial">~</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+        <tr>
+          <td><span class="comp-name">ZKTeco puro</span><span class="comp-type">Hardware biométrico</span></td>
+          <td><span class="check">✓</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td><span class="cross">✗</span></td>
+          <td class="highlight"><span class="check">✓</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top:2rem;display:flex;gap:2rem;font-family:var(--mono);font-size:0.65rem;color:var(--muted);">
+    <span><span class="check">✓</span> Sí</span>
+    <span><span class="partial">~</span> Parcial</span>
+    <span><span class="cross">✗</span> No</span>
+    <span style="margin-left:1rem;color:var(--orange);">FinObra es la única solución que integra los 5 pilares</span>
+  </div>
+</section>
+
+<!-- SEGMENTOS -->
+<section id="segmentos">
+  <div class="section-label"><span class="section-num">04</span> Segmentos objetivo</div>
+  <h2 class="seg-heading">Dos clientes.<br><em>Un ecosistema.</em></h2>
+  <div class="seg-grid">
+    <div class="seg-card gc">
+      <div class="seg-tag">Contratista General</div>
+      <div class="seg-title">El que paga<br>por los errores<br>de otros.</div>
+      <div class="seg-sub">El GC enfrenta responsabilidad solidaria si sus subcontratistas incumplen. Paga millones aunque el error no sea suyo. FinObra es su escudo de compliance.</div>
+      <ul class="seg-items">
+        <li>5-50 obras simultáneas activas en diferentes estados</li>
+        <li>Necesita validar REPSE de todos sus subcontratistas en tiempo real</li>
+        <li>Requiere dashboard de cumplimiento para liberar pagos seguros</li>
+        <li>Principal riesgo: multas de responsabilidad solidaria ($500K-$2.5M MXN)</li>
+        <li>Target: miembros CMIC con facturación >$50M MXN/año</li>
+      </ul>
+      <div class="seg-price">
+        <div class="seg-price-val">$2,500 — $8,000 MXN/mes</div>
+        <div class="seg-price-label">FinObra Audit Dashboard · por empresa</div>
+      </div>
+    </div>
+    <div class="seg-card sub right-card">
+      <div class="seg-tag">Subcontratista</div>
+      <div class="seg-title">El que provee<br>los datos que<br><em>mueven</em> todo.</div>
+      <div class="seg-sub">El subcontratista tiene 50-500 trabajadores directos. No puede pagar software caro pero necesita cumplimiento. Su valor es el dato biométrico que genera.</div>
+      <ul class="seg-items">
+        <li>50-500 trabajadores directos con alta rotación estacional</li>
+        <li>Sin departamento de RH formal — todo lo hace 1-2 personas</li>
+        <li>Riesgo: pérdida de REPSE = pérdida de contratos inmediata</li>
+        <li>Necesita nómina automática cada jueves, sin errores de CFDI</li>
+        <li>Potencial receptor de nano-crédito basado en historial validado</li>
+      </ul>
+      <div class="seg-price">
+        <div class="seg-price-val" style="color:var(--gold);">Gratuito (subsidiado)</div>
+        <div class="seg-price-label">Acceso básico · su data financia la plataforma</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGULATORIO -->
+<section id="regulatorio">
+  <div class="section-label"><span class="section-num">05</span> Marco regulatorio</div>
+  <h2 class="reg-heading fade-up">El laberinto<br>normativo que<br>FinObra <em>automatiza.</em></h2>
+  <div class="reg-timeline fade-up delay-1">
+    <div class="reg-axis">
+      <div class="reg-period">Inicio de obra</div>
+      <div class="reg-period">Mensual</div>
+      <div class="reg-period">Cuatrimestral</div>
+      <div class="reg-period">Continuo</div>
+    </div>
+    <div class="reg-items-col">
+      <div class="reg-group">
+        <div class="reg-badge">
+          <div class="reg-badge-code">SIROC</div>
+          <div class="reg-badge-name">Alta de obra IMSS</div>
+          <div class="reg-badge-risk risk-high">Riesgo alto</div>
+        </div>
+        <div class="reg-badge">
+          <div class="reg-badge-code">REPSE</div>
+          <div class="reg-badge-name">Registro subcontratistas STPS</div>
+          <div class="reg-badge-risk risk-high">Riesgo crítico</div>
+        </div>
+        <div class="reg-badge">
+          <div class="reg-badge-code">IMSS Alta</div>
+          <div class="reg-badge-name">Alta de trabajadores</div>
+          <div class="reg-badge-risk risk-high">Riesgo alto</div>
+        </div>
+      </div>
+      <div class="reg-group">
+        <div class="reg-badge">
+          <div class="reg-badge-code">SUA</div>
+          <div class="reg-badge-name">Aportaciones IMSS</div>
+          <div class="reg-badge-risk risk-med">Riesgo medio</div>
+        </div>
+        <div class="reg-badge">
+          <div class="reg-badge-code">CFDI Nómina</div>
+          <div class="reg-badge-name">Timbrado SAT 4.0</div>
+          <div class="reg-badge-risk risk-med">Riesgo medio</div>
+        </div>
+        <div class="reg-badge">
+          <div class="reg-badge-code">Opinión SAT</div>
+          <div class="reg-badge-name">Validez fiscal contratista</div>
+          <div class="reg-badge-risk risk-med">Riesgo medio</div>
+        </div>
+      </div>
+      <div class="reg-group">
+        <div class="reg-badge">
+          <div class="reg-badge-code">ICSOE</div>
+          <div class="reg-badge-name">Informe cuatrimestral subcontratación</div>
+          <div class="reg-badge-risk risk-high">Riesgo alto</div>
+        </div>
+        <div class="reg-badge">
+          <div class="reg-badge-code">SISUB</div>
+          <div class="reg-badge-name">Sistema información subcontratación</div>
+          <div class="reg-badge-risk risk-high">Riesgo alto</div>
+        </div>
+      </div>
+      <div class="reg-group">
+        <div class="reg-badge">
+          <div class="reg-badge-code">INFONAVIT</div>
+          <div class="reg-badge-name">Retenciones hipotecarias</div>
+          <div class="reg-badge-risk risk-low">Riesgo bajo</div>
+        </div>
+        <div class="reg-badge">
+          <div class="reg-badge-code">RENOV. REPSE</div>
+          <div class="reg-badge-name">Ventana 60 días auto-baja</div>
+          <div class="reg-badge-risk risk-high">Riesgo crítico</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINTECH -->
+<section id="fintech">
+  <div class="section-label"><span class="section-num">06</span> Oportunidad fintech</div>
+  <div class="fintech-grid">
+    <div>
+      <h2 class="fintech-heading fade-up">El historial<br>biométrico como<br><em>colateral.</em></h2>
+      <p class="fintech-body fade-up delay-1">Un trabajador de construcción con 200 días de asistencia validada, nómina timbrada y IMSS continuo es un sujeto de crédito con datos reales. Nadie lo ha visto así. FinObra lo hace.</p>
+      <p class="fintech-body fade-up delay-2">Spread de 1.5-2.5% en nano-créditos de $3,000-$15,000 MXN vs. 36% anual del mercado informal. Riesgo mitigado por datos biométricos verificados, no historial bancario tradicional.</p>
+      <div class="credit-cards fade-up delay-3">
+        <div class="credit-card">
+          <span class="credit-val" data-count="8.7" data-suffix="B USD">—</span>
+          <span class="credit-label">TAM fintech construcción MX</span>
+        </div>
+        <div class="credit-card">
+          <span class="credit-val" style="color:var(--orange);" data-count="2.5" data-suffix="%">—</span>
+          <span class="credit-label">Spread máximo nano-crédito</span>
+        </div>
+        <div class="credit-card">
+          <span class="credit-val" data-count="3" data-prefix="$" data-suffix="K MXN">—</span>
+          <span class="credit-label">Crédito mínimo por trabajador</span>
+        </div>
+        <div class="credit-card">
+          <span class="credit-val" style="color:var(--gold);" data-count="36" data-suffix="% — tasa">—</span>
+          <span class="credit-label">Costo actual mercado informal</span>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up delay-2">
+      <div style="font-family:var(--mono);font-size:0.6rem;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;margin-bottom:1.5rem;">Flujo de scoring crediticio</div>
+      <div class="fintech-funnel">
+        <div class="funnel-step">
+          <div class="funnel-n">01</div>
+          <div class="funnel-text">
+            <div class="funnel-title">Asistencia biométrica validada</div>
+            <div class="funnel-desc">Facial + huella en ZKTeco SpeedFace V5L → Edge processing</div>
+          </div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-n">02</div>
+          <div class="funnel-text">
+            <div class="funnel-title">IMSS continuo verificado</div>
+            <div class="funnel-desc">Alta sin interrupciones + SUA mensual al corriente</div>
+          </div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-n">03</div>
+          <div class="funnel-text">
+            <div class="funnel-title">Nómina CFDI timbrada</div>
+            <div class="funnel-desc">Historial de pagos verificados SAT · sin disputas activas</div>
+          </div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-n">04</div>
+          <div class="funnel-text">
+            <div class="funnel-title">Score crediticio generado</div>
+            <div class="funnel-desc">Algoritmo de riesgo basado en 90 días de datos validados</div>
+          </div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-n">05</div>
+          <div class="funnel-text">
+            <div class="funnel-title">Nano-crédito desembolsado</div>
+            <div class="funnel-desc">$3K-$15K MXN · 1.5-2.5% spread · recuperación por nómina</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECCIONES -->
+<section id="proyecciones">
+  <div class="section-label"><span class="section-num">07</span> Proyecciones</div>
+  <h2 class="proj-heading">De piloto a<br><em>500 clientes</em><br>en 18 meses.</h2>
+  <div class="proj-timeline">
+    <div class="proj-phase">
+      <div class="proj-time">Mes 1-6 · Piloto</div>
+      <div class="proj-clients" data-count="50">—</div>
+      <div class="proj-label">Clientes activos</div>
+      <ul class="proj-items">
+        <li>Piloto con Flor Ramírez (300 trabajadores)</li>
+        <li>Onboarding 50 empresas CMIC Nuevo León</li>
+        <li>Validación ZKTeco + edge offline</li>
+        <li>Dashboard GC operativo</li>
+        <li>Nómina auto jueves 10 AM</li>
+      </ul>
+    </div>
+    <div class="proj-phase">
+      <div class="proj-time">Mes 6-12 · Expansión</div>
+      <div class="proj-clients" data-count="250">—</div>
+      <div class="proj-label">Clientes activos</div>
+      <ul class="proj-items">
+        <li>CDMX y Jalisco activados</li>
+        <li>ICSOE/SISUB automatizados</li>
+        <li>WhatsApp alertas compliance</li>
+        <li>Primer nano-crédito piloto</li>
+        <li>React Native para supervisores</li>
+      </ul>
+    </div>
+    <div class="proj-phase">
+      <div class="proj-time">Mes 12-18 · Escala</div>
+      <div class="proj-clients" data-count="1000">—</div>
+      <div class="proj-label">Clientes activos</div>
+      <ul class="proj-items">
+        <li>500-1,000 empresas CMIC</li>
+        <li>Fintech spread activo</li>
+        <li>Kubernetes + mesh network</li>
+        <li>Bajío activado</li>
+        <li>Series A ready</li>
+      </ul>
+    </div>
+  </div>
+  <div style="margin-top:3rem;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border-2);" class="fade-up">
+    <div style="padding:2rem;border-right:1px solid var(--border-2);">
+      <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.75rem;">Revenue año 1</div>
+      <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--gold);">$3.75M MXN</div>
+      <div style="font-size:0.7rem;color:var(--muted);margin-top:0.3rem;">50 GCs × $6,250 MXN/mes × 12</div>
+    </div>
+    <div style="padding:2rem;border-right:1px solid var(--border-2);">
+      <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.75rem;">Revenue año 2</div>
+      <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--orange);">$31M MXN</div>
+      <div style="font-size:0.7rem;color:var(--muted);margin-top:0.3rem;">SaaS + hardware lease + spread fintech</div>
+    </div>
+    <div style="padding:2rem;">
+      <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.75rem;">CAC estimado</div>
+      <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--green);">$12K MXN</div>
+      <div style="font-size:0.7rem;color:var(--muted);margin-top:0.3rem;">LTV/CAC ratio >24x vía CMIC partnership</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Fin<span>Obra</span></div>
+    <div class="footer-sub">Estudio de Mercado · Sector Construcción México · 2026</div>
+  </div>
+  <div class="footer-right">
+    <div class="footer-data">
+      <strong>Contacto:</strong> Fer — Orchestrator<br>
+      <strong>Piloto:</strong> Flor Ramírez — Nuevo León<br>
+      <strong>Target:</strong> CMIC NL · CDMX · JAL · Bajío<br>
+      <strong>Stack:</strong> FastAPI + LangGraph + ZKTeco + Raspberry Pi 5<br>
+      <br>
+      <span style="color:var(--border-2);">// FINOBRA SYS_V.26 · CONFIDENCIAL</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// PROGRESS BAR
+const bar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  bar.style.width = Math.min(pct, 100) + '%';
+});
+
+// CANVAS PARTICLE SYSTEM
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+}
+
+function makeParticle() {
+  return {
+    x: Math.random() * W,
+    y: Math.random() * H,
+    vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.4,
+    r: Math.random() * 1.5 + 0.3,
+    alpha: Math.random() * 0.6 + 0.1,
+    color: ['#C9933A','#FF6B00','#00FF66','#2A5080'][Math.floor(Math.random()*4)]
+  };
+}
+
+function initParticles() {
+  particles = [];
+  for (let i = 0; i < 120; i++) particles.push(makeParticle());
+}
+
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    if (p.x < 0) p.x = W;
+    if (p.x > W) p.x = 0;
+    if (p.y < 0) p.y = H;
+    if (p.y > H) p.y = 0;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.globalAlpha = p.alpha;
+    ctx.fill();
+  });
+
+  // Draw connections
+  ctx.globalAlpha = 0.07;
+  particles.forEach((a, i) => {
+    for (let j = i + 1; j < particles.length; j++) {
+      const b = particles[j];
+      const dx = a.x - b.x, dy = a.y - b.y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < 120) {
+        ctx.strokeStyle = '#2A5080';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(drawParticles);
+}
+
+resize();
+initParticles();
+drawParticles();
+window.addEventListener('resize', () => { resize(); initParticles(); });
+
+// INTERSECTION OBSERVER
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate TAM bars
+      entry.target.querySelectorAll('.tam-bar-fill[data-width]').forEach(bar => {
+        bar.style.width = bar.dataset.width + '%';
+      });
+      // Start number counters
+      entry.target.querySelectorAll('[data-count]').forEach(el => {
+        if (!el.dataset.animated) {
+          el.dataset.animated = 'true';
+          animateCount(el);
+        }
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('section, .pain-item, .proj-phase, .seg-card, .fade-up').forEach(el => {
+  observer.observe(el);
+});
+
+// COUNTER ANIMATION
+function animateCount(el) {
+  const target = parseFloat(el.dataset.count);
+  const prefix = el.dataset.prefix || '';
+  const suffix = el.dataset.suffix || '';
+  const duration = 1400;
+  const start = performance.now();
+  const isFloat = target % 1 !== 0;
+
+  function tick(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const val = target * ease;
+    el.textContent = prefix + (isFloat ? val.toFixed(1) : Math.round(val).toLocaleString('es-MX')) + suffix;
+    if (progress < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// Trigger counters in hero immediately
+setTimeout(() => {
+  document.querySelectorAll('#hero [data-count]').forEach(el => animateCount(el));
+  document.querySelectorAll('#hero .tam-bar-fill[data-width]').forEach(bar => {
+    bar.style.width = bar.dataset.width + '%';
+  });
+}, 600);
+
+// STAGGERED PAIN ITEMS
+const painItems = document.querySelectorAll('.pain-item');
+const painObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const items = entry.target.querySelectorAll('.pain-item');
+      items.forEach((item, i) => {
+        setTimeout(() => item.classList.add('visible'), i * 80);
+      });
+    }
+  });
+}, { threshold: 0.05 });
+
+const painGrid = document.querySelector('.pain-grid');
+if (painGrid) painObserver.observe(painGrid);
+</script>
+</body>
+</html>
