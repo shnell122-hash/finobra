@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinObra — ROADMAP 2026–2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;0,900;1,900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{brutal:{blue:'#001F3F',orange:'#FF6B00',concrete:'#E5E5E5',void:'#1A1A1A',green:'#00FF66'}},fontFamily:{title:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']}}}}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;border-radius:0!important}
+html{scroll-behavior:smooth}
+body{background:#E5E5E5;color:#1A1A1A;font-family:'JetBrains Mono',monospace;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.tracking-brutal{letter-spacing:-.06em}
+.sharp-clip{clip-path:polygon(0 0,100% 0,100% 85%,93% 100%,0 100%)}
+
+/* progress bar */
+#pbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#FF6B00,#00FF66);z-index:9999;transition:width .08s linear}
+
+/* scroll animations */
+.a-up{opacity:0;transform:translateY(36px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1)}
+.a-up.in{opacity:1;transform:none}
+.a-left{opacity:0;transform:translateX(-50px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.a-left.in{opacity:1;transform:none}
+.a-right{opacity:0;transform:translateX(50px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.a-right.in{opacity:1;transform:none}
+.a-scale{opacity:0;transform:scale(.92);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.a-scale.in{opacity:1;transform:scale(1)}
+.d1{transition-delay:.08s}.d2{transition-delay:.18s}.d3{transition-delay:.30s}.d4{transition-delay:.44s}.d5{transition-delay:.60s}
+
+/* word reveal */
+.wr .w{display:inline-block;overflow:hidden;vertical-align:bottom}
+.wr .w s{display:inline-block;transform:translateY(110%);text-decoration:none;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.wr.in .w s{transform:none}
+
+/* bar fill */
+.bfill{width:0!important;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+.bfill.in{width:var(--w)!important}
+
+/* noise */
+canvas.noise{position:absolute;inset:0;pointer-events:none;opacity:.04;z-index:0}
+
+/* scan */
+@keyframes scan{0%{top:-3%}100%{top:103%}}
+.scanline{position:absolute;left:0;right:0;height:2px;background:rgba(255,107,0,.12);animation:scan 4s linear infinite;pointer-events:none;z-index:1}
+
+/* ghost */
+@keyframes gf{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.gf{animation:gf 7s ease-in-out infinite}
+
+/* marquee */
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-inner{display:flex;animation:mq 26s linear infinite;white-space:nowrap}
+
+/* pulse */
+@keyframes pdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.6)}}
+.pdot{animation:pdot 1.4s ease-in-out infinite}
+
+/* scroll hint */
+@keyframes sp{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(.3);opacity:.3}}
+.sp{animation:sp 2s ease-in-out infinite}
+
+/* mermaid override — dark theme on dark bg */
+.mermaid-wrap .mermaid svg{max-width:100%;height:auto!important}
+.mermaid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* phase cards */
+.phase-dot{width:20px;height:20px;border:3px solid #1A1A1A;flex-shrink:0;margin-top:2px}
+
+/* checklist */
+.cl-item{display:flex;align-items:flex-start;gap:.75rem;padding:.6rem 0;border-bottom:1px solid rgba(26,26,26,.12)}
+.cl-item:last-child{border-bottom:none}
+.cl-box{width:14px;height:14px;border:2px solid #1A1A1A;flex-shrink:0;margin-top:2px}
+
+/* tag */
+.tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.25rem .6rem;border:2px solid #1A1A1A;display:inline-block}
+.tag-orange{background:#FF6B00;color:#fff;border-color:#FF6B00}
+.tag-blue{background:#001F3F;color:#fff;border-color:#001F3F}
+.tag-green{background:#00FF66;color:#1A1A1A;border-color:#00FF66}
+.tag-void{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+.tag-outline{background:transparent;color:#1A1A1A}
+
+/* risk level colors */
+.risk-high{background:#FF3B30;color:#fff}
+.risk-med{background:#FF9500;color:#fff}
+.risk-low{background:#34C759;color:#1A1A1A}
+
+/* table base */
+table{width:100%;border-collapse:collapse;font-size:.72rem}
+thead tr{background:#1A1A1A;color:#fff}
+th,td{padding:.7rem .9rem;text-align:left;border-bottom:2px solid #1A1A1A}
+tbody tr:nth-child(even){background:#fff}
+tbody tr:hover{background:#FFE8D6}
+
+/* sticky table header col */
+th:first-child,td:first-child{white-space:nowrap}
+
+/* repo pill */
+.repo-link{font-size:.65rem;font-family:'JetBrains Mono',monospace;letter-spacing:.05em;color:#FF6B00;text-decoration:none;border-bottom:1px solid #FF6B00;line-height:1.8}
+.repo-link:hover{color:#001F3F;border-color:#001F3F}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+
+<!-- NAV -->
+<nav class="fixed left-0 right-0 z-50 flex justify-between items-center px-4 md:px-10 py-2.5 bg-[#E5E5E5] border-b-4 border-[#1A1A1A]" style="top:3px">
+  <div class="font-title font-black italic tracking-brutal uppercase text-xl leading-none flex items-baseline gap-1">
+    FINOBRA<span class="text-[#FF6B00] not-italic font-mono text-sm ml-1">//</span>
+  </div>
+  <div class="tag tag-void">ROADMAP&nbsp;2026</div>
+</nav>
+
+<!-- HERO -->
+<section class="relative min-h-screen bg-[#1A1A1A] text-white flex flex-col justify-end overflow-hidden pt-16">
+  <canvas class="noise" id="nc"></canvas>
+  <div class="scanline"></div>
+  <div class="gf absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+    <span class="font-title font-black italic tracking-brutal text-white/5 leading-none" style="font-size:clamp(8rem,28vw,22rem)">FO</span>
+  </div>
+
+  <div class="relative z-10 w-full max-w-5xl mx-auto px-4 md:px-10 pb-14">
+    <div class="tag tag-orange mb-5 a-up">PLATAFORMA REGULATORIA + FINTECH · CONSTRUCCIÓN MX</div>
+    <h1 class="font-title font-black italic tracking-brutal uppercase leading-none mb-4 a-up d1 wr" style="font-size:clamp(4rem,16vw,10rem)">
+      <span class="w"><s>FIN</s></span><span class="text-[#FF6B00]"><span class="w"><s>OBRA</s></span></span>
+    </h1>
+    <p class="text-sm text-gray-400 max-w-xl mb-10 leading-relaxed a-up d2">
+      Roadmap técnico y de negocio 2026–2027. Stack, árbol de agentes, fases de implementación, hardware BOM y modelo de ingresos.
+    </p>
+
+    <!-- KPI row -->
+    <div class="grid grid-cols-2 md:grid-cols-4 border-2 border-white/20 a-up d3">
+      <div class="p-4 border-r border-white/20">
+        <div class="font-title font-black text-2xl text-[#FF6B00] js-count" data-t="139" data-s="K">0</div>
+        <div class="text-[10px] tracking-widest uppercase text-gray-500 mt-1">Empresas REPSE MX</div>
+      </div>
+      <div class="p-4 border-r border-white/20">
+        <div class="font-title font-black text-2xl text-[#00FF66] js-count" data-t="1.8" data-s="M">0</div>
+        <div class="text-[10px] tracking-widest uppercase text-gray-500 mt-1">Trabajadores IMSS</div>
+      </div>
+      <div class="p-4 border-r border-white/20">
+        <div class="font-title font-black text-2xl js-count" data-t="2.1" data-s="B USD">0</div>
+        <div class="text-[10px] tracking-widest uppercase text-gray-500 mt-1">TAM Mercado</div>
+      </div>
+      <div class="p-4">
+        <div class="font-title font-black text-2xl text-[#FF6B00] js-count" data-t="24" data-s="M ARR">0</div>
+        <div class="text-[10px] tracking-widest uppercase text-gray-500 mt-1">Objetivo 36 meses</div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 right-4 md:right-10 flex flex-col items-center gap-2 z-10">
+      <div class="w-0.5 h-10 bg-gradient-to-b from-[#FF6B00] to-transparent sp"></div>
+      <span class="text-[9px] tracking-widest uppercase text-gray-600" style="writing-mode:vertical-rl">SCROLL</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="overflow-hidden border-t-4 border-b-4 border-[#1A1A1A] py-2.5 bg-[#FF6B00]">
+  <div class="mq-inner text-[#1A1A1A] font-black text-[10px] tracking-widest">
+    <span class="px-8">FASE 0 · PROTOTIPO · $0–2K USD &nbsp;//&nbsp; FASE 1 · MVP · $5–15K USD &nbsp;//&nbsp; FASE 2 · COMPLIANCE+FINTECH · $20–50K USD &nbsp;//&nbsp; FASE 3 · MONOPOLIO · $100K+ USD &nbsp;//&nbsp; </span>
+    <span class="px-8">FASE 0 · PROTOTIPO · $0–2K USD &nbsp;//&nbsp; FASE 1 · MVP · $5–15K USD &nbsp;//&nbsp; FASE 2 · COMPLIANCE+FINTECH · $20–50K USD &nbsp;//&nbsp; FASE 3 · MONOPOLIO · $100K+ USD &nbsp;//&nbsp; </span>
+  </div>
+</div>
+
+<!-- STACK TECNOLÓGICO -->
+<section class="bg-[#E5E5E5] py-16 border-b-4 border-[#1A1A1A]">
+  <div class="max-w-5xl mx-auto px-4 md:px-10">
+    <div class="tag tag-void mb-8 a-up">01 // STACK TECNOLÓGICO DEFINITIVO</div>
+    <h2 class="font-title font-black italic tracking-brutal uppercase leading-none mb-10 a-left wr" style="font-size:clamp(2rem,6vw,4rem)">
+      <span class="w"><s>DECISIONES</s></span><br><span class="w"><s>TÉCNICAS</s></span>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <!-- Col 1 -->
+      <div class="space-y-3 a-left d1">
+        <div class="border-4 border-[#1A1A1A] p-4 bg-white">
+          <div class="tag tag-void mb-3">FRONTEND</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">Web</span><span class="text-gray-500">Next.js 15 + TypeScript + Tailwind</span></div>
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">Mobile</span><span class="text-gray-500">React Native (Expo) + WatermelonDB</span></div>
+            <div class="flex justify-between pt-0.5"><span class="font-bold">Tables/UI</span><span class="text-gray-500">TanStack Table + react-big-calendar</span></div>
+          </div>
+        </div>
+        <div class="border-4 border-[#1A1A1A] p-4 bg-white">
+          <div class="tag tag-orange mb-3">BACKEND & AGENTES</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">API</span><span class="text-gray-500">FastAPI Python 3.12 + Asyncio</span></div>
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">Orquestador</span><span class="text-[#FF6B00] font-bold">LangGraph (único, producción)</span></div>
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">OCR/Docs</span><span class="text-gray-500">Gemini 1.5 Flash API</span></div>
+            <div class="flex justify-between pt-0.5"><span class="font-bold">Razonamiento</span><span class="text-[#001F3F] font-bold">Claude Sonnet 4 (Anthropic)</span></div>
+          </div>
+        </div>
+        <div class="border-4 border-[#1A1A1A] p-4 bg-[#001F3F] text-white">
+          <div class="tag tag-orange mb-3">BASES DE DATOS</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between border-b border-white/10 pb-1.5"><span class="font-bold">Principal</span><span class="text-gray-400">PostgreSQL 16 + JSONB + pgvector</span></div>
+            <div class="flex justify-between border-b border-white/10 pb-1.5"><span class="font-bold">Grafo (Fase 2+)</span><span class="text-gray-400">Neo4j (GC→sub→obras)</span></div>
+            <div class="flex justify-between border-b border-white/10 pb-1.5"><span class="font-bold">Caché</span><span class="text-gray-400">Redis</span></div>
+            <div class="flex justify-between pt-0.5"><span class="font-bold">IA local edge</span><span class="text-[#00FF66]">Ollama + Llama 3.1</span></div>
+          </div>
+        </div>
+      </div>
+      <!-- Col 2 -->
+      <div class="space-y-3 a-right d1">
+        <div class="border-4 border-[#1A1A1A] p-4 bg-white">
+          <div class="tag tag-blue mb-3">EDGE / HARDWARE</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">Gateway</span><span class="text-gray-500">Raspberry Pi 5 (8GB) + PM2</span></div>
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">IA acelerador</span><span class="text-gray-500">Google Coral M.2 TPU</span></div>
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">Biométrico</span><span class="text-gray-500">ZKTeco SpeedFace V5L</span></div>
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">Wi-Fi Sensing</span><span class="text-gray-500">ESP32-S3 + RuView firmware</span></div>
+            <div class="flex justify-between pt-0.5"><span class="font-bold">Sync</span><span class="text-gray-500">SQLite local + MQTT</span></div>
+          </div>
+        </div>
+        <div class="border-4 border-[#1A1A1A] p-4 bg-white">
+          <div class="tag tag-void mb-3">OBSERVABILIDAD & INFRA</div>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">Agentes</span><span class="text-gray-500">LangSmith tracing</span></div>
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">Métricas</span><span class="text-gray-500">Prometheus + Grafana</span></div>
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">Contenedores</span><span class="text-gray-500">Docker Compose (F0–1) · K8s (F2+)</span></div>
+            <div class="flex justify-between border-b border-[#1A1A1A]/10 pb-1.5"><span class="font-bold">CI/CD</span><span class="text-gray-500">GitHub Actions</span></div>
+            <div class="flex justify-between pt-0.5"><span class="font-bold">Storage</span><span class="text-gray-500">AWS S3 / MinIO on-premise</span></div>
+          </div>
+        </div>
+        <!-- Alerta -->
+        <div class="border-4 border-[#FF6B00] p-4 bg-[#FF6B00]/10">
+          <div class="tag tag-orange mb-3">⚠ ALERTAS CRÍTICAS</div>
+          <div class="space-y-2 text-xs">
+            <div class="flex gap-2"><span class="text-[#FF6B00] font-black flex-shrink-0">✗</span><span><strong>DeepSeek eliminado</strong> — riesgo LFPDPPP con datos fiscales MX. Usar Claude S4 + Ollama local.</span></div>
+            <div class="flex gap-2"><span class="text-[#FF6B00] font-black flex-shrink-0">✗</span><span><strong>CrewAI en producción</strong> — sin checkpointing nativo. LangGraph exclusivamente desde día 1.</span></div>
+            <div class="flex gap-2"><span class="text-[#00FF66] font-black flex-shrink-0">✓</span><span><strong>pgvector sobre ChromaDB</strong> en F0–1. Misma DB, cero overhead adicional.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÁRBOL DE AGENTES -->
+<section class="bg-white py-16 border-b-4 border-[#1A1A1A]">
+  <div class="max-w-5xl mx-auto px-4 md:px-10">
+    <div class="tag tag-orange mb-8 a-up">02 // ÁRBOL DE AGENTES (MAS)</div>
+    <h2 class="font-title font-black italic tracking-brutal uppercase leading-none mb-4 a-left wr" style="font-size:clamp(2rem,6vw,4rem)">
+      <span class="w"><s>6</s></span>&nbsp;<span class="w"><s>AGENTES</s></span><br><span class="w"><s>DETERMINISTAS</s></span>
+    </h2>
+    <p class="text-xs text-gray-500 max-w-xl mb-8 a-up d1">LangGraph StateGraph como orquestador único. Human-in-the-loop en checkpoints críticos de nómina y SAT. LangSmith para observabilidad de cada nodo.</p>
+
+    <!-- Agent cards grid mobile-first -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+      <div class="border-4 border-[#1A1A1A] p-4 bg-[#1A1A1A] text-white sm:col-span-2 lg:col-span-3 a-up">
+        <div class="tag tag-orange mb-3">AGENTE 00 // SUPERVISOR ROUTER</div>
+        <h3 class="font-bold text-sm mb-1">&gt; LangGraph StateGraph — Orquestador Principal</h3>
+        <p class="text-xs text-gray-400">Gestiona estado global, evalúa entradas de sistemas perimetrales, delega subtareas, valida checkpoints HITL antes de dispersión de nómina y operaciones SAT.</p>
+      </div>
+      <div class="border-4 border-[#1A1A1A] p-4 bg-[#E5E5E5] a-up d1">
+        <div class="tag tag-void mb-3">AGENTE 01 // INTAKE &amp; QR/OCR</div>
+        <h3 class="font-bold text-sm mb-2">&gt; Gemini 1.5 Flash</h3>
+        <p class="text-xs text-gray-600">INE · CURP · PDF · QR IMSS/SAT → payload JSON estructurado. OCR fallback manual. Solo extracción, sin razonamiento sobre datos personales.</p>
+        <div class="mt-3 pt-3 border-t-2 border-[#1A1A1A] text-[10px] text-[#FF6B00]">INPUT: docs raw &nbsp;→&nbsp; OUTPUT: json</div>
+      </div>
+      <div class="border-4 border-[#1A1A1A] p-4 bg-white a-up d2">
+        <div class="tag tag-orange mb-3">AGENTE 02 // COMPLIANCE &amp; LEGAL</div>
+        <h3 class="font-bold text-sm mb-2">&gt; Claude Sonnet 4</h3>
+        <p class="text-xs text-gray-600">Valida REPSE/SIROC/SAT/IMSS/INFONAVIT/STPS. Semáforo de obra. Alertas 90/60/30 días. Razonamiento normativo sobre datos anonimizados (UUID).</p>
+        <div class="mt-3 pt-3 border-t-2 border-[#1A1A1A] text-[10px] text-[#FF6B00]">INPUT: json &nbsp;→&nbsp; OUTPUT: semáforo + alertas</div>
+      </div>
+      <div class="border-4 border-[#1A1A1A] p-4 bg-[#001F3F] text-white a-up d3">
+        <div class="tag tag-orange mb-3">AGENTE 03 // BIOMETRIC SYNC</div>
+        <h3 class="font-bold text-sm mb-2 font-mono">&gt; Edge Crypto + AES-256</h3>
+        <p class="text-xs text-gray-400">Vectores faciales encriptados → distribución asíncrona a nodos Raspberry Pi de cada obra. Sync MQTT. Inferencia local con Coral TPU.</p>
+        <div class="mt-3 pt-3 border-t-2 border-white/20 text-[10px] text-[#00FF66]">OFFLINE-FIRST // PM2 AUTORECOVERY</div>
+      </div>
+      <div class="border-4 border-[#1A1A1A] p-4 bg-[#E5E5E5] a-up d1">
+        <div class="tag tag-void mb-3">AGENTE 04 // PAYROLL ENGINE</div>
+        <h3 class="font-bold text-sm mb-2">&gt; LFT + CFDI 4.0</h3>
+        <p class="text-xs text-gray-600">Monitorea eventos de asistencia, calcula horas extra (LFT), genera pre-nómina, timbra via PAC (Facturapi/Edicom), retiene IMSS/INFONAVIT/FONACOT.</p>
+        <div class="mt-3 pt-3 border-t-2 border-[#1A1A1A] text-[10px] text-[#FF6B00]">DISPERSION: JUEVES 10:00 AM</div>
+      </div>
+      <div class="border-4 border-[#1A1A1A] p-4 bg-white a-up d2">
+        <div class="tag tag-orange mb-3">AGENTE 05 // FINTECH &amp; RISK</div>
+        <h3 class="font-bold text-sm mb-2">&gt; Scoring Paramétrico</h3>
+        <p class="text-xs text-gray-600">Horas devengadas + historial IMSS + antigüedad → score 0–100 → línea anticipo = score × (salario × 0.4). Sin buró. SPEI en &lt;24h.</p>
+        <div class="mt-3 pt-3 border-t-2 border-[#1A1A1A] text-[10px] text-[#FF6B00]">CNBV COMPLIANT // LFPDPPP</div>
+      </div>
+    </div>
+
+    <!-- Mermaid flow diagram -->
+    <div class="border-4 border-[#1A1A1A] bg-[#1A1A1A] p-4 a-scale">
+      <div class="tag tag-orange mb-4">&gt; FLUJO DE INFORMACIÓN END-TO-END</div>
+      <div class="mermaid-wrap">
+        <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'primaryColor':'#FF6B00','primaryTextColor':'#E5E5E5','primaryBorderColor':'#FF6B00','lineColor':'#FF6B00','secondaryColor':'#001F3F','tertiaryColor':'#1A1A1A','fontSize':'12px'}}}%%
+flowchart TD
+    A["📱 App Mobile Offline<br/>Supervisor sube docs + QR"] --> B
+    B["🖥️ Edge Node<br/>Raspberry Pi 5 + ZKTeco"] --> C
+    C["Agent 01<br/>Intake &amp; QR/OCR<br/>Gemini Flash"] --> D
+    D["Agent 02<br/>Compliance &amp; Legal<br/>Claude Sonnet 4"] --> E
+    E{Semáforo\nde Obra}
+    E -->|🟢 Completo| F["Alta en nómina activa"]
+    E -->|🟡 Parcial| G["Alertas WhatsApp\n+ tareas pendientes"]
+    E -->|🔴 Vencido| H["Bloqueo acceso\n+ notificación GC"]
+    F --> I["Agent 04<br/>Payroll Engine<br/>Nómina jue 10AM"]
+    I --> J["CFDI 4.0 timbrado SAT\n+ dispersión bancaria"]
+    J --> K["Agent 05<br/>Fintech &amp; Risk\nScoring anticipo"]
+    K --> L["💳 Microcrédito\nen &lt; 24 horas"]
+    D --> M["📊 Dashboard GC\nReporte auditoría"]
+    B --> N["Agent 03<br/>Biometric Sync\nVectores → Pi offline"]
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FASES -->
+<section class="bg-[#E5E5E5] py-16 border-b-4 border-[#1A1A1A]">
+  <div class="max-w-5xl mx-auto px-4 md:px-10">
+    <div class="tag tag-void mb-8 a-up">03 // FASES DE IMPLEMENTACIÓN</div>
+    <h2 class="font-title font-black italic tracking-brutal uppercase leading-none mb-4 a-right wr" style="font-size:clamp(2rem,6vw,4rem)">
+      <span class="w"><s>PRIMERO</s></span>&nbsp;<span class="w"><s>LO</s></span><br><span class="text-[#FF6B00]"><span class="w"><s>BARATO</s></span></span>
+    </h2>
+    <p class="text-xs text-gray-600 max-w-xl mb-10 a-up d1">Principio: validar el dolor con gasto mínimo antes de escalar. Cada fase tiene criterio de éxito medible.</p>
+
+    <!-- Timeline chart -->
+    <div class="border-4 border-[#1A1A1A] bg-white p-4 mb-8 a-scale">
+      <div class="tag tag-void mb-4">&gt; TIMELINE ARR — PROYECCIÓN 36 MESES</div>
+      <div style="position:relative;height:220px">
+        <canvas id="chartTimeline"></canvas>
+      </div>
+    </div>
+
+    <!-- Phase cards -->
+    <div class="space-y-5">
+
+      <!-- FASE 0 -->
+      <div class="border-4 border-[#1A1A1A] bg-white a-up">
+        <div class="flex items-start gap-0">
+          <div class="bg-[#1A1A1A] text-white p-4 flex flex-col items-center justify-center min-w-[80px] self-stretch">
+            <div class="font-title font-black text-3xl italic tracking-brutal leading-none text-[#FF6B00]">0</div>
+            <div class="text-[9px] tracking-widest uppercase mt-1 text-gray-400">FASE</div>
+          </div>
+          <div class="flex-1 p-4">
+            <div class="flex flex-wrap gap-2 items-center mb-3">
+              <div class="tag tag-void">PROTOTIPO DE VALIDACIÓN</div>
+              <div class="tag tag-green">2–3 SEMANAS</div>
+              <div class="tag tag-outline">$0–2,000 USD</div>
+            </div>
+            <p class="text-xs text-gray-600 mb-4 max-w-2xl">Demostrar ROI en 1 obra en 1 semana. Validar que el checklist + QR detecta trabajadores fantasma y fugas de $40K MXN/semana.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+              <div>
+                <div class="text-[10px] font-bold tracking-widest uppercase text-gray-500 mb-2">QUÉ SE CONSTRUYE</div>
+                <div class="cl-item"><div class="cl-box bg-[#00FF66]"></div><span class="text-xs">HTML + Tailwind frontend (sin framework)</span></div>
+                <div class="cl-item"><div class="cl-box bg-[#00FF66]"></div><span class="text-xs">FastAPI backend · 5 endpoints (upload, QR, checklist, semáforo)</span></div>
+                <div class="cl-item"><div class="cl-box bg-[#00FF66]"></div><span class="text-xs">SQLite local · checklist OB-001 → OB-015</span></div>
+                <div class="cl-item"><div class="cl-box bg-[#00FF66]"></div><span class="text-xs">Edge sync daemon (sync_daemon.py) en Pi 5</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">WhatsApp Business API · 1 template alerta</span></div>
+              </div>
+              <div class="mt-4 sm:mt-0">
+                <div class="text-[10px] font-bold tracking-widest uppercase text-gray-500 mb-2">CRITERIO DE ÉXITO</div>
+                <div class="border-4 border-[#FF6B00] p-3 bg-[#FF6B00]/10 text-xs">
+                  Una empresa elimina al menos 1 multa <strong>o</strong> detecta 1 "trabajador fantasma" en las primeras 2 semanas.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE 1 -->
+      <div class="border-4 border-[#1A1A1A] bg-white a-up d1">
+        <div class="flex items-start gap-0">
+          <div class="bg-[#FF6B00] text-white p-4 flex flex-col items-center justify-center min-w-[80px] self-stretch">
+            <div class="font-title font-black text-3xl italic tracking-brutal leading-none">1</div>
+            <div class="text-[9px] tracking-widest uppercase mt-1 text-white/70">FASE</div>
+          </div>
+          <div class="flex-1 p-4">
+            <div class="flex flex-wrap gap-2 items-center mb-3">
+              <div class="tag tag-orange">MVP CORE</div>
+              <div class="tag tag-outline">8–12 SEMANAS</div>
+              <div class="tag tag-outline">$5,000–15,000 USD</div>
+            </div>
+            <p class="text-xs text-gray-600 mb-4 max-w-2xl">Primer producto con pago real. 10–20 obras en piloto. Biométrico ZKTeco activo, agentes LangGraph completos, nómina automática.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+              <div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">PostgreSQL + pgvector (migración de SQLite)</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">Next.js 15 + TailwindCSS + TanStack Table</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">LangGraph · Agent 01 Intake + Agent 02 Compliance</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">ZKTeco SDK + Agent 03 Biometric Sync</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">SAT CFDI 4.0 timbrado vía Facturapi</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">Docker Compose · VPS $40/mes · LangSmith</span></div>
+              </div>
+              <div class="mt-4 sm:mt-0">
+                <div class="border-4 border-[#1A1A1A] p-3 bg-[#E5E5E5] text-xs">
+                  <div class="font-bold mb-2 text-[10px] tracking-widest uppercase">Arquitectura F1</div>
+                  <div class="font-mono text-[10px] text-gray-600 leading-relaxed">
+                    Internet<br>
+                    ├── Next.js (Vercel)<br>
+                    ├── FastAPI + LangGraph<br>
+                    │&nbsp;&nbsp;&nbsp;├── Agent 01 · 02 · 03 · 04<br>
+                    │&nbsp;&nbsp;&nbsp;├── PostgreSQL + pgvector<br>
+                    │&nbsp;&nbsp;&nbsp;└── Redis<br>
+                    └── Edge (por obra)<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;├── RPi5 + PM2 + SQLite<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;└── ZKTeco V5L
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 border-4 border-[#1A1A1A] p-3 bg-[#00FF66]/20 text-xs inline-block">
+              <strong>Criterio:</strong> 10 obras activas · 0 multas IMSS · NPS &gt; 8
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE 2 -->
+      <div class="border-4 border-[#1A1A1A] bg-white a-up d2">
+        <div class="flex items-start gap-0">
+          <div class="bg-[#001F3F] text-white p-4 flex flex-col items-center justify-center min-w-[80px] self-stretch">
+            <div class="font-title font-black text-3xl italic tracking-brutal leading-none text-[#00FF66]">2</div>
+            <div class="text-[9px] tracking-widest uppercase mt-1 text-gray-400">FASE</div>
+          </div>
+          <div class="flex-1 p-4">
+            <div class="flex flex-wrap gap-2 items-center mb-3">
+              <div class="tag tag-blue">COMPLIANCE AVANZADO + FINTECH</div>
+              <div class="tag tag-outline">3–4 MESES</div>
+              <div class="tag tag-outline">$20,000–50,000 USD</div>
+            </div>
+            <p class="text-xs text-gray-600 mb-4 max-w-2xl">Fintech activa. 100+ obras. Revenue positivo. React Native mobile. Wi-Fi sensing auxiliar. Scoring de crédito en producción.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+              <div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">React Native + WatermelonDB (offline-first)</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">Agentes ICSOE · SISUB · SIROC completo</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">Agent 05 Fintech & Risk · scoring + anticipo SPEI</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">Wi-Fi sensing ESP32-S3 · conteo + safety</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">Neo4j · grafo GC → subcontratistas → obras</span></div>
+                <div class="cl-item"><div class="cl-box"></div><span class="text-xs">Kubernetes · webhooks Procore/SAP B1/Aspel</span></div>
+              </div>
+              <div class="mt-4 sm:mt-0">
+                <div class="text-[10px] font-bold tracking-widest uppercase text-gray-500 mb-2">MODELO FINTECH F2</div>
+                <div class="border-4 border-[#001F3F] p-3 bg-[#001F3F]/5 text-xs font-mono text-[10px] leading-relaxed">
+                  Score 0–100 basado en:<br>
+                  · Horas registradas 30 días<br>
+                  · Historial asistencia biométrico<br>
+                  · Antigüedad en obra<br>
+                  · Estatus IMSS vigente<br>
+                  → Línea = score × (sueldo × 0.4)<br>
+                  → SPEI en &lt;24h · retención automática
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 border-4 border-[#001F3F] p-3 bg-[#001F3F]/10 text-xs inline-block">
+              <strong>Criterio:</strong> $500K MXN anticipo colocado · CAC &lt; 3 meses LTV
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FASE 3 -->
+      <div class="border-4 border-[#1A1A1A] bg-[#1A1A1A] text-white a-up d3">
+        <div class="flex items-start gap-0">
+          <div class="bg-[#FF6B00] p-4 flex flex-col items-center justify-center min-w-[80px] self-stretch">
+            <div class="font-title font-black text-3xl italic tracking-brutal leading-none text-white">3</div>
+            <div class="text-[9px] tracking-widest uppercase mt-1 text-white/70">FASE</div>
+          </div>
+          <div class="flex-1 p-4">
+            <div class="flex flex-wrap gap-2 items-center mb-3">
+              <div class="tag tag-orange">MONOPOLIO DE PLATAFORMA</div>
+              <div class="tag tag-outline" style="border-color:#fff;color:#fff">6–12 MESES</div>
+              <div class="tag tag-outline" style="border-color:#fff;color:#fff">$100,000+ USD</div>
+            </div>
+            <p class="text-xs text-gray-400 mb-4 max-w-2xl">Convertirse en el estándar legal de auditoría. "FinObra Audit" en contratos de GC. 500–1,000 obras. ARR $1.2M+ USD. Series A ready.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6">
+              <div>
+                <div class="cl-item" style="border-color:rgba(255,255,255,.15)"><div class="cl-box" style="border-color:#fff"></div><span class="text-xs">"FinObra Audit" como cláusula contractual CMIC</span></div>
+                <div class="cl-item" style="border-color:rgba(255,255,255,.15)"><div class="cl-box" style="border-color:#fff"></div><span class="text-xs">Subsidio activo a subcontratistas ≤50 trabajadores</span></div>
+                <div class="cl-item" style="border-color:rgba(255,255,255,.15)"><div class="cl-box" style="border-color:#fff"></div><span class="text-xs">Vertical hardware: infraestructura Wi-Fi mesh completa</span></div>
+                <div class="cl-item" style="border-color:rgba(255,255,255,.15)"><div class="cl-box" style="border-color:#fff"></div><span class="text-xs">Data API para aseguradoras / fondos / bancos</span></div>
+                <div class="cl-item" style="border-color:rgba(255,255,255,.15)"><div class="cl-box" style="border-color:#fff"></div><span class="text-xs">Factoraje inverso + licencia CNBV IFPE</span></div>
+                <div class="cl-item" style="border-color:rgba(255,255,255,.15)"><div class="cl-box" style="border-color:#fff"></div><span class="text-xs">Expansión LATAM · Bajío + Veracruz + CDMX full</span></div>
+              </div>
+              <div class="mt-4 sm:mt-0">
+                <div class="text-[10px] font-bold tracking-widest uppercase text-gray-400 mb-2">MECANISMO DE MONOPOLIO</div>
+                <div class="border-2 border-[#FF6B00] p-3 text-xs font-mono text-[10px] leading-relaxed text-gray-300">
+                  1. GC exige → subs integrados<br>
+                  2. Subs → datos → scoring fintech<br>
+                  3. Scoring → crédito → inclusión<br>
+                  4. Datos → API bancos → revenue<br>
+                  5. Hardware mesh → upsell 40%+<br>
+                  <span class="text-[#00FF66] font-bold">→ VENDOR LOCK-IN TOTAL</span>
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 border-4 border-[#00FF66] p-3 bg-[#00FF66]/10 text-xs inline-block text-[#00FF66]">
+              <strong>Criterio:</strong> 500+ clientes · $2M+ ARR · NRR &gt; 120% · Series A deck listo
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ARQUITECTURA MERMAID -->
+<section class="bg-[#001F3F] py-16 border-b-4 border-[#1A1A1A] relative overflow-hidden">
+  <div class="scanline"></div>
+  <div class="max-w-5xl mx-auto px-4 md:px-10 relative z-10">
+    <div class="tag tag-orange mb-8 a-up">04 // ARQUITECTURA POR FASES</div>
+    <h2 class="font-title font-black italic tracking-brutal uppercase leading-none mb-10 text-white a-left wr" style="font-size:clamp(2rem,6vw,4rem)">
+      <span class="w"><s>EVOLUCIÓN</s></span><br><span class="text-[#FF6B00]"><span class="w"><s>DEL SISTEMA</s></span></span>
+    </h2>
+
+    <div class="border-4 border-white/20 bg-[#1A1A1A] p-4 a-scale">
+      <div class="tag tag-orange mb-4">&gt; DIAGRAMA DE ESTADO POR FASE</div>
+      <div class="mermaid-wrap">
+        <div class="mermaid">
+%%{init:{'theme':'dark','themeVariables':{'primaryColor':'#FF6B00','primaryTextColor':'#E5E5E5','primaryBorderColor':'#FF6B00','lineColor':'#FF6B00','secondaryColor':'#001F3F','fontSize':'12px'}}}%%
+stateDiagram-v2
+    [*] --> Fase0
+    Fase0 : Fase 0 · Prototipo
+    Fase0 : HTML + FastAPI + SQLite
+    Fase0 : ZKTeco instalado en desarrollo
+    Fase0 : Checklist OB-001 a OB-015
+    Fase0 --> Fase1 : ROI validado en obra piloto
+    Fase1 : Fase 1 · MVP Core
+    Fase1 : Next.js + PostgreSQL + LangGraph
+    Fase1 : Agentes 01+02+03+04 activos
+    Fase1 : CFDI 4.0 timbrado · Docker
+    Fase1 --> Fase2 : 10+ obras · NPS mayor 8
+    Fase2 : Fase 2 · Compliance + Fintech
+    Fase2 : React Native + WatermelonDB
+    Fase2 : Agent 05 Fintech scoring activo
+    Fase2 : Neo4j + K8s + Wi-Fi sensing
+    Fase2 --> Fase3 : 100+ obras · Revenue positivo
+    Fase3 : Fase 3 · Monopolio
+    Fase3 : FinObra Audit en contratos CMIC
+    Fase3 : Data API + Licencia CNBV IFPE
+    Fase3 : LATAM expansion · Series A
+    Fase3 --> [*] : 500+ clientes · ARR 2M+ USD
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REPOSITORIOS -->
+<section class="bg-white py-16 border-b-4 border-[#1A1A1A]">
+  <div class="max-w-5xl mx-auto px-4 md:px-10">
+    <div class="tag tag-void mb-8 a-up">05 // REPOSITORIOS A FORKEAR</div>
+    <h2 class="font-title font-black italic tracking-brutal uppercase leading-none mb-10 a-right wr" style="font-size:clamp(2rem,6vw,4rem)">
+      <span class="w"><s>FORKEAR</s></span>&nbsp;<span class="text-[#FF6B00]"><span class="w"><s>HOY</s></span></span>
+    </h2>
+
+    <div class="overflow-x-auto border-4 border-[#1A1A1A] a-scale">
+      <table class="min-w-[640px]">
+        <thead>
+          <tr>
+            <th>Prioridad</th>
+            <th>Repositorio</th>
+            <th>Para qué</th>
+            <th>Archivos clave</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="tag risk-high" style="font-size:9px">P0</div></td>
+            <td><a class="repo-link" href="https://github.com/ruvnet/RuView" target="_blank">ruvnet/RuView</a></td>
+            <td class="text-xs">Wi-Fi sensing construcción/safety</td>
+            <td class="text-xs font-mono">docs/edge-modules/security.md · examples/wifi_sensing_demo/</td>
+          </tr>
+          <tr>
+            <td><div class="tag risk-high" style="font-size:9px">P0</div></td>
+            <td><a class="repo-link" href="https://github.com/espressif/esp-csi" target="_blank">espressif/esp-csi</a></td>
+            <td class="text-xs">CSI bajo nivel ESP32</td>
+            <td class="text-xs font-mono">examples/esp-radar/wifi_sensing_demo/ · csi_data_read_parse.py</td>
+          </tr>
+          <tr>
+            <td><div class="tag risk-high" style="font-size:9px">P0</div></td>
+            <td><a class="repo-link" href="https://github.com/seemoo-lab/nexmon_csi" target="_blank">seemoo-lab/nexmon_csi</a></td>
+            <td class="text-xs">CSI en Raspberry Pi 5</td>
+            <td class="text-xs font-mono">Makefile.rpi · utilities/nexutil/ · issue #395</td>
+          </tr>
+          <tr>
+            <td><div class="tag risk-med" style="font-size:9px">P1</div></td>
+            <td><a class="repo-link" href="https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template" target="_blank">wassim249/fastapi-langgraph…</a></td>
+            <td class="text-xs">Template LangGraph + FastAPI prod</td>
+            <td class="text-xs font-mono">Todo el repo — base del backend</td>
+          </tr>
+          <tr>
+            <td><div class="tag risk-med" style="font-size:9px">P1</div></td>
+            <td><a class="repo-link" href="https://github.com/frappe/biometric-attendance-sync-tool" target="_blank">frappe/biometric-attendance-sync-tool</a></td>
+            <td class="text-xs">ZKTeco → sync nómina</td>
+            <td class="text-xs font-mono">biometric_attendance_sync_tool/ completo</td>
+          </tr>
+          <tr>
+            <td><div class="tag risk-med" style="font-size:9px">P1</div></td>
+            <td><a class="repo-link" href="https://github.com/martin-ger/esp_wifi_repeater" target="_blank">martin-ger/esp_wifi_repeater</a></td>
+            <td class="text-xs">Mesh dinámico por obra</td>
+            <td class="text-xs font-mono">Firmware completo · configuraciones automesh</td>
+          </tr>
+          <tr>
+            <td><div class="tag risk-low" style="font-size:9px">P2</div></td>
+            <td><a class="repo-link" href="https://github.com/openNDS/mesh11sd" target="_blank">openNDS/mesh11sd</a></td>
+            <td class="text-xs">Mesh 802.11s backbone OpenWrt</td>
+            <td class="text-xs font-mono">Configs mesh para routers Fase 3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Repo structure -->
+    <div class="border-4 border-[#1A1A1A] p-4 bg-[#E5E5E5] mt-6 a-up d2">
+      <div class="tag tag-void mb-3">&gt; ESTRUCTURA RECOMENDADA DE REPOS</div>
+      <pre class="text-xs font-mono text-gray-700 leading-relaxed overflow-x-auto">github.com/[org]/
+├── finobra-core          ← Backend FastAPI + LangGraph (monorepo)
+├── finobra-web           ← Next.js 15 frontend
+├── finobra-mobile        ← React Native + WatermelonDB
+├── finobra-edge          ← Raspberry Pi sync daemon + PM2
+├── finobra-wifi-sensing  ← Wi-Fi CSI (fork de repos P0)
+└── finobra-infra         ← Docker, K8s manifests, Terraform</pre>
+    </div>
+  </div>
+</section>
+
+<!-- HARDWARE BOM -->
+<section class="bg-[#E5E5E5] py-16 border-b-4 border-[#1A1A1A]">
+  <div class="max-w-5xl mx-auto px-4 md:px-10">
+    <div class="tag tag-orange mb-8 a-up">06 // HARDWARE BOM</div>
+    <h2 class="font-title font-black italic tracking-brutal uppercase leading-none mb-10 a-left wr" style="font-size:clamp(2rem,6vw,4rem)">
+      <span class="w"><s>KIT</s></span>&nbsp;<span class="w"><s>POR</s></span>&nbsp;<span class="text-[#FF6B00]"><span class="w"><s>OBRA</s></span></span>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="a-left">
+        <div class="tag tag-void mb-4">KIT BASE — FASE 0–1</div>
+        <div class="border-4 border-[#1A1A1A] overflow-hidden">
+          <table class="text-xs">
+            <thead><tr><th>Componente</th><th>Modelo</th><th>Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="font-bold">Edge Gateway</td><td>Raspberry Pi 5 (8GB)</td><td class="font-bold text-[#001F3F]">$80 USD</td></tr>
+              <tr><td class="font-bold">Acelerador IA</td><td>Google Coral M.2 TPU</td><td class="font-bold text-[#001F3F]">$25 USD</td></tr>
+              <tr><td class="font-bold">Biométrico</td><td>ZKTeco SpeedFace V5L</td><td class="font-bold text-[#001F3F]">$400 USD</td></tr>
+              <tr><td class="font-bold">Storage edge</td><td>MicroSD 256GB A2</td><td class="font-bold text-[#001F3F]">$20 USD</td></tr>
+              <tr><td class="font-bold">UPS mini</td><td>UPS 5V/3A</td><td class="font-bold text-[#001F3F]">$30 USD</td></tr>
+              <tr class="bg-[#FF6B00] text-white"><td class="font-black">TOTAL KIT BASE</td><td></td><td class="font-black">~$555 USD</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="border-4 border-[#FF6B00] p-3 mt-3 bg-[#FF6B00]/10 text-xs">
+          <strong>ROI:</strong> A $40,000 MXN/semana en fugas detectadas, el kit se paga en <strong>el primer día de uso</strong>.
+        </div>
+      </div>
+      <div class="a-right">
+        <div class="tag tag-void mb-4">ADD-ONS WI-FI SENSING — FASE 2+</div>
+        <div class="border-4 border-[#1A1A1A] overflow-hidden">
+          <table class="text-xs">
+            <thead><tr><th>Componente</th><th>Modelo</th><th>Precio</th></tr></thead>
+            <tbody>
+              <tr><td class="font-bold">Sensor CSI</td><td>ESP32-S3-DevKitC</td><td class="font-bold text-[#001F3F]">$9 USD/nodo</td></tr>
+              <tr><td class="font-bold">LoRaWAN GW</td><td>Dragino LG308</td><td class="font-bold text-[#001F3F]">$150 USD</td></tr>
+              <tr><td class="font-bold">Router mesh</td><td>GL.iNet GL-MT3000</td><td class="font-bold text-[#001F3F]">$80 USD</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- Wi-Fi sensing chart -->
+        <div class="border-4 border-[#1A1A1A] bg-white p-3 mt-3">
+          <div class="text-[10px] font-bold tracking-widest uppercase mb-2">&gt; WI-FI SENSING MARKET (IEEE 802.11bf)</div>
+          <div style="position:relative;height:130px">
+            <canvas id="chartWifi"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELO DE INGRESOS -->
+<section class="bg-white py-16 border-b-4 border-[#1A1A1A]">
+  <div class="max-w-5xl mx-auto px-4 md:px-10">
+    <div class="tag tag-void mb-8 a-up">07 // MODELO DE INGRESOS</div>
+    <h2 class="font-title font-black italic tracking-brutal uppercase leading-none mb-10 a-right wr" style="font-size:clamp(2rem,6vw,4rem)">
+      <span class="w"><s>3</s></span>&nbsp;<span class="w"><s>FUENTES</s></span><br><span class="text-[#FF6B00]"><span class="w"><s>DE INGRESO</s></span></span>
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="border-4 border-[#1A1A1A] p-5 bg-[#1A1A1A] text-white a-up d1">
+        <div class="tag tag-orange mb-4 sharp-clip">STREAM 01 // SAAS</div>
+        <div class="font-title font-black text-4xl italic tracking-brutal text-[#00FF66] mb-2">MRR</div>
+        <div class="text-xs text-gray-400 mb-4 leading-relaxed">Suscripción mensual por obra según número de trabajadores activos.</div>
+        <div class="space-y-2 text-xs border-t border-white/20 pt-3">
+          <div class="flex justify-between"><span class="text-gray-400">Tier S ≤50</span><span class="font-bold">$4,500 MXN</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">Tier M 51–200</span><span class="font-bold">$12,000 MXN</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">Tier L 200+</span><span class="font-bold text-[#FF6B00]">$38,000 MXN</span></div>
+        </div>
+      </div>
+      <div class="border-4 border-[#1A1A1A] p-5 bg-[#E5E5E5] a-up d2">
+        <div class="tag tag-void mb-4 sharp-clip">STREAM 02 // FINTECH</div>
+        <div class="font-title font-black text-4xl italic tracking-brutal mb-2">SPREAD</div>
+        <div class="text-xs text-gray-600 mb-4 leading-relaxed">Comisión por anticipo + interés sobre cartera. Sin buró, scoring propio sobre IMSS.</div>
+        <div class="space-y-2 text-xs border-t border-[#1A1A1A]/20 pt-3">
+          <div class="flex justify-between"><span class="text-gray-500">Tasa mensual</span><span class="font-bold">3.5%</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Comisión dispersión</span><span class="font-bold">0.8%</span></div>
+          <div class="flex justify-between"><span class="text-gray-500">Ticket promedio</span><span class="font-bold text-[#FF6B00]">$3,200 MXN</span></div>
+        </div>
+      </div>
+      <div class="border-4 border-[#1A1A1A] p-5 bg-[#001F3F] text-white a-up d3">
+        <div class="tag tag-orange mb-4 sharp-clip">STREAM 03 // HARDWARE+DATA</div>
+        <div class="font-title font-black text-4xl italic tracking-brutal mb-2">API</div>
+        <div class="text-xs text-gray-400 mb-4 leading-relaxed">Datos agregados anonimizados + venta de hardware Wi-Fi mesh. Año 2 en adelante.</div>
+        <div class="space-y-2 text-xs border-t border-white/20 pt-3">
+          <div class="flex justify-between"><span class="text-gray-400">Data API básico</span><span class="font-bold">$25K USD/año</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">Hardware mesh/obra</span><span class="font-bold">$25–120K MXN</span></div>
+          <div class="flex justify-between"><span class="text-gray-400">Fee auditoría GC</span><span class="font-bold text-[#00FF66]">$65K MXN/mes</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Revenue chart -->
+    <div class="border-4 border-[#1A1A1A] p-4 bg-[#E5E5E5] a-scale">
+      <div class="tag tag-void mb-4">&gt; PROYECCIÓN ARR POR STREAM · 36 MESES</div>
+      <div style="position:relative;height:240px">
+        <canvas id="chartRevenue"></canvas>
+      </div>
+    </div>
+
+    <!-- Metrics -->
+    <div class="grid grid-cols-2 md:grid-cols-4 border-4 border-[#1A1A1A] mt-4 bg-white a-up d2">
+      <div class="p-4 border-r-4 border-[#1A1A1A]">
+        <div class="tag tag-void mb-2" style="font-size:9px">LTV:CAC</div>
+        <div class="font-title font-black text-3xl italic tracking-brutal text-[#FF6B00]">8.4×</div>
+      </div>
+      <div class="p-4 border-r-4 border-[#1A1A1A]">
+        <div class="tag tag-orange mb-2" style="font-size:9px">GROSS MARGIN</div>
+        <div class="font-title font-black text-3xl italic tracking-brutal">78%</div>
+      </div>
+      <div class="p-4 border-r-4 border-[#1A1A1A]">
+        <div class="tag tag-void mb-2" style="font-size:9px">NRR</div>
+        <div class="font-title font-black text-3xl italic tracking-brutal text-[#00FF66]">124%</div>
+      </div>
+      <div class="p-4">
+        <div class="tag tag-orange mb-2" style="font-size:9px">PAYBACK</div>
+        <div class="font-title font-black text-3xl italic tracking-brutal">16<span class="text-base not-italic font-mono">m</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RIESGOS -->
+<section class="bg-[#E5E5E5] py-16 border-b-4 border-[#1A1A1A]">
+  <div class="max-w-5xl mx-auto px-4 md:px-10">
+    <div class="tag tag-void mb-8 a-up">08 // RIESGOS Y MITIGACIONES</div>
+    <h2 class="font-title font-black italic tracking-brutal uppercase leading-none mb-10 a-left wr" style="font-size:clamp(2rem,6vw,4rem)">
+      <span class="w"><s>MATRIZ</s></span>&nbsp;<span class="w"><s>DE</s></span><br><span class="text-[#FF6B00]"><span class="w"><s>RIESGO</s></span></span>
+    </h2>
+    <div class="border-4 border-[#1A1A1A] overflow-x-auto a-scale">
+      <table class="min-w-[600px] text-xs">
+        <thead><tr><th>Riesgo</th><th>P</th><th>Impacto</th><th>Mitigación</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="font-bold">Cambio regulatorio RMF/STPS/IMSS</td>
+            <td><div class="tag risk-high" style="font-size:9px">ALTA</div></td>
+            <td><div class="tag risk-high" style="font-size:9px">ALTO</div></td>
+            <td>Actualización trimestral del Agente 02. Suscripción DOF automática.</td>
+          </tr>
+          <tr>
+            <td class="font-bold">Licencia fintech CNBV rechazada</td>
+            <td><div class="tag risk-med" style="font-size:9px">MEDIA</div></td>
+            <td><div class="tag risk-high" style="font-size:9px">ALTO</div></td>
+            <td>Operar como "comisionista" de banco partner. Proceso CNBV desde Fase 2.</td>
+          </tr>
+          <tr>
+            <td class="font-bold">Competidor grande replica el producto</td>
+            <td><div class="tag risk-med" style="font-size:9px">MEDIA</div></td>
+            <td><div class="tag risk-med" style="font-size:9px">MEDIO</div></td>
+            <td>Datos históricos + contratos CMIC + biométrico offline instalado. Network effects.</td>
+          </tr>
+          <tr>
+            <td class="font-bold">Falsificación de identidad avanzada</td>
+            <td><div class="tag risk-low" style="font-size:9px">BAJA</div></td>
+            <td><div class="tag risk-high" style="font-size:9px">ALTO</div></td>
+            <td>Anti-spoofing ZKTeco V5L + validación cruzada Wi-Fi sensing vs biométrico.</td>
+          </tr>
+          <tr>
+            <td class="font-bold">Conectividad obra interrumpida &gt;72h</td>
+            <td><div class="tag risk-med" style="font-size:9px">MEDIA</div></td>
+            <td><div class="tag risk-med" style="font-size:9px">MEDIO</div></td>
+            <td>SQLite edge + PM2 autorecovery. Nómina en batch al reconectar.</td>
+          </tr>
+          <tr>
+            <td class="font-bold">Datos personales en nube extranjera</td>
+            <td><div class="tag risk-low" style="font-size:9px">BAJA</div></td>
+            <td><div class="tag risk-high" style="font-size:9px">ALTO</div></td>
+            <td>Ollama local para datos sensibles. APIs cloud reciben solo UUID anonimizados.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section class="bg-[#1A1A1A] text-white py-20 border-b-4 border-[#FF6B00] relative overflow-hidden">
+  <canvas class="noise" id="nc2"></canvas>
+  <div class="scanline"></div>
+  <div class="gf absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+    <span class="font-title font-black italic tracking-brutal text-white/5 leading-none" style="font-size:clamp(8rem,28vw,20rem)">FO</span>
+  </div>
+  <div class="max-w-5xl mx-auto px-4 md:px-10 relative z-10 text-center">
+    <div class="tag tag-orange mb-6 a-up">SIGUIENTES PASOS INMEDIATOS</div>
+    <h2 class="font-title font-black italic tracking-brutal uppercase leading-none mb-8 a-up d1 wr" style="font-size:clamp(3rem,10vw,7rem)">
+      <span class="w"><s>SEMANA</s></span>&nbsp;<span class="text-[#FF6B00]"><span class="w"><s>UNO</s></span></span>
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left a-up d2 mb-12">
+      <div class="border-2 border-white/20 p-5 hover:border-[#FF6B00]" style="transition:border-color .3s">
+        <div class="tag tag-orange mb-3">DÍA 1–2</div>
+        <div class="font-bold text-sm mb-2">&gt; Registrar dominios y forkear repos</div>
+        <p class="text-xs text-gray-400">finobra.com + finobra.mx + finobra.com.mx · Crear org GitHub · Fork RuView + esp-csi + fastapi-langgraph template.</p>
+      </div>
+      <div class="border-2 border-white/20 p-5 hover:border-[#FF6B00]" style="transition:border-color .3s">
+        <div class="tag tag-void mb-3">SEMANA 2–3</div>
+        <div class="font-bold text-sm mb-2">&gt; FastAPI skeleton + checklist</div>
+        <p class="text-xs text-gray-400">5 endpoints Fase 0 · OB-001→OB-015 en SQLite · QR reader (Gemini Flash) · Deploy en VPS + dominio.</p>
+      </div>
+      <div class="border-2 border-[#FF6B00] p-5">
+        <div class="tag tag-green mb-3">SEMANA 4</div>
+        <div class="font-bold text-sm mb-2 text-[#00FF66]">&gt; Demo con Flor Ramírez (1 obra)</div>
+        <p class="text-xs text-gray-400">Medir multas/fugas detectadas. Ajustar pricing basado en ROI real. Primer cliente de pago.</p>
+      </div>
+    </div>
+    <div class="font-title font-black italic tracking-brutal uppercase text-white flex items-baseline justify-center gap-2" style="font-size:clamp(2.5rem,8vw,5rem)">
+      FINOBRA<span class="text-[#FF6B00] not-italic font-mono text-2xl">//</span>
+    </div>
+    <div class="text-xs tracking-widest uppercase text-gray-600 mt-2">CENTRAL REGISTRY // SYS_V.26 // ROADMAP 2026–2027</div>
+  </div>
+</section>
+
+<footer class="bg-[#E5E5E5] border-t-4 border-[#1A1A1A]">
+  <div class="max-w-5xl mx-auto px-4 md:px-10 py-5 text-[10px] font-bold text-gray-500 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+    <div class="font-title font-black italic tracking-brutal uppercase text-sm text-[#1A1A1A] flex items-baseline gap-1">
+      FINOBRA<span class="text-[#FF6B00] not-italic font-mono text-xs ml-1">//</span>
+    </div>
+    <span>ROADMAP TÉCNICO Y DE NEGOCIO // 2026–2027</span>
+    <span>ACTUALIZAR: AGO 2026 · NOV 2026 · POST-DOF</span>
+  </div>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('pbar').style.width=((h.scrollTop/(h.scrollHeight-h.clientHeight))*100)+'%';
+},{passive:true});
+
+// Mermaid init
+mermaid.initialize({startOnLoad:true,theme:'dark',themeVariables:{primaryColor:'#FF6B00',primaryTextColor:'#E5E5E5',primaryBorderColor:'#FF6B00',lineColor:'#FF6B00',secondaryColor:'#001F3F',tertiaryColor:'#1A1A1A',fontSize:'12px'},flowchart:{curve:'basis',padding:12,htmlLabels:true}});
+
+// Noise canvas
+function initNoise(id){
+  const c=document.getElementById(id);if(!c)return;
+  const ctx=c.getContext('2d');
+  function r(){c.width=c.offsetWidth;c.height=c.offsetHeight;}
+  r();window.addEventListener('resize',r);
+  (function d(){const i=ctx.createImageData(c.width,c.height);for(let j=0;j<i.data.length;j+=4){const v=Math.random()*255|0;i.data[j]=i.data[j+1]=i.data[j+2]=v;i.data[j+3]=255;}ctx.putImageData(i,0,0);requestAnimationFrame(d);})();
+}
+initNoise('nc');initNoise('nc2');
+
+// Chart defaults
+Chart.defaults.font.family="'JetBrains Mono',monospace";
+Chart.defaults.font.size=10;
+Chart.defaults.color='#888';
+Chart.defaults.plugins.legend.labels.boxWidth=10;
+Chart.defaults.plugins.legend.labels.padding=12;
+
+const O='#FF6B00',B='#001F3F',G='#00FF66',V='#1A1A1A',C='#E5E5E5';
+
+// IntersectionObserver for scroll animations + chart lazy init
+const charts={};
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;
+    // Scroll reveal
+    el.classList.add('in');
+    // Counter
+    if(el.classList.contains('js-count')){
+      const target=parseFloat(el.dataset.t),suf=el.dataset.s||'',start=performance.now(),dur=1500;
+      (function tick(now){
+        const t=Math.min((now-start)/dur,1),ease=1-Math.pow(1-t,3),v=target*ease;
+        el.textContent=(v<10?v.toFixed(1):Math.round(v))+suf;
+        if(t<1)requestAnimationFrame(tick);
+      })(performance.now());
+    }
+    // Lazy chart init
+    const cid=el.id;
+    if(cid&&!charts[cid]){
+      if(cid==='chartTimeline') initTimeline();
+      else if(cid==='chartWifi') initWifi();
+      else if(cid==='chartRevenue') initRevenue();
+    }
+    io.unobserve(el);
+  });
+},{threshold:0.12,rootMargin:'0px 0px -50px 0px'});
+
+document.querySelectorAll('.a-up,.a-left,.a-right,.a-scale,.js-count').forEach(el=>io.observe(el));
+document.querySelectorAll('#chartTimeline,#chartWifi,#chartRevenue').forEach(el=>io.observe(el));
+
+// TIMELINE / ARR CHART
+function initTimeline(){
+  const ctx=document.getElementById('chartTimeline');if(!ctx)return;
+  charts.chartTimeline=new Chart(ctx,{
+    type:'line',
+    data:{
+      labels:['M1','M3','M6','M9','M12','M15','M18','M21','M24','M27','M30','M33','M36'],
+      datasets:[
+        {label:'ARR Total (M USD)',data:[0.01,0.05,0.1,0.4,1.2,2.5,4,5.5,6.5,12,18,22,24],borderColor:O,backgroundColor:'rgba(255,107,0,.12)',fill:true,tension:.4,pointBackgroundColor:O,pointRadius:3,pointHoverRadius:6},
+        {label:'Clientes (obras)',data:[2,5,15,40,120,220,350,500,680,1100,1700,2200,2500],borderColor:G,backgroundColor:'rgba(0,255,102,.08)',fill:true,tension:.4,pointBackgroundColor:G,pointRadius:3,pointHoverRadius:6,yAxisID:'y2'}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      animation:{duration:1800,easing:'easeOutQuart'},
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:true},tooltip:{backgroundColor:V,titleColor:'#fff',bodyColor:'#ccc',borderColor:O,borderWidth:1}},
+      scales:{
+        y:{title:{display:true,text:'ARR M USD'},grid:{color:'rgba(26,26,26,.08)'},ticks:{callback:v=>'$'+v+'M'}},
+        y2:{position:'right',title:{display:true,text:'Clientes'},grid:{display:false},ticks:{callback:v=>v+''}},
+        x:{grid:{color:'rgba(26,26,26,.08)'}}
+      }
+    }
+  });
+}
+
+// WI-FI SENSING MARKET
+function initWifi(){
+  const ctx=document.getElementById('chartWifi');if(!ctx)return;
+  charts.chartWifi=new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['2024','2025','2026','2027','2028','2029','2030','2031','2032','2033'],
+      datasets:[{label:'Mercado Wi-Fi Sensing (B USD)',data:[1.27,1.57,1.95,2.41,2.99,3.70,4.58,5.67,7.02,8.45],backgroundColor:[B,B,O,O,O,O,O,O,O,G],borderColor:V,borderWidth:2}]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      animation:{duration:1400,easing:'easeOutBounce'},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:V,titleColor:'#fff',bodyColor:'#ccc',callbacks:{label:c=>'$'+c.parsed.y+'B USD'}}},
+      scales:{y:{grid:{color:'rgba(26,26,26,.08)'},ticks:{callback:v=>'$'+v+'B'}},x:{grid:{display:false}}}
+    }
+  });
+}
+
+// REVENUE STREAMS STACKED
+function initRevenue(){
+  const ctx=document.getElementById('chartRevenue');if(!ctx)return;
+  charts.chartRevenue=new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:['M6','M9','M12','M15','M18','M21','M24','M27','M30','M33','M36'],
+      datasets:[
+        {label:'SaaS MRR',data:[80,150,840,1750,2800,3850,4550,5600,7000,8400,10500],backgroundColor:'rgba(0,31,63,.8)',stack:'rev'},
+        {label:'Fintech Spread',data:[0,0,120,500,1000,1400,1560,3200,5100,6300,7875],backgroundColor:'rgba(255,107,0,.85)',stack:'rev'},
+        {label:'Hardware + Data API',data:[0,0,60,250,400,550,390,1200,2400,3800,6125],backgroundColor:'rgba(0,255,102,.75)',stack:'rev'}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      animation:{duration:1600,easing:'easeOutQuart'},
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:true},tooltip:{backgroundColor:V,titleColor:'#fff',bodyColor:'#ccc',borderColor:O,borderWidth:1,callbacks:{label:c=>c.dataset.label+': $'+c.parsed.y.toLocaleString()+' K MXN'}}},
+      scales:{
+        x:{stacked:true,grid:{display:false}},
+        y:{stacked:true,grid:{color:'rgba(26,26,26,.08)'},ticks:{callback:v=>'$'+v+'K'}}
+      }
+    }
+  });
+}
+</script>
+</body>
+</html>
