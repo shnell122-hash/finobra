@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "skills": {
+    "animation-basics": {
+      "source": "VideoZero/skills",
+      "sourceType": "github",
+      "skillPath": "animation-basics/SKILL.md",
+      "computedHash": "9c5edbb87637f3c530d65e50461fa7c9d2cd75288187908b7ce4558b1688ba3f"
+    },
+    "manim-composer": {
+      "source": "adithya-s-k/manim_skill",
+      "sourceType": "github",
+      "skillPath": "skills/manim-composer/SKILL.md",
+      "computedHash": "6cd978db31ce962c847783a3c76c099185ed31cad6a37efae591e2a87c50b758"
+    },
+    "manimce-best-practices": {
+      "source": "adithya-s-k/manim_skill",
+      "sourceType": "github",
+      "skillPath": "skills/manimce-best-practices/SKILL.md",
+      "computedHash": "b39acc1024b23c39cfdb187659c2d046277fb030767bbca3a0a3b22bbcf780fb"
+    },
+    "manimgl-best-practices": {
+      "source": "adithya-s-k/manim_skill",
+      "sourceType": "github",
+      "skillPath": "skills/manimgl-best-practices/SKILL.md",
+      "computedHash": "2e6d569180c2e3c52d8d7089b64e952ecc7a200838b14523a8467289da6c4766"
+    },
+    "motion-canvas": {
+      "source": "VideoZero/skills",
+      "sourceType": "github",
+      "skillPath": "motion-canvas/SKILL.md",
+      "computedHash": "e170c9913bc49272685d6b4d0b763ac63687d08bb72abe7638bb495f03f028d3"
+    },
+    "motion-canvas-agent": {
+      "source": "VideoZero/skills",
+      "sourceType": "github",
+      "skillPath": "motion-canvas-agent/SKILL.md",
+      "computedHash": "e6ea4e93b395fc593726bcb6fb737b0c98ee37bc9eebad30a5bab486b9579101"
+    }
+  }
+}
