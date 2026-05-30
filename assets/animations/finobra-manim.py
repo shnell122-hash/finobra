@@ -1,266 +1,239 @@
 """
-FinObra — Manim animation v2
-Skills applied:
-  /cad        → palette E5E5E5 concrete bg · 1A1A1A void · FF6B00 orange · 4-8px strokes
-  /brutalist-html → blueprint grid D0D0D0, uppercase labels, geometric primitives only
-  /design-eng → ease_out_cubic entries · stagger 40ms · scale 0.95→1 + opacity on reveal
-  /impeccable → high contrast · no gradients · thick strokes over soft shadows
+FinObra — Manim ThreeDScene v3
+Skills:
+  /cad          → palette · stroke weights · blueprint grid
+  /brutalist-html → CONCRETE bg · VOID lines · ORANGE · GREEN
+  /design-eng   → ease_out entries · stagger · camera drift for 3D depth
+  /impeccable   → fixed-frame 2D overlays on 3D scene (igloo.inc pattern)
 """
 from manim import *
 import numpy as np
 
-# ── Palette (from /cad + /brutalist-html skills) ───────────────────────────
-CONCRETE   = "#E5E5E5"   # blueprint paper — background
-VOID       = "#1A1A1A"   # structural / lines
-ORANGE     = "#FF6B00"   # safety accent
-BLUE       = "#001F3F"   # deep blue
-GREEN      = "#00FF66"   # compliance
-GRID_COL   = "#CCCCCC"   # blueprint grid (darker than concrete = visible)
-WHITE      = "#FFFFFF"
-DARK_FILL  = "#2C2C2C"   # dark concrete for filled elements
-
-FONT = "Liberation Mono"
+CONCRETE   = "#E5E5E5"
+VOID       = "#1A1A1A"
+ORANGE     = "#FF6B00"
+GREEN      = "#00FF66"
+BLUE       = "#001F3F"
+STEEL      = "#B0B8BF"
+DARK_STEEL = "#606870"
+GRID_COL   = "#CCCCCC"
+FONT       = "Liberation Mono"
 
 
-def ibeam_pts(w=0.55, h=3.0, tf=0.14, tw=0.10):
-    """12-vertex I-beam cross-section — proper H profile"""
-    hw, hh, htw = w/2, h/2, tw/2
-    return [np.array([x, y, 0]) for x, y in [
-        [-hw,  hh],      [ hw,  hh],
-        [ hw,  hh-tf],   [ htw,  hh-tf],
-        [ htw, -hh+tf],  [ hw,  -hh+tf],
-        [ hw,  -hh],     [-hw,  -hh],
-        [-hw,  -hh+tf],  [-htw, -hh+tf],
-        [-htw,  hh-tf],  [-hw,   hh-tf],
-    ]]
+def ibeam3d(cx, base_y, cz, h=4.2, fw=0.75, ft=0.14, fd=0.18, wt=0.09):
+    """I-beam column: 3 Prisms (bottom flange · web · top flange)"""
+    web_h = h - 2 * ft
+    style = dict(fill_opacity=1, stroke_color=VOID, stroke_width=1.5)
+
+    bf = Prism([fw, ft, fd], fill_color=STEEL).move_to([cx, base_y + ft/2,      cz])
+    w  = Prism([wt, web_h, fd*0.55], fill_color=DARK_STEEL).move_to([cx, base_y + ft + web_h/2, cz])
+    tf = Prism([fw, ft, fd], fill_color=STEEL).move_to([cx, base_y + h - ft/2,  cz])
+
+    for p in (bf, w, tf):
+        p.set_stroke(color=VOID, width=1.5)
+        p.set_fill(opacity=1)
+
+    return VGroup(bf, w, tf)
 
 
-class FinobraBeamsFlow(Scene):
+class FinobraBeamsFlow(ThreeDScene):
     def construct(self):
         self.camera.background_color = CONCRETE
-        self._phase_grid_title()
-        self._phase_beams()
-        self._phase_dataflow()
-        self._phase_stamps()
-        self.wait(1.5)
 
-    # ── Phase 1: Blueprint grid + title ────────────────────────────────────
-    def _phase_grid_title(self):
-        # Blueprint grid: visible darker lines on concrete
-        grid = VGroup()
-        for x in np.arange(-7.5, 8.0, 0.9):
-            grid.add(Line([x, -4.5, 0], [x, 4.5, 0],
-                          stroke_color=GRID_COL, stroke_width=1.2))
-        for y in np.arange(-4.5, 5.0, 0.9):
-            grid.add(Line([-7.5, y, 0], [7.5, y, 0],
-                          stroke_color=GRID_COL, stroke_width=1.2))
+        # ── Camera: isometric 3/4 view ─────────────────────────────────────
+        self.set_camera_orientation(phi=68 * DEGREES, theta=-48 * DEGREES, zoom=0.78)
 
-        # Accent corner crosses — technical drawing style
-        corners = [[-6.5, 3.5, 0], [6.5, 3.5, 0], [-6.5, -3.5, 0], [6.5, -3.5, 0]]
-        crosses = VGroup()
-        for c in corners:
-            cx, cy = c[0], c[1]
-            crosses.add(Line([cx-0.25, cy, 0], [cx+0.25, cy, 0],
-                             stroke_color=ORANGE, stroke_width=3))
-            crosses.add(Line([cx, cy-0.25, 0], [cx, cy+0.25, 0],
-                             stroke_color=ORANGE, stroke_width=3))
+        # ── 2D fixed overlays (title block) ────────────────────────────────
+        title = Text("FIN//OBRA",
+                     font=FONT, weight=BOLD, color=ORANGE, font_size=76)
+        sub   = Text("DEL PLANO A LA OBRA VIVA",
+                     font=FONT, color=VOID, font_size=18)
+        tag   = Text("// OBRA_01  //  COMPLIANCE · NÓMINA · FINTECH",
+                     font=FONT, color=BLUE, font_size=11)
+        hdr   = VGroup(title, sub, tag).arrange(DOWN, buff=0.14, aligned_edge=LEFT)
+        hdr.to_corner(UL, buff=0.38)
+        rule  = Line(LEFT*0.05, RIGHT*3.8, stroke_color=VOID, stroke_width=2.5
+                     ).next_to(hdr, DOWN, buff=0.12).align_to(hdr, LEFT)
 
-        # Title block — top left, blueprint style
-        title = Text("FINOBRA", font=FONT, weight=BOLD,
-                     color=ORANGE, font_size=90)
-        sub   = Text("DEL PLANO A LA OBRA VIVA", font=FONT,
-                     color=VOID, font_size=20)
-        tag   = Text("// CONSTRUCTION MANAGEMENT SYSTEM", font=FONT,
-                     color=BLUE, font_size=14)
-        hdr   = VGroup(title, sub, tag).arrange(DOWN, buff=0.15, aligned_edge=LEFT)
-        hdr.to_corner(UL, buff=0.45)
+        self.add_fixed_in_frame_mobjects(hdr, rule)
+        self.play(FadeIn(title, shift=DOWN*0.15, run_time=0.5))
+        self.play(FadeIn(sub, shift=DOWN*0.1, run_time=0.3),
+                  FadeIn(tag, run_time=0.3),
+                  Create(rule, run_time=0.4))
+        self.wait(0.2)
 
-        # Underline below title
-        rule = Line(
-            hdr.get_left() + LEFT*0.05,
-            hdr.get_right() + RIGHT*0.05,
-            stroke_color=VOID, stroke_width=3
-        ).next_to(hdr, DOWN, buff=0.12)
+        # ── Floor slab ─────────────────────────────────────────────────────
+        floor = Prism([6.8, 0.22, 5.2], fill_color="#AAAAAA")
+        floor.set_stroke(color=VOID, width=1.5)
+        floor.set_fill(opacity=1)
+        floor.move_to([0, -2.2, -0.1])
 
-        self.play(
-            LaggedStart(*[Create(l) for l in grid], lag_ratio=0.004, run_time=0.8),
-            FadeIn(crosses, run_time=0.5),
-            run_time=0.9,
-        )
-        self.play(
-            FadeIn(title, shift=DOWN*0.2, run_time=0.55),
-        )
-        self.play(
-            FadeIn(sub, shift=DOWN*0.1, run_time=0.35),
-            FadeIn(tag, shift=DOWN*0.1, run_time=0.35),
-            Create(rule, run_time=0.4),
-        )
-        self.wait(0.25)
+        self.play(floor.animate.set_opacity(1), run_time=0.01)
+        self.add(floor)
+        self.play(floor.animate.shift(ORIGIN), run_time=0.01)
+        self.play(FadeIn(floor, shift=DOWN * 0.3, run_time=0.6))
 
-    # ── Phase 2: I-beam columns + cross-beams ──────────────────────────────
-    def _phase_beams(self):
-        col_xs = [-3.3, -1.1, 1.1, 3.3]
+        # ── I-beam columns (4 corners) ─────────────────────────────────────
+        base_y = -2.1
+        col_specs = [
+            (-2.7, base_y, -1.9),
+            ( 2.7, base_y, -1.9),
+            (-2.7, base_y,  1.7),
+            ( 2.7, base_y,  1.7),
+        ]
+        columns = [ibeam3d(*sp) for sp in col_specs]
 
-        # I-beam columns: VOID outline, WHITE fill → maximum contrast on concrete bg
-        columns = VGroup()
-        for cx in col_xs:
-            col = Polygon(*ibeam_pts(w=0.55, h=3.2, tf=0.14, tw=0.10),
-                          stroke_color=VOID,  stroke_width=3.5,
-                          fill_color=WHITE,   fill_opacity=1.0,
-                          ).move_to([cx, -0.5, 0])
-            columns.add(col)
-
-        # Start offscreen below — design-eng: nothing appears from nothing
+        # Start below floor
         for col in columns:
-            col.shift(DOWN * 6)
+            col.shift(DOWN * 5.5)
+            self.add(col)
 
-        # Staggered rise — ease_out_cubic per /design-eng
         self.play(
             LaggedStart(*[
-                col.animate.shift(UP * 6).set_rate_func(rate_functions.ease_out_cubic)
+                col.animate.shift(UP * 5.5).set_rate_func(rate_functions.ease_out_cubic)
                 for col in columns
-            ], lag_ratio=0.16, run_time=2.0),
+            ], lag_ratio=0.2, run_time=2.3),
         )
 
-        # Orange flange marks — 8px accent strokes (/cad: accent = 8px)
-        flanges = VGroup()
-        for cx in col_xs:
-            for fy in [1.1, -2.1]:
-                flanges.add(Line(
-                    [cx - 0.275, fy, 0], [cx + 0.275, fy, 0],
-                    stroke_color=ORANGE, stroke_width=8
-                ))
-
-        # Horizontal cross-beams — VOID outline, fill slightly lighter
+        # ── Cross-beams ────────────────────────────────────────────────────
+        beam_ys = [-0.35, 1.25]
         crossbeams = VGroup()
-        cb_ys = [0.9, -0.5, -1.9]
-        for y in cb_ys:
-            cb = Rectangle(width=7.2, height=0.19,
-                           stroke_color=VOID, stroke_width=2.5,
-                           fill_color=WHITE, fill_opacity=1.0
-                           ).move_to([0, y, 0])
-            crossbeams.add(cb)
-
-        # Orange top-edge stripe on each cross-beam
-        cb_accents = VGroup()
-        for y in cb_ys:
-            cb_accents.add(Line(
-                [-3.5, y + 0.095, 0], [3.5, y + 0.095, 0],
-                stroke_color=ORANGE, stroke_width=3
-            ))
-
-        # Column labels — blueprint dimension style
-        labels = VGroup()
-        for i, cx in enumerate(col_xs):
-            lbl = Text(f"C{i+1:02d}", font=FONT, color=BLUE,
-                       font_size=14).move_to([cx, -2.4, 0])
-            labels.add(lbl)
+        for by in beam_ys:
+            for (bx, bz, bw, bd) in [
+                (0, -1.9, 6.0, 0.16),   # front
+                (0,  1.7, 6.0, 0.16),   # back
+                (-2.7, -0.1, 0.16, 4.0), # left side
+                ( 2.7, -0.1, 0.16, 4.0), # right side
+            ]:
+                cb = Prism([bw, 0.17, bd], fill_color=STEEL)
+                cb.set_stroke(color=VOID, width=1.2)
+                cb.set_fill(opacity=1)
+                cb.move_to([bx, by, bz])
+                crossbeams.add(cb)
 
         self.play(
-            LaggedStart(*[GrowFromCenter(f) for f in flanges], lag_ratio=0.06, run_time=0.7),
+            LaggedStart(*[FadeIn(cb, shift=UP*0.05) for cb in crossbeams],
+                        lag_ratio=0.04, run_time=0.9),
         )
-        self.play(
-            LaggedStart(*[Create(cb) for cb in crossbeams], lag_ratio=0.2, run_time=0.9),
-            LaggedStart(*[Create(a) for a in cb_accents], lag_ratio=0.2, run_time=0.7),
-        )
-        self.play(
-            LaggedStart(*[FadeIn(lbl, shift=UP*0.1) for lbl in labels],
-                        lag_ratio=0.1, run_time=0.5),
-        )
-        self.wait(0.3)
 
-    # ── Phase 3: Data flow ──────────────────────────────────────────────────
-    def _phase_dataflow(self):
-        node_pos = [
-            [-5.8,  2.8, 0], [ 5.8,  2.8, 0],
-            [-5.8, -2.8, 0], [ 5.8, -2.8, 0],
-        ]
+        # ── Orange flange accent lines (2D overlay) ────────────────────────
+        accents = VGroup()
+        for side in [-1, 1]:
+            for fy in [-0.32, 1.28]:
+                accents.add(Line(
+                    [-3.8, fy + side*0.09, 0], [3.8, fy + side*0.09, 0],
+                    stroke_color=ORANGE, stroke_width=4,
+                ))
+        self.add_fixed_in_frame_mobjects(accents)
+        self.play(LaggedStart(*[Create(a) for a in accents],
+                              lag_ratio=0.06, run_time=0.5))
 
-        # Edge nodes — VOID fill with ORANGE border (high contrast)
+        # ── Slow camera drift (reveals 3D depth) ───────────────────────────
+        self.begin_ambient_camera_rotation(rate=0.04)
+
+        # ── Data nodes (2D overlay) ────────────────────────────────────────
+        node_pos = [UL*3.2, UR*3.2, DL*2.8, DR*2.8]
         nodes = VGroup()
         for pos in node_pos:
-            box = Square(0.50,
-                         stroke_color=ORANGE, stroke_width=4,
-                         fill_color=DARK_FILL, fill_opacity=1
-                         ).move_to(pos)
+            sq  = Square(0.45, stroke_color=ORANGE, stroke_width=3.5,
+                         fill_color=VOID, fill_opacity=1).move_to(pos)
             dot = Dot(point=pos, radius=0.07, color=ORANGE)
-            tag = Text("NODE", font=FONT, color=ORANGE, font_size=13
-                       ).next_to(box, DOWN, buff=0.08)
-            nodes.add(VGroup(box, dot, tag))
+            nodes.add(VGroup(sq, dot))
 
-        # Hub — large VOID circle with ORANGE ring
-        hub = Circle(0.55,
-                     stroke_color=ORANGE, stroke_width=7,
-                     fill_color=DARK_FILL, fill_opacity=1
-                     ).move_to(ORIGIN)
-        hub_lbl = Text("HUB", font=FONT, weight=BOLD,
-                       color=ORANGE, font_size=22).move_to(ORIGIN)
+        hub_circ = Circle(0.52, stroke_color=ORANGE, stroke_width=6,
+                          fill_color=VOID, fill_opacity=1).move_to(ORIGIN + DOWN*0.2)
+        hub_txt  = Text("HUB", font=FONT, weight=BOLD,
+                        color=ORANGE, font_size=18).move_to(ORIGIN + DOWN*0.2)
 
+        self.add_fixed_in_frame_mobjects(nodes, hub_circ, hub_txt)
         self.play(
-            LaggedStart(*[FadeIn(n, scale=0.7) for n in nodes], lag_ratio=0.1, run_time=0.7),
-            FadeIn(VGroup(hub, hub_lbl), scale=0.7, run_time=0.5),
+            LaggedStart(*[FadeIn(n, scale=0.7) for n in nodes], lag_ratio=0.1, run_time=0.6),
+            FadeIn(hub_circ, scale=0.7, run_time=0.4),
+            FadeIn(hub_txt, run_time=0.4),
         )
 
-        # Dashed paths node→hub
-        paths = VGroup()
+        # Dashed lines + packets
+        paths  = VGroup()
         for pos in node_pos:
-            paths.add(DashedLine(pos, ORIGIN,
-                                 dash_length=0.18, stroke_color=VOID,
-                                 stroke_width=1.8))
+            paths.add(DashedLine(pos, ORIGIN + DOWN*0.2,
+                                 dash_length=0.17, stroke_color=BLUE,
+                                 stroke_width=2.5))
+        self.add_fixed_in_frame_mobjects(paths)
         self.play(LaggedStart(*[Create(p) for p in paths],
-                              lag_ratio=0.08, run_time=0.6))
+                              lag_ratio=0.1, run_time=0.6))
 
-        # Packets — filled ORANGE squares traveling to hub (ease-in-out per /design-eng)
         for pos in node_pos:
-            pkt = Square(0.18,
-                         fill_color=ORANGE, fill_opacity=1,
+            pkt = Square(0.16, fill_color=ORANGE, fill_opacity=1,
                          stroke_width=0).move_to(pos)
-            self.add(pkt)
-            self.play(
-                pkt.animate.move_to(ORIGIN).set_opacity(0),
-                run_time=0.38,
-                rate_func=rate_functions.ease_in_out_sine,
-            )
+            self.add_fixed_in_frame_mobjects(pkt)
+            self.play(pkt.animate.move_to(ORIGIN + DOWN*0.2).set_opacity(0),
+                      run_time=0.35,
+                      rate_func=rate_functions.ease_in_out_sine)
 
-        # Hub receive pulse
-        self.play(
-            hub.animate.set_stroke(color=WHITE, width=12).set_fill(ORANGE, 0.3),
-            run_time=0.18,
-        )
-        self.play(
-            hub.animate.set_stroke(color=ORANGE, width=7).set_fill(DARK_FILL, 1),
-            run_time=0.3,
-        )
-        self.wait(0.3)
+        # Hub pulse
+        self.play(hub_circ.animate.set_stroke(color=WHITE, width=11).set_fill(ORANGE, 0.25),
+                  run_time=0.18)
+        self.play(hub_circ.animate.set_stroke(color=ORANGE, width=6).set_fill(VOID, 1),
+                  run_time=0.3)
 
-    # ── Phase 4: Compliance stamps ──────────────────────────────────────────
-    def _phase_stamps(self):
+        # ── Biometric scan (2D overlay) ────────────────────────────────────
+        scan = Line([-6.5, -3.8, 0], [6.5, -3.8, 0],
+                    stroke_color=ORANGE, stroke_width=3.5)
+        bio_lbl = Text("BIOMETRIC LOCK", font=FONT, color=ORANGE,
+                       font_size=15).shift(RIGHT*2.3 + DOWN*3.5)
+
+        brackets = VGroup(
+            Line([-5.5, 2.8, 0], [-4.7, 2.8, 0], stroke_color=ORANGE, stroke_width=4),
+            Line([-5.5, 2.8, 0], [-5.5, 2.0, 0], stroke_color=ORANGE, stroke_width=4),
+            Line([ 5.5, 2.8, 0], [ 4.7, 2.8, 0], stroke_color=ORANGE, stroke_width=4),
+            Line([ 5.5, 2.8, 0], [ 5.5, 2.0, 0], stroke_color=ORANGE, stroke_width=4),
+            Line([-5.5,-2.8, 0], [-4.7,-2.8, 0], stroke_color=ORANGE, stroke_width=4),
+            Line([-5.5,-2.8, 0], [-5.5,-2.0, 0], stroke_color=ORANGE, stroke_width=4),
+            Line([ 5.5,-2.8, 0], [ 4.7,-2.8, 0], stroke_color=ORANGE, stroke_width=4),
+            Line([ 5.5,-2.8, 0], [ 5.5,-2.0, 0], stroke_color=ORANGE, stroke_width=4),
+        )
+        self.add_fixed_in_frame_mobjects(scan, bio_lbl, brackets)
+        self.play(FadeIn(brackets, run_time=0.3))
+        self.play(
+            scan.animate.shift(UP * 6.6).set_rate_func(rate_functions.linear),
+            FadeIn(bio_lbl, run_time=0.2),
+            run_time=1.4,
+        )
+
+        # ── Compliance stamps (2D overlay) ─────────────────────────────────
         stamp_specs = [
-            ("REPSE  [OK]", [-2.5, -3.6, 0], -4),
-            ("SIROC  [OK]", [ 2.5, -3.6, 0],  4),
+            ("REPSE [OK]",    LEFT*4.8 + DOWN*1.2, -5),
+            ("IMSS//SAT [OK]",RIGHT*3.6 + UP*0.8,   4),
+            ("SIROC [OK]",    LEFT*4.5 + UP*1.5,   -3),
         ]
         stamps = VGroup()
-        for txt, pos, rot_deg in stamp_specs:
-            rect = Rectangle(width=3.0, height=0.80,
-                             stroke_color=GREEN, stroke_width=6,
-                             fill_color=DARK_FILL, fill_opacity=1
-                             ).move_to(pos)
-            lbl  = Text(txt, font=FONT, weight=BOLD,
-                        color=GREEN, font_size=28).move_to(pos)
+        for txt, pos, rot in stamp_specs:
+            rect = Rectangle(width=2.9, height=0.72,
+                             stroke_color=GREEN, stroke_width=5,
+                             fill_color=VOID, fill_opacity=0.92).move_to(pos)
+            lbl  = Text(txt, font=FONT, weight=BOLD, color=GREEN,
+                        font_size=24).move_to(pos)
             grp  = VGroup(rect, lbl)
-            grp.scale(0.85).rotate(np.radians(rot_deg))  # /design-eng: scale 0.85→1
+            grp.scale(0.85).rotate(np.radians(rot))
             stamps.add(grp)
 
-        # Reveal: scale 0.85→1 + ease_out per /design-eng compliance stamp rule
+        self.add_fixed_in_frame_mobjects(stamps)
         self.play(
             LaggedStart(*[
-                AnimationGroup(
-                    stamps[i].animate
-                              .scale(1/0.85)
-                              .rotate(np.radians(-stamp_specs[i][2]))
-                              .set_rate_func(rate_functions.ease_out_cubic),
-                )
-                for i in range(len(stamps))
-            ], lag_ratio=0.35, run_time=0.9),
+                grp.animate.scale(1/0.85).set_rate_func(rate_functions.ease_out_cubic)
+                for grp in stamps
+            ], lag_ratio=0.3, run_time=0.9),
         )
-        self.wait(0.5)
+
+        # ── Status bar (2D overlay) ────────────────────────────────────────
+        bar_bg  = Rectangle(width=15, height=0.5,
+                            fill_color=ORANGE, fill_opacity=1,
+                            stroke_width=0).to_edge(DOWN, buff=0)
+        bar_txt = Text("FINOBRA  //  OBRA_01  //  SISTEMA ACTIVO",
+                       font=FONT, weight=BOLD, color=VOID,
+                       font_size=14).to_edge(DOWN, buff=0.18)
+        self.add_fixed_in_frame_mobjects(bar_bg, bar_txt)
+        self.play(FadeIn(bar_bg, bar_txt, run_time=0.35))
+
+        self.wait(1.8)
+        self.stop_ambient_camera_rotation()
