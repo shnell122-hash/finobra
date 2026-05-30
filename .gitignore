@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+assets/animations/media/
+assets/animations/finobra-manim-opt.gif
