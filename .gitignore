@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 assets/animations/media/
 assets/animations/finobra-manim-opt.gif
+assets/motion-canvas/node_modules/
+assets/motion-canvas/dist/
+assets/motion-canvas/output/
+.agents/
