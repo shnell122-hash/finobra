@@ -1,0 +1,276 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* ── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --void:    #020C1B;
+  --blue:    #001F3F;
+  --mid:     #0A1628;
+  --cream:   #F7F4EF;
+  --muted:   #6B7C93;
+  --orange:  #FF6B00;
+  --gold:    #C9933A;
+  --green:   #00FF66;
+  --red:     #FF3B30;
+  --border:  #1A3050;
+  --border2: #2A4A70;
+}
+
+/* ── RESET ───────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--cream);
+  font-family: 'JetBrains Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── PROGRESS BAR ────────────────────────────────────────── */
+#pbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--orange);
+  z-index: 9999;
+  transition: width 80ms linear;
+  pointer-events: none;
+}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────── */
+.t-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.t-display {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.t-section {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  color: var(--cream);
+}
+
+.t-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ── TAGS ────────────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  border: 1px solid var(--border2);
+  padding: 0.25rem 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tag-orange { border-color: var(--orange); color: var(--orange); }
+.tag-green  { border-color: var(--green);  color: var(--green); }
+.tag-red    { border-color: var(--red);    color: var(--red); }
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-block;
+  border: 3px solid var(--orange);
+  background: var(--orange);
+  color: var(--void);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  user-select: none;
+}
+.btn-primary:hover { background: var(--void); color: var(--orange); }
+.btn-primary:active { transform: scale(0.97); transition: transform 80ms ease-out; }
+
+.btn-outline {
+  display: inline-block;
+  border: 2px solid var(--border2);
+  background: transparent;
+  color: var(--cream);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 180ms ease-out, color 180ms ease-out;
+}
+.btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+
+/* ── LAYOUT ──────────────────────────────────────────────── */
+.section-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.section-pad { padding: 6rem 0; }
+
+/* ── CARDS ───────────────────────────────────────────────── */
+.card      { border: 2px solid var(--border2); background: var(--mid); padding: 1.5rem; }
+.card-dark { border: 2px solid var(--border2); background: var(--blue); padding: 1.5rem; }
+.card-orange { border: 2px solid var(--orange); background: var(--orange); color: var(--void); padding: 1.5rem; }
+.card-void { border: 2px solid var(--border); background: var(--void); padding: 1.5rem; }
+
+/* ── HERO ────────────────────────────────────────────────── */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3.5rem;
+  align-items: center;
+  min-height: calc(100vh - 80px);
+  padding: 4rem 0 3rem;
+}
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: 56% 1fr; padding: 0; }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 2px solid var(--border2);
+}
+.kpi-cell {
+  background: var(--mid);
+  padding: 1rem 1.25rem;
+}
+
+/* ── SECTION GRID ────────────────────────────────────────── */
+.grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 768px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── MARQUEE ─────────────────────────────────────────────── */
+@keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.mq-wrap { overflow: hidden; border-top: 2px solid var(--border2); border-bottom: 2px solid var(--border2); background: var(--orange); }
+.mq-inner { display: flex; animation: mq 30s linear infinite; white-space: nowrap; }
+
+/* ── SCANLINE ────────────────────────────────────────────── */
+@keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(110vh); } }
+.scanline-overlay { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.scanline-line { position: absolute; left: 0; right: 0; height: 1px; background: rgba(0,255,102,0.06); animation: scan 5s linear infinite; }
+
+/* ── BLINK ───────────────────────────────────────────────── */
+@keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
+.blink { animation: blink 1s step-end infinite; }
+
+/* ── CHAOS FLICKER ───────────────────────────────────────── */
+@keyframes chaos { 0%,100%{opacity:1;transform:none} 20%{opacity:0.3;transform:translateX(2px)} 50%{opacity:0.7;} 75%{opacity:0.4;transform:translateX(-1px)} }
+.chaos { animation: chaos 0.5s ease-in-out infinite; }
+
+/* ── STAMP IN ────────────────────────────────────────────── */
+@keyframes stamp-in { 0%{transform:scale(0.85) rotate(-3deg);opacity:0} 100%{transform:scale(1) rotate(0deg);opacity:1} }
+.stamp-in { animation: stamp-in 200ms ease-out forwards; }
+
+/* ── SEMAPHORE ───────────────────────────────────────────── */
+.semaph-dot { transition: background 400ms ease-out, box-shadow 400ms ease-out; }
+.semaph-red.active    { background: var(--red)!important; box-shadow: 0 0 16px var(--red); }
+.semaph-yellow.active { background: var(--gold)!important; box-shadow: 0 0 16px var(--gold); }
+.semaph-green.active  { background: var(--green)!important; box-shadow: 0 0 24px var(--green); }
+
+/* ── PACKET BLINK ────────────────────────────────────────── */
+@keyframes pkt-blink { 0%,100%{r:5} 50%{r:7} }
+
+/* ── FORM ────────────────────────────────────────────────── */
+.form-input {
+  width: 100%;
+  background: var(--blue);
+  border: 2px solid var(--border2);
+  color: var(--cream);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  transition: border-color 120ms ease-out;
+  appearance: none;
+}
+.form-input:focus { border-color: var(--orange); }
+.form-input::placeholder { color: var(--muted); }
+.form-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+/* ── HOW IT WORKS STEPS ──────────────────────────────────── */
+.step-num {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  font-size: 3rem;
+  color: var(--orange);
+  opacity: 0.25;
+  line-height: 1;
+}
+
+/* ── COMPLIANCE BADGE ────────────────────────────────────── */
+.comp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 2px solid var(--green);
+  padding: 0.35rem 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+/* ── SEPARATOR ───────────────────────────────────────────── */
+.sep { height: 2px; background: var(--border); }
+
+/* ── METRIC BIG ──────────────────────────────────────────── */
+.metric-big {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+/* ── REDUCED MOTION ──────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

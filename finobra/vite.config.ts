@@ -1,14 +1,17 @@
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 import { resolve } from 'path';
 
 export default defineConfig({
   base: '/finobra/',
+  plugins: [react()],
   build: {
     rollupOptions: {
       input: {
         estudio: resolve(__dirname, 'estudio.html'),
         presentacion: resolve(__dirname, 'presentacion.html'),
         roadmap: resolve(__dirname, 'roadmap.html'),
+        landing: resolve(__dirname, 'landing.html'),
       },
     },
   },

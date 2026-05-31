@@ -70,7 +70,7 @@ def main():
 
     # Upload HTML files
     print("HTML files:")
-    for html in ["finobra-estudio.html", "finobra-presentacion.html", "roadmap.html"]:
+    for html in ["finobra-estudio.html", "finobra-presentacion.html", "roadmap.html", "landing.html"]:
         local = os.path.join(DIST, html)
         if os.path.exists(local):
             upload_file(local, f"{REMOTE}/{html}")
@@ -89,9 +89,10 @@ def main():
     print(f"Assets count: {r.get('output', r).strip()}")
 
     print("\n==> URLs:")
-    print("  http://ruby.lease/finobra/finobra-estudio.html")
-    print("  http://ruby.lease/finobra/finobra-presentacion.html")
-    print("  http://ruby.lease/finobra/roadmap.html")
+    print("  https://ruby.lease/finobra/landing.html  (landing)")
+    print("  https://ruby.lease/finobra/estudio")
+    print("  https://ruby.lease/finobra/presentacion")
+    print("  https://ruby.lease/finobra/roadmap")
 
 
 if __name__ == "__main__":
