@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import AnimationPreview from './AnimationPreview';
 import Session1 from './Session1';
+import Session2 from './Session2';
 
 const SESSIONS = [
   { id: 0, label: 'S0 · PRIMITIVOS', desc: 'Hero 3D · Señales básicas · Cobertura' },
   { id: 1, label: 'S1 · INMERSIVO',  desc: 'Fly-through · Glow · Mesh reveal · RuView' },
+  { id: 2, label: 'S2 · SISTEMA',    desc: 'Sin puntos ciegos · 4 fases unificadas · 18s loop' },
 ];
 
 function PreviewApp() {
@@ -57,7 +59,7 @@ function PreviewApp() {
 
       {/* Session content */}
       <div style={{ flex:1, display:'flex', flexDirection:'column' }}>
-        {session === 0 ? <AnimationPreview /> : <Session1 />}
+        {session === 0 ? <AnimationPreview /> : session === 1 ? <Session1 /> : <Session2 />}
       </div>
     </div>
   );
