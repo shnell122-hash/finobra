@@ -12,6 +12,7 @@ export default defineConfig({
         presentacion: resolve(__dirname, 'presentacion.html'),
         roadmap: resolve(__dirname, 'roadmap.html'),
         landing: resolve(__dirname, 'landing.html'),
+        preview: resolve(__dirname, 'preview.html'),
       },
     },
   },
