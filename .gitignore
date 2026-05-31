@@ -6,3 +6,5 @@ assets/motion-canvas/node_modules/
 assets/motion-canvas/dist/
 assets/motion-canvas/output/
 .agents/
+finobra/dist/
+finobra/node_modules/
