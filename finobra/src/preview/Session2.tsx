@@ -58,8 +58,8 @@ const CAM_PATH = new THREE.CatmullRomCurve3([
   new THREE.Vector3(0, 8, 0),     // 0.50 inside top (end phase 1)
   new THREE.Vector3(0, 4, 0),     // 0.65 mid building
   new THREE.Vector3(2, 1.2, 2),   // 0.75 ground (end phase 2)
-  new THREE.Vector3(-14,12,14),   // 0.90 pulling back for full view
-  new THREE.Vector3(-20,14,18),   // 1.0  full system view (phase 3)
+  new THREE.Vector3(-8, 3.5, 13), // 0.90 low pull-back — WiFi rings fill foreground
+  new THREE.Vector3(-12, 4, 16),  // 1.0  low angle: rings expand across screen (phase 3)
 ]);
 
 // Sensor nodes positioned around building perimeter + top
@@ -147,7 +147,7 @@ function S2Inner({ progress }: { progress: React.MutableRefObject<number> }) {
   // Pre-computed geometry (once each)
   const slabEdge = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(BW,0.2,BD)), []);
   const colEdge  = useMemo(() => new THREE.EdgesGeometry(new THREE.BoxGeometry(0.45,FH,0.45)), []);
-  const ringGeo  = useMemo(() => new THREE.RingGeometry(0.88,1.0,64), []);
+  const ringGeo  = useMemo(() => new THREE.RingGeometry(1.0,1.07,64), []);
 
   // Dynamic materials (opacity/emissive mutated in useFrame)
   const mSlab = useMemo(() => new THREE.MeshStandardMaterial({
@@ -201,9 +201,9 @@ function S2Inner({ progress }: { progress: React.MutableRefObject<number> }) {
     mCol.emissiveIntensity  = bP * 0.7;
     mBeam.emissiveIntensity = bP * 0.5;
 
-    // Phase 1: sensors light up + pulse
-    mSensor.opacity = sP;
-    mSensor.emissiveIntensity = sP * pulse * 1.5;
+    // Phase 1: sensors — large, brilliant, impossible to miss
+    mSensor.opacity = Math.min(0.95, sP * 1.1);
+    mSensor.emissiveIntensity = sP * pulse * 5.0;
 
     // Phase 2: workers appear (stagger 40ms — design-eng FinObra rule)
     mWorkers.forEach((mat, i) => {
@@ -215,9 +215,9 @@ function S2Inner({ progress }: { progress: React.MutableRefObject<number> }) {
     // Phase 3: WiFi rings expand (scale from 0.85 = nothing appears from nothing — design-eng)
     if (wifiGroupRef.current) {
       wifiGroupRef.current.children.forEach((child, i) => {
-        const ph = ((t*0.4 + i/7) % 1);
-        child.scale.setScalar((0.1 + ph*7.5) * rfP);
-        mWifi[i].opacity = Math.max(0, (1-ph)*0.45*rfP);
+        const ph = ((t*0.35 + i/7) % 1);
+        child.scale.setScalar((0.1 + ph*15) * rfP);
+        mWifi[i].opacity = Math.max(0, (1-ph)*0.75*rfP);
       });
     }
   });
@@ -261,10 +261,10 @@ function S2Inner({ progress }: { progress: React.MutableRefObject<number> }) {
       {/* ── Sensor nodes ──────────────────────────── */}
       {SENSOR_NODES.map((pos,i) => (
         <group key={i} position={pos.toArray() as [number,number,number]}>
-          <mesh material={mSensor}><sphereGeometry args={[0.22,12,12]} /></mesh>
+          <mesh material={mSensor}><sphereGeometry args={[0.52,16,16]} /></mesh>
           {/* Coverage radius glow ring */}
           <mesh material={mSensor} rotation={[-Math.PI/2,0,0]}>
-            <ringGeometry args={[1.8,2.0,48]} />
+            <ringGeometry args={[3.8,4.1,64]} />
           </mesh>
         </group>
       ))}
@@ -297,7 +297,7 @@ function S2Inner({ progress }: { progress: React.MutableRefObject<number> }) {
       </lineSegments>
 
       {/* ── WiFi rings (phase 3) ───────────────────── */}
-      <group ref={wifiGroupRef} rotation={[-Math.PI/2,0,0]} position={[0,0.1,0]}>
+      <group ref={wifiGroupRef} rotation={[-Math.PI/2,0,0]} position={[0,1.5,0]}>
         {Array.from({length:7}, (_,i) => (
           <mesh key={i} geometry={ringGeo} material={mWifi[i]} />
         ))}
@@ -314,6 +314,60 @@ function S2Scene({ progress }: { progress: React.MutableRefObject<number> }) {
     <Canvas camera={{ position:[22,16,22], fov:52 }} style={{ width:'100%', height:'100%' }} gl={{ antialias:true }}>
       <S2Inner progress={progress} />
     </Canvas>
+  );
+}
+
+// ── Phase HUD — brief label flash on phase change ──────
+const PHASE_HUD_LABELS = ['01 · LA OBRA','02 · SENSORES','03 · CONEXIONES','04 · VIGILANCIA'];
+
+function PhaseHUD({ progress }: { progress: React.MutableRefObject<number> }) {
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const labelRef = useRef<HTMLDivElement>(null);
+  const prevPhase = useRef(-1);
+
+  useEffect(() => {
+    let raf: number;
+    const tick = () => {
+      const ph = Math.min(3, Math.floor(progress.current * 4));
+      if (ph !== prevPhase.current) {
+        prevPhase.current = ph;
+        if (labelRef.current) labelRef.current.textContent = PHASE_HUD_LABELS[ph];
+        if (wrapRef.current) {
+          wrapRef.current.style.opacity = '1';
+          wrapRef.current.style.transform = 'translateY(0)';
+          setTimeout(() => {
+            if (wrapRef.current) {
+              wrapRef.current.style.opacity = '0';
+              wrapRef.current.style.transform = 'translateY(-6px)';
+            }
+          }, 2200);
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [progress]);
+
+  return (
+    <div ref={wrapRef} style={{
+      position:'absolute', top:'0.8rem', left:'0.8rem',
+      pointerEvents:'none',
+      opacity:0,
+      transform:'translateY(-6px)',
+      transition:'opacity 0.25s ease-out, transform 0.25s ease-out',
+      background:'rgba(1,10,24,0.82)',
+      border:`1px solid ${C.orange}`,
+      padding:'0.35rem 0.65rem',
+    }}>
+      <div ref={labelRef} style={{
+        fontFamily:"'JetBrains Mono',monospace",
+        fontSize:'0.7rem',
+        fontWeight:700,
+        color:C.orange,
+        letterSpacing:'0.14em',
+      }}>01 · LA OBRA</div>
+    </div>
   );
 }
 
@@ -481,6 +535,7 @@ export default function Session2() {
       {/* Main 3D viewport — fills all remaining space */}
       <div style={{ flex:1, position:'relative', minHeight:0, overflow:'hidden' }}>
         <S2Scene progress={progress} />
+        <PhaseHUD progress={progress} />
         <S2Metrics progress={progress} />
         <ProgressBar progress={progress} />
       </div>
