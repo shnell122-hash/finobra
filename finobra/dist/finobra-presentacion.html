@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinObra — Pitch Deck Inversionistas 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,700;0,900;1,900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{orange:'#FF6B00',blue:'#001F3F',concrete:'#E5E5E5',void:'#1A1A1A',green:'#00FF66'},fontFamily:{title:['Inter','sans-serif'],mono:['JetBrains Mono','monospace']}}}}
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E5E5E5;font-family:'JetBrains Mono',monospace;color:#1A1A1A}
+.tb{letter-spacing:-0.06em}
+.sc{clip-path:polygon(0 0,100% 0,100% 85%,93% 100%,0 100%)}
+#pbar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#FF6B00,#00FF66);z-index:9999;transition:width .1s linear}
+.a-up{opacity:0;transform:translateY(48px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.a-up.in{opacity:1;transform:none}
+.a-left{opacity:0;transform:translateX(-64px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.a-left.in{opacity:1;transform:none}
+.a-right{opacity:0;transform:translateX(64px);transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.a-right.in{opacity:1;transform:none}
+.a-scale{opacity:0;transform:scale(.88);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.a-scale.in{opacity:1;transform:scale(1)}
+.d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.36s}.d4{transition-delay:.52s}.d5{transition-delay:.7s}
+.bfill{width:0!important;transition:width 1.6s cubic-bezier(.16,1,.3,1)}
+.bfill.in{width:var(--w)!important}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-inner{display:flex;animation:mq 28s linear infinite;white-space:nowrap}
+@keyframes gd{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-18px) scale(1.02)}}
+.gd{animation:gd 9s ease-in-out infinite}
+@keyframes scan{0%{top:-4%}100%{top:104%}}
+.scanline{position:absolute;left:0;right:0;height:2px;background:rgba(255,107,0,.08);animation:scan 4s linear infinite;pointer-events:none;z-index:0}
+@keyframes pdot{0%,100%{opacity:1}50%{opacity:.3}}
+.pdot{animation:pdot 1.4s ease-in-out infinite}
+@keyframes sp{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.3)}}
+.sp{animation:sp 2s ease-in-out infinite}
+@keyframes cnt{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.cnt-ready{animation:cnt .5s cubic-bezier(.16,1,.3,1) forwards}
+canvas.chart-c{width:100%!important}
+.no-radius{border-radius:0!important}
+.b4{border-width:4px}
+</style>
+  <script type="module" crossorigin src="/assets/presentacion-BxBwpyXr.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/utils-DU6xX_5g.js">
+</head>
+<body>
+<div id="pbar"></div>
+
+<!-- NAV -->
+<nav style="position:fixed;top:4px;left:0;right:0;z-index:50;background:#1A1A1A;border-bottom:3px solid #FF6B00;padding:10px 48px;display:flex;justify-content:space-between;align-items:center">
+  <span style="font-family:Inter,sans-serif;font-weight:900;font-style:italic;font-size:1.1rem;letter-spacing:-0.06em;color:#fff;text-transform:uppercase">FINOBRA<span style="color:#FF6B00;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.85rem;margin-left:4px">//</span></span>
+  <div style="display:flex;gap:10px;align-items:center">
+    <span style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#888;text-transform:uppercase">SYS_V.26</span>
+    <button style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:#FF6B00;color:#fff;border:none;padding:8px 18px;cursor:pointer">SOLICITAR DEMO</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 01 PORTADA                                  -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s01" style="position:relative;min-height:100vh;background:#1A1A1A;color:#fff;display:flex;align-items:flex-end;overflow:hidden;padding-top:64px">
+  <canvas id="nc" style="position:absolute;inset:0;opacity:.04;pointer-events:none;z-index:0;width:100%;height:100%"></canvas>
+  <div class="scanline"></div>
+  <div class="gd" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;color:rgba(255,255,255,.04);font-size:clamp(8rem,25vw,20rem);user-select:none;z-index:0;line-height:1">FO</div>
+
+  <div style="position:relative;z-index:2;width:100%;max-width:1152px;margin:0 auto;padding:0 48px 64px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end">
+      <div>
+        <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:24px;display:flex;align-items:center;gap:12px">
+          <span style="display:inline-block;width:24px;height:2px;background:#FF6B00"></span>PLATAFORMA REGULATORIA + FINTECH · CONSTRUCCIÓN MÉXICO 2026
+        </div>
+        <h1 class="a-up d1 tb" style="font-family:Inter,sans-serif;font-weight:900;font-style:italic;font-size:clamp(6rem,20vw,13rem);line-height:.9;text-transform:uppercase;margin:0 0 16px">
+          FIN<span style="color:#FF6B00">OBRA</span>
+        </h1>
+        <div class="a-up d2" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:20px">//&nbsp; SYS_V.26 &nbsp;//</div>
+        <div class="a-up d2" style="background:#FF6B00;color:#1A1A1A;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;display:inline-block;margin-bottom:24px">SYS_V.26</div>
+        <p class="a-up d3" style="font-size:.8rem;color:#9ca3af;max-width:480px;line-height:1.7;margin:0 0 28px">
+          End-to-end compliance, nómina digital y fintech para el sector construcción en México. El único sistema que habla el idioma de la obra.
+        </p>
+        <div class="a-up d4" style="display:flex;flex-wrap:wrap;gap:10px">
+          <span class="sc" style="background:#FF6B00;color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px">REPSE AUTOMATIZADO</span>
+          <span class="sc" style="background:#001F3F;border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px">NÓMINA DIGITAL</span>
+          <span class="sc" style="background:#00FF66;color:#1A1A1A;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px">ANTICIPO NÓMINA</span>
+        </div>
+      </div>
+
+      <div class="a-right d1">
+        <!-- Hero chart cards -->
+        <div style="border:4px solid #1A1A1A;background:#fff;color:#1A1A1A;padding:24px">
+          <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:5px 10px;display:inline-block;margin-bottom:20px">EDGE NODE: CONNECTED // 120HZ</div>
+          <div style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:8px"><span style="font-weight:700">&gt; BIOMÉTRICO OFFLINE</span><span style="color:#FF6B00;font-weight:700">98%</span></div>
+            <div style="border:2px solid #1A1A1A;background:#E5E5E5;height:14px"><div class="bfill" style="height:100%;background:#001F3F;--w:98%"></div></div>
+          </div>
+          <div style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:8px"><span style="font-weight:700">&gt; COMPLIANCE REPSE</span><span style="color:#00FF66;font-weight:700">VÁLIDO</span></div>
+            <div style="border:2px solid #1A1A1A;background:#E5E5E5;height:14px"><div class="bfill" style="height:100%;background:#00FF66;--w:100%"></div></div>
+          </div>
+          <div style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:8px"><span style="font-weight:700">&gt; DISPERSIÓN NÓMINA</span><span style="color:#FF6B00;font-weight:700">$40K MXN/SEM</span></div>
+            <div style="border:2px solid #1A1A1A;background:#E5E5E5;height:14px"><div class="bfill" style="height:100%;background:#FF6B00;--w:85%"></div></div>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:3px solid #1A1A1A">
+            <canvas id="heroChart" height="90" style="width:100%"></canvas>
+          </div>
+          <div style="margin-top:10px;font-size:.55rem;color:#9ca3af;display:flex;justify-content:space-between">
+            <span>RUNNING: PM2_EDGE_DAEMON</span><span class="pdot" style="color:#00FF66">● LIVE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="position:absolute;bottom:32px;right:48px;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2">
+      <div class="sp" style="width:2px;height:48px;background:linear-gradient(to bottom,#FF6B00,transparent)"></div>
+      <span style="font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:#4b5563;writing-mode:vertical-rl">SCROLL</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE 1 -->
+<div style="overflow:hidden;border-top:4px solid #1A1A1A;border-bottom:4px solid #1A1A1A;padding:12px 0;background:#FF6B00">
+  <div class="mq-inner" style="color:#1A1A1A;font-weight:700;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase">
+    <span style="padding:0 32px">REPSE // SIROC // IMSS // INFONAVIT // SAT CFDI 4.0 // STPS // BIOMÉTRICO OFFLINE // ANTICIPO NÓMINA // SCORING PARAMÉTRICO // CNBV COMPLIANT // 139,000 EMPRESAS REPSE // 1.8M TRABAJADORES // </span>
+    <span style="padding:0 32px">REPSE // SIROC // IMSS // INFONAVIT // SAT CFDI 4.0 // STPS // BIOMÉTRICO OFFLINE // ANTICIPO NÓMINA // SCORING PARAMÉTRICO // CNBV COMPLIANT // 139,000 EMPRESAS REPSE // 1.8M TRABAJADORES // </span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 02 EL PROBLEMA                              -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s02" style="background:#E5E5E5;border-top:4px solid #1A1A1A;padding:96px 0">
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>02 // EL PROBLEMA</span><span style="flex:1;max-width:60px;height:2px;background:#1A1A1A;display:inline-block"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start">
+      <div class="a-left">
+        <h2 class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.92;text-transform:uppercase;margin:0 0 24px">
+          CONSTRUIR<br>ES <span style="color:#FF6B00">ILEGAL</span><br>EN PAPEL
+        </h2>
+        <p style="font-size:.8rem;color:#4b5563;line-height:1.7;max-width:440px;margin:0 0 24px">
+          Las constructoras mexicanas operan con 12+ obligaciones regulatorias simultáneas. Sin tecnología especializada, el incumplimiento es la norma, no la excepción.
+        </p>
+        <div style="border:4px solid #1A1A1A;background:#1A1A1A;color:#E5E5E5;padding:20px">
+          <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:8px">SISTEMA DE ALERTAS</div>
+          <canvas id="probChart" height="160"></canvas>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="a-up d1" style="border:4px solid #1A1A1A;padding:20px;background:#fff">
+          <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:12px">MÓDULO: PROBLEMA A</div>
+          <div style="font-size:2.5rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;color:#FF6B00;line-height:1">$850K</div>
+          <div style="font-size:.7rem;font-weight:700;margin:4px 0 12px">&gt; MXN/AÑO EN MULTAS IMSS</div>
+          <div style="border:2px solid #1A1A1A;background:#E5E5E5;height:12px"><div class="bfill" style="height:100%;background:#FF6B00;--w:85%"></div></div>
+          <div style="font-size:.6rem;color:#9ca3af;margin-top:8px">Costo promedio por empresa sin sistema de compliance activo</div>
+        </div>
+        <div class="a-up d2" style="border:4px solid #1A1A1A;padding:20px;background:#fff">
+          <div style="background:#FF6B00;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:12px">MÓDULO: PROBLEMA B</div>
+          <div style="font-size:2.5rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;line-height:1">18 HRS</div>
+          <div style="font-size:.7rem;font-weight:700;margin:4px 0 12px">&gt; SEMANALES EN TRÁMITES MANUALES</div>
+          <div style="border:2px solid #1A1A1A;background:#E5E5E5;height:12px"><div class="bfill" style="height:100%;background:#001F3F;--w:72%"></div></div>
+          <div style="font-size:.6rem;color:#9ca3af;margin-top:8px">Tiempo perdido vs empresa digitalizada con FinObra</div>
+        </div>
+        <div class="a-up d3" style="border:4px solid #1A1A1A;padding:20px;background:#fff">
+          <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:12px">MÓDULO: PROBLEMA C</div>
+          <div style="font-size:2.5rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;line-height:1">72%</div>
+          <div style="font-size:.7rem;font-weight:700;margin:4px 0 12px">&gt; TRABAJADORES SIN CUENTA BANCARIA</div>
+          <div style="border:2px solid #1A1A1A;background:#E5E5E5;height:12px"><div class="bfill" style="height:100%;background:#00FF66;--w:72%"></div></div>
+          <div style="font-size:.6rem;color:#9ca3af;margin-top:8px">Obreros pagados en efectivo sin acceso a servicios financieros</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 03 EL DOLOR CUANTIFICADO                   -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s03" style="background:#1A1A1A;color:#fff;border-top:4px solid #1A1A1A;padding:96px 0;position:relative;overflow:hidden">
+  <div class="scanline"></div>
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px;position:relative;z-index:2">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>03 // EL DOLOR CUANTIFICADO</span><span style="flex:1;max-width:60px;height:2px;background:#FF6B00;display:inline-block"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center">
+      <div>
+        <div class="a-left">
+          <div style="font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#888;margin-bottom:12px">PÉRDIDA SEMANAL ESTIMADA</div>
+          <div id="bigCounter" class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(3rem,10vw,7rem);line-height:.9;color:#FF6B00">$40,000<br><span style="font-size:.4em;color:#fff">MXN/SEM</span></div>
+          <p style="font-size:.8rem;color:#9ca3af;line-height:1.7;max-width:400px;margin:24px 0">
+            Cada semana sin FinObra: trabajadores fantasma en nómina, retenciones incorrectas y multas IMSS acumuladas. La sangría es real y medible.
+          </p>
+        </div>
+        <div class="a-left d2" style="display:flex;flex-direction:column;gap:10px">
+          <div style="border:2px solid rgba(255,255,255,.15);padding:14px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:.7rem;font-weight:700">Trabajadores fantasma</span>
+            <span style="font-size:.7rem;color:#FF6B00;font-weight:700">$18,000 MXN</span>
+          </div>
+          <div style="border:2px solid rgba(255,255,255,.15);padding:14px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:.7rem;font-weight:700">Retenciones incorrectas</span>
+            <span style="font-size:.7rem;color:#FF6B00;font-weight:700">$12,000 MXN</span>
+          </div>
+          <div style="border:2px solid rgba(255,255,255,.15);padding:14px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:.7rem;font-weight:700">Multas & recargos IMSS</span>
+            <span style="font-size:.7rem;color:#FF6B00;font-weight:700">$10,000 MXN</span>
+          </div>
+          <div style="border:2px solid #FF6B00;padding:14px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,107,0,.1)">
+            <span style="font-size:.7rem;font-weight:700;color:#FF6B00">TOTAL SEMANAL</span>
+            <span style="font-size:1rem;font-family:Inter,sans-serif;font-weight:900;color:#FF6B00">$40,000 MXN</span>
+          </div>
+        </div>
+      </div>
+      <div class="a-right d1" style="border:4px solid rgba(255,255,255,.15);padding:24px;background:#0d0d0d">
+        <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:16px">ACUMULACIÓN DE PÉRDIDA — 52 SEMANAS</div>
+        <canvas id="leakChart" height="260"></canvas>
+        <div style="margin-top:12px;font-size:.55rem;color:#555;text-align:right">SIN FINOBRA — FUGA ANUAL: $2,080,000 MXN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 04 LA SOLUCIÓN: FINOBRA                     -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s04" style="background:#E5E5E5;border-top:4px solid #1A1A1A;padding:96px 0">
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>04 // LA SOLUCIÓN: FINOBRA</span><span style="flex:1;max-width:60px;height:2px;background:#1A1A1A;display:inline-block"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:64px">
+      <div class="a-left">
+        <h2 class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.92;text-transform:uppercase;margin:0 0 24px">
+          UN SISTEMA<br>PARA <span style="color:#FF6B00">TODO</span>
+        </h2>
+        <p style="font-size:.8rem;color:#4b5563;line-height:1.7;max-width:440px;margin:0 0 24px">
+          FinObra integra en una sola plataforma lo que antes requería 5+ sistemas: biométrico offline, nómina digital, compliance regulatorio automatizado y fintech integrada para el obrero.
+        </p>
+        <div style="border:2px solid #1A1A1A;background:rgba(0,255,102,.1);padding:16px;display:flex;align-items:center;gap:12px">
+          <span class="pdot" style="width:10px;height:10px;background:#00FF66;display:inline-block;border:1px solid #1A1A1A"></span>
+          <span style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase">CHECKLIST REPSE: VÁLIDO — SISTEMA ACTIVO</span>
+        </div>
+      </div>
+      <div class="a-right d1" style="border:4px solid #1A1A1A;background:#1A1A1A;padding:24px">
+        <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:16px">RADAR DE COBERTURA DEL SISTEMA</div>
+        <canvas id="radarChart" height="220"></canvas>
+      </div>
+    </div>
+    <!-- 6 Module Grid -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div class="a-up d1" style="border:4px solid #1A1A1A;background:#fff;padding:20px">
+        <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:12px">MÓDULO 01</div>
+        <div style="font-size:1.8rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;margin-bottom:4px">BIOMÉTRICO</div>
+        <div style="font-size:.6rem;color:#9ca3af;margin-bottom:12px;text-transform:uppercase;font-weight:700">&gt; OFFLINE READY</div>
+        <canvas id="spark1" height="50"></canvas>
+        <div style="margin-top:12px;font-size:2rem;font-family:Inter,sans-serif;font-weight:900;color:#FF6B00">98%</div>
+        <div style="font-size:.6rem;color:#6b7280">Sync rate promedio</div>
+      </div>
+      <div class="a-up d2" style="border:4px solid #1A1A1A;background:#FF6B00;color:#fff;padding:20px">
+        <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:12px">MÓDULO 02</div>
+        <div style="font-size:1.8rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;margin-bottom:4px">COMPLIANCE</div>
+        <div style="font-size:.6rem;color:rgba(255,255,255,.7);margin-bottom:12px;text-transform:uppercase;font-weight:700">&gt; MULTI-AGENTE</div>
+        <canvas id="spark2" height="50"></canvas>
+        <div style="margin-top:12px;font-size:2rem;font-family:Inter,sans-serif;font-weight:900">12</div>
+        <div style="font-size:.6rem;color:rgba(255,255,255,.7)">Entes regulatorios cubiertos</div>
+      </div>
+      <div class="a-up d3" style="border:4px solid #1A1A1A;background:#001F3F;color:#fff;padding:20px">
+        <div style="background:#FF6B00;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:12px">MÓDULO 03</div>
+        <div style="font-size:1.8rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;margin-bottom:4px">NÓMINA</div>
+        <div style="font-size:.6rem;color:rgba(255,255,255,.7);margin-bottom:12px;text-transform:uppercase;font-weight:700">&gt; CFDI 4.0</div>
+        <canvas id="spark3" height="50"></canvas>
+        <div style="margin-top:12px;font-size:2rem;font-family:Inter,sans-serif;font-weight:900;color:#00FF66">$0</div>
+        <div style="font-size:.6rem;color:rgba(255,255,255,.6)">Multas con sistema activo</div>
+      </div>
+      <div class="a-up d1" style="border:4px solid #1A1A1A;background:#E5E5E5;padding:20px">
+        <div style="background:#FF6B00;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:12px">MÓDULO 04</div>
+        <div style="font-size:1.8rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;margin-bottom:4px">FINTECH</div>
+        <div style="font-size:.6rem;color:#6b7280;margin-bottom:12px;text-transform:uppercase;font-weight:700">&gt; ANTICIPO 24H</div>
+        <canvas id="spark4" height="50"></canvas>
+        <div style="margin-top:12px;font-size:2rem;font-family:Inter,sans-serif;font-weight:900;color:#FF6B00">24h</div>
+        <div style="font-size:.6rem;color:#6b7280">Anticipo de nómina</div>
+      </div>
+      <div class="a-up d2" style="border:4px solid #1A1A1A;background:#fff;padding:20px">
+        <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:12px">MÓDULO 05</div>
+        <div style="font-size:1.8rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;margin-bottom:4px">STPS</div>
+        <div style="font-size:.6rem;color:#9ca3af;margin-bottom:12px;text-transform:uppercase;font-weight:700">&gt; DC-3 / DC-4</div>
+        <canvas id="spark5" height="50"></canvas>
+        <div style="margin-top:12px;font-size:2rem;font-family:Inter,sans-serif;font-weight:900">100%</div>
+        <div style="font-size:.6rem;color:#6b7280">Capacitación al día</div>
+      </div>
+      <div class="a-up d3" style="border:4px solid #1A1A1A;background:#1A1A1A;color:#fff;padding:20px">
+        <div style="background:#00FF66;color:#1A1A1A;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:12px">MÓDULO 06</div>
+        <div style="font-size:1.8rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;margin-bottom:4px">ANALYTICS</div>
+        <div style="font-size:.6rem;color:#9ca3af;margin-bottom:12px;text-transform:uppercase;font-weight:700">&gt; CFO DASHBOARD</div>
+        <canvas id="spark6" height="50"></canvas>
+        <div style="margin-top:12px;font-size:2rem;font-family:Inter,sans-serif;font-weight:900;color:#00FF66">360°</div>
+        <div style="font-size:.6rem;color:#9ca3af">Visibilidad total</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 05 CÓMO FUNCIONA                            -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s05" style="background:#fff;border-top:4px solid #1A1A1A;padding:96px 0">
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>05 // CÓMO FUNCIONA</span><span style="flex:1;max-width:60px;height:2px;background:#1A1A1A;display:inline-block"></span>
+    </div>
+    <h2 class="a-left tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(2rem,5vw,4rem);line-height:.92;text-transform:uppercase;margin:0 0 48px">
+      ARQUITECTURA<br>DEL <span style="color:#FF6B00">SISTEMA</span>
+    </h2>
+    <!-- Flow diagram -->
+    <div style="display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:8px">
+      <div class="a-up d1" style="flex:1;min-width:140px;border:4px solid #1A1A1A;padding:20px;background:#E5E5E5;position:relative">
+        <div style="background:#1A1A1A;color:#fff;font-size:.5rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:10px">STEP 01</div>
+        <div style="font-size:.9rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;margin-bottom:8px">MOBILE APP</div>
+        <div style="font-size:.6rem;color:#6b7280;line-height:1.6">Obrero registra asistencia offline. GPS + biometría.</div>
+        <div style="position:absolute;right:-16px;top:50%;transform:translateY(-50%);z-index:5;font-size:1.2rem;font-weight:900;color:#FF6B00">→</div>
+      </div>
+      <div style="width:32px;flex-shrink:0"></div>
+      <div class="a-up d2" style="flex:1;min-width:140px;border:4px solid #1A1A1A;padding:20px;background:#1A1A1A;color:#fff;position:relative">
+        <div style="background:#FF6B00;color:#fff;font-size:.5rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:10px">STEP 02</div>
+        <div style="font-size:.9rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;margin-bottom:8px">EDGE RPi5<br>/ ZKTECO</div>
+        <div style="font-size:.6rem;color:#9ca3af;line-height:1.6">Nodo local. Procesa sin internet. Sincroniza al reconectar.</div>
+        <div style="position:absolute;right:-16px;top:50%;transform:translateY(-50%);z-index:5;font-size:1.2rem;font-weight:900;color:#FF6B00">→</div>
+      </div>
+      <div style="width:32px;flex-shrink:0"></div>
+      <div class="a-up d3" style="flex:1;min-width:140px;border:4px solid #1A1A1A;padding:20px;background:#001F3F;color:#fff;position:relative">
+        <div style="background:#FF6B00;color:#fff;font-size:.5rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:10px">STEP 03</div>
+        <div style="font-size:.9rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;margin-bottom:8px">AGENT<br>INTAKE</div>
+        <div style="font-size:.6rem;color:rgba(255,255,255,.6);line-height:1.6">Ingesta, valida y normaliza datos. Detecta anomalías.</div>
+        <div style="position:absolute;right:-16px;top:50%;transform:translateY(-50%);z-index:5;font-size:1.2rem;font-weight:900;color:#FF6B00">→</div>
+      </div>
+      <div style="width:32px;flex-shrink:0"></div>
+      <div class="a-up d3" style="flex:1;min-width:140px;border:4px solid #1A1A1A;padding:20px;background:#FF6B00;color:#fff;position:relative">
+        <div style="background:#1A1A1A;color:#fff;font-size:.5rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:10px">STEP 04</div>
+        <div style="font-size:.9rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;margin-bottom:8px">AGENT<br>COMPLIANCE</div>
+        <div style="font-size:.6rem;color:rgba(255,255,255,.8);line-height:1.6">Verifica REPSE, SIROC, IMSS, STPS. Genera alertas.</div>
+        <div style="position:absolute;right:-16px;top:50%;transform:translateY(-50%);z-index:5;font-size:1.2rem;font-weight:900;color:#1A1A1A">→</div>
+      </div>
+      <div style="width:32px;flex-shrink:0"></div>
+      <div class="a-up d4" style="flex:1;min-width:140px;border:4px solid #1A1A1A;padding:20px;background:#E5E5E5;position:relative">
+        <div style="background:#00FF66;color:#1A1A1A;font-size:.5rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:10px">STEP 05</div>
+        <div style="font-size:.9rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;margin-bottom:8px">SEMÁFORO<br>REPSE</div>
+        <div style="font-size:.6rem;color:#6b7280;line-height:1.6">Verde / Amarillo / Rojo. Visible para empresa y auditor.</div>
+        <div style="position:absolute;right:-16px;top:50%;transform:translateY(-50%);z-index:5;font-size:1.2rem;font-weight:900;color:#FF6B00">→</div>
+      </div>
+      <div style="width:32px;flex-shrink:0"></div>
+      <div class="a-up d5" style="flex:1;min-width:140px;border:4px solid #1A1A1A;padding:20px;background:#1A1A1A;color:#fff">
+        <div style="background:#00FF66;color:#1A1A1A;font-size:.5rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:10px">STEP 06</div>
+        <div style="font-size:.9rem;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.04em;text-transform:uppercase;margin-bottom:8px">NÓMINA<br>+ FINTECH</div>
+        <div style="font-size:.6rem;color:#9ca3af;line-height:1.6">Dispersión + CFDI + anticipo de nómina en 24h.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 06 DIFERENCIADORES                          -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s06" style="background:#1A1A1A;color:#fff;border-top:4px solid #1A1A1A;padding:96px 0;position:relative;overflow:hidden">
+  <div class="scanline"></div>
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px;position:relative;z-index:2">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>06 // DIFERENCIADORES</span><span style="flex:1;max-width:60px;height:2px;background:#FF6B00;display:inline-block"></span>
+    </div>
+    <h2 class="a-left tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.92;text-transform:uppercase;margin:0 0 48px">
+      NADIE LO<br>RESUELVE <span style="color:#FF6B00">TODO</span>
+    </h2>
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start">
+      <div class="a-left d1" style="border:4px solid rgba(255,255,255,.15);background:#0d0d0d;padding:24px">
+        <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:16px">RADAR: FINOBRA VS COMPETIDORES</div>
+        <canvas id="compRadar" height="280"></canvas>
+      </div>
+      <div class="a-right d1">
+        <table style="width:100%;border-collapse:collapse;font-size:.7rem">
+          <thead>
+            <tr style="background:#FF6B00;color:#fff">
+              <th style="padding:10px 12px;text-align:left;font-weight:700;border:2px solid #1A1A1A">FUNCIÓN</th>
+              <th style="padding:10px 8px;text-align:center;font-weight:700;border:2px solid #1A1A1A">FIN<span style="color:#1A1A1A">OBRA</span></th>
+              <th style="padding:10px 8px;text-align:center;font-weight:700;border:2px solid #1A1A1A">SAP</th>
+              <th style="padding:10px 8px;text-align:center;font-weight:700;border:2px solid #1A1A1A">ASPEL</th>
+              <th style="padding:10px 8px;text-align:center;font-weight:700;border:2px solid #1A1A1A">PROCORE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#1a1a1a">
+              <td style="padding:9px 12px;border:1px solid rgba(255,255,255,.1)">REPSE Automatizado</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66;font-weight:700">✓</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+            </tr>
+            <tr style="background:#111">
+              <td style="padding:9px 12px;border:1px solid rgba(255,255,255,.1)">Biométrico Offline</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66;font-weight:700">✓</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#FF6B00">parcial</td>
+            </tr>
+            <tr style="background:#1a1a1a">
+              <td style="padding:9px 12px;border:1px solid rgba(255,255,255,.1)">Anticipo de Nómina</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66;font-weight:700">✓</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+            </tr>
+            <tr style="background:#111">
+              <td style="padding:9px 12px;border:1px solid rgba(255,255,255,.1)">CFDI 4.0 Timbrado</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66;font-weight:700">✓</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66">✓</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66">✓</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+            </tr>
+            <tr style="background:#1a1a1a">
+              <td style="padding:9px 12px;border:1px solid rgba(255,255,255,.1)">Sector Construcción</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66;font-weight:700">✓</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#FF6B00">parcial</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66">✓</td>
+            </tr>
+            <tr style="background:#111">
+              <td style="padding:9px 12px;border:1px solid rgba(255,255,255,.1)">Precio PYME</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66;font-weight:700">✓</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#00FF66">✓</td>
+              <td style="padding:9px 8px;text-align:center;border:1px solid rgba(255,255,255,.1);color:#666">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 07 MERCADO Y OPORTUNIDAD                    -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s07" style="background:#E5E5E5;border-top:4px solid #1A1A1A;padding:96px 0">
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>07 // MERCADO Y OPORTUNIDAD</span><span style="flex:1;max-width:60px;height:2px;background:#1A1A1A;display:inline-block"></span>
+    </div>
+    <h2 class="a-left tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(2rem,5vw,4rem);line-height:.92;text-transform:uppercase;margin:0 0 48px">
+      $2.1B USD<br>DE <span style="color:#FF6B00">MERCADO</span>
+    </h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;margin-bottom:48px">
+      <div class="a-left d1" style="border:4px solid #1A1A1A;background:#fff;padding:24px">
+        <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:16px">TAM / SAM / SOM — MERCADO MX</div>
+        <canvas id="marketBar" height="200"></canvas>
+      </div>
+      <div class="a-right d1" style="border:4px solid #1A1A1A;background:#1A1A1A;color:#fff;padding:24px">
+        <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:16px">SOFTWARE CONSTRUCCIÓN GLOBAL ($B USD)</div>
+        <canvas id="growthChart" height="200"></canvas>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:4px solid #1A1A1A">
+      <div class="a-up d1" style="padding:24px;border-right:4px solid #1A1A1A;background:#FF6B00;color:#fff">
+        <div style="font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-bottom:8px">TAM TOTAL</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2.2rem;line-height:1">$2.1B</div>
+        <div style="font-size:.6rem;color:rgba(255,255,255,.7);margin-top:4px">USD software REPSE + nómina MX</div>
+      </div>
+      <div class="a-up d2" style="padding:24px;border-right:4px solid #1A1A1A;background:#E5E5E5">
+        <div style="font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#888;margin-bottom:8px">SAM CONSTRUCCIÓN</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2.2rem;line-height:1">$480M</div>
+        <div style="font-size:.6rem;color:#6b7280;margin-top:4px">USD segmento construcción</div>
+      </div>
+      <div class="a-up d3" style="padding:24px;border-right:4px solid #1A1A1A;background:#001F3F;color:#fff">
+        <div style="font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:8px">SOM AÑO 3</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2.2rem;line-height:1;color:#00FF66">$24M</div>
+        <div style="font-size:.6rem;color:rgba(255,255,255,.5);margin-top:4px">USD ARR objetivo</div>
+      </div>
+      <div class="a-up d4" style="padding:24px;background:#fff">
+        <div style="font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#888;margin-bottom:8px">EMPRESAS REPSE</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2.2rem;line-height:1">139K</div>
+        <div style="font-size:.6rem;color:#6b7280;margin-top:4px">1.8M trabajadores activos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 08 MODELO DE NEGOCIO                        -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s08" style="background:#fff;border-top:4px solid #1A1A1A;padding:96px 0">
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>08 // MODELO DE NEGOCIO</span><span style="flex:1;max-width:60px;height:2px;background:#1A1A1A;display:inline-block"></span>
+    </div>
+    <h2 class="a-right tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(2rem,5vw,4rem);line-height:.92;text-transform:uppercase;margin:0 0 48px">
+      3 FUENTES<br>DE <span style="color:#FF6B00">INGRESO</span>
+    </h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 0.9fr;gap:24px;align-items:start">
+      <div class="a-up d1" style="border:4px solid #1A1A1A;background:#1A1A1A;color:#fff;padding:24px">
+        <div class="sc" style="background:#FF6B00;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:16px">STREAM 01 // SAAS</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2.5rem;color:#00FF66;margin-bottom:8px">MRR</div>
+        <p style="font-size:.65rem;color:#9ca3af;line-height:1.6;margin:0 0 16px">Suscripción mensual por empresa según número de trabajadores activos.</p>
+        <div style="font-size:.65rem;border-top:1px solid rgba(255,255,255,.1);padding-top:12px">
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="color:#9ca3af">Tier S (−50)</span><span style="font-weight:700">$4,500 MXN</span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="color:#9ca3af">Tier M (51−200)</span><span style="font-weight:700">$12,000 MXN</span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:#9ca3af">Tier L (200+)</span><span style="font-weight:700;color:#FF6B00">$38,000 MXN</span></div>
+        </div>
+      </div>
+      <div class="a-up d2" style="border:4px solid #1A1A1A;background:#E5E5E5;padding:24px">
+        <div class="sc" style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:16px">STREAM 02 // FINTECH</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2.5rem;margin-bottom:8px">SPREAD</div>
+        <p style="font-size:.65rem;color:#6b7280;line-height:1.6;margin:0 0 16px">Comisión por anticipo de nómina + interés sobre cartera. Scoring propio.</p>
+        <div style="font-size:.65rem;border-top:1px solid rgba(0,0,0,.1);padding-top:12px">
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.08)"><span style="color:#6b7280">Tasa anticipo/mes</span><span style="font-weight:700">3.5%</span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.08)"><span style="color:#6b7280">Comisión dispersión</span><span style="font-weight:700">0.8%</span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:#6b7280">Ticket promedio</span><span style="font-weight:700;color:#FF6B00">$3,200 MXN</span></div>
+        </div>
+      </div>
+      <div class="a-up d3" style="border:4px solid #1A1A1A;background:#001F3F;color:#fff;padding:24px">
+        <div class="sc" style="background:#FF6B00;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:4px 10px;display:inline-block;margin-bottom:16px">STREAM 03 // HW</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2.5rem;color:#FF6B00;margin-bottom:8px">DEVICE</div>
+        <p style="font-size:.65rem;color:#9ca3af;line-height:1.6;margin:0 0 16px">Hardware RPi5 / ZKTeco preconfigurado. Venta + renta mensual.</p>
+        <div style="font-size:.65rem;border-top:1px solid rgba(255,255,255,.1);padding-top:12px">
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="color:#9ca3af">Dispositivo venta</span><span style="font-weight:700">$4,800 MXN</span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="color:#9ca3af">Renta mensual</span><span style="font-weight:700">$950 MXN</span></div>
+          <div style="display:flex;justify-content:space-between;padding:7px 0"><span style="color:#9ca3af">Margen HW</span><span style="font-weight:700;color:#00FF66">40%</span></div>
+        </div>
+      </div>
+      <div class="a-scale d2" style="border:4px solid #1A1A1A;background:#E5E5E5;padding:24px">
+        <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:12px">MIX DE INGRESOS</div>
+        <canvas id="donutChart" height="180"></canvas>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:.6rem">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;background:#FF6B00;display:inline-block;border:1px solid #1A1A1A"></span><span>SaaS 70%</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;background:#001F3F;display:inline-block;border:1px solid #1A1A1A"></span><span>Fintech 20%</span></div>
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:12px;height:12px;background:#00FF66;display:inline-block;border:1px solid #1A1A1A"></span><span>HW 10%</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);border:4px solid #1A1A1A;margin-top:24px">
+      <div class="a-up d1" style="padding:20px;border-right:4px solid #1A1A1A">
+        <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:8px">LTV:CAC</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2rem;color:#FF6B00">8.4×</div>
+      </div>
+      <div class="a-up d2" style="padding:20px;border-right:4px solid #1A1A1A;background:#FF6B00;color:#fff">
+        <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:8px">GROSS MARGIN</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2rem">78%</div>
+      </div>
+      <div class="a-up d3" style="padding:20px;border-right:4px solid #1A1A1A">
+        <div style="background:#FF6B00;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:8px">NRR</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2rem;color:#00FF66">124%</div>
+      </div>
+      <div class="a-up d4" style="padding:20px">
+        <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:8px">PAYBACK</div>
+        <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2rem">16<span style="font-size:.9rem;font-family:'JetBrains Mono';font-weight:400">m</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 09 TRACTION / PILOTO                        -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s09" style="background:#1A1A1A;color:#fff;border-top:4px solid #1A1A1A;padding:96px 0;position:relative;overflow:hidden">
+  <div class="scanline"></div>
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px;position:relative;z-index:2">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>09 // TRACTION / PILOTO</span><span style="flex:1;max-width:60px;height:2px;background:#FF6B00;display:inline-block"></span>
+    </div>
+    <h2 class="a-left tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.92;text-transform:uppercase;margin:0 0 48px">
+      VALIDADO<br>EN <span style="color:#FF6B00">CAMPO</span>
+    </h2>
+    <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start">
+      <div>
+        <div class="a-up d1" style="border:4px solid rgba(255,255,255,.15);background:#0d0d0d;padding:24px;margin-bottom:24px">
+          <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:16px">MÉTRICAS PILOTO — 12 SEMANAS</div>
+          <canvas id="pilotChart" height="200"></canvas>
+        </div>
+        <div style="border:4px solid #FF6B00;background:rgba(255,107,0,.08);padding:20px;display:flex;align-items:flex-start;gap:16px">
+          <span class="pdot" style="width:12px;height:12px;background:#00FF66;display:inline-block;flex-shrink:0;margin-top:2px;border:1px solid rgba(255,255,255,.3)"></span>
+          <div>
+            <div style="font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">RUNNING: PM2_EDGE_DAEMON</div>
+            <div style="font-size:.6rem;color:#888">3 constructoras CDMX activas — CENTRAL REGISTRY // 2026</div>
+          </div>
+        </div>
+      </div>
+      <div style="border:4px solid rgba(255,255,255,.15);background:#0a0a0a;padding:24px" class="a-right d1">
+        <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px">MÉTRICAS DEL PILOTO // LIVE</div>
+        <div style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:8px"><span style="font-weight:700">&gt; TRABAJADORES ACTIVOS</span><span style="color:#FF6B00;font-weight:700">847</span></div>
+          <div style="border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);height:12px"><div class="bfill" style="height:100%;background:#FF6B00;--w:84%"></div></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:8px"><span style="font-weight:700">&gt; COMPLIANCE REPSE</span><span style="color:#00FF66;font-weight:700">100%</span></div>
+          <div style="border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);height:12px"><div class="bfill" style="height:100%;background:#00FF66;--w:100%"></div></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:8px"><span style="font-weight:700">&gt; SATISFACTION SCORE</span><span style="font-weight:700">9.2/10</span></div>
+          <div style="border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);height:12px"><div class="bfill" style="height:100%;background:#001F3F;--w:92%"></div></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:8px"><span style="font-weight:700">&gt; ANTICIPO COLOCADO</span><span style="color:#FF6B00;font-weight:700">$2.1M MXN</span></div>
+          <div style="border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);height:12px"><div class="bfill" style="height:100%;background:#FF6B00;--w:70%"></div></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;font-size:.7rem;margin-bottom:8px"><span style="font-weight:700">&gt; MULTAS IMSS</span><span style="color:#00FF66;font-weight:700">$0</span></div>
+          <div style="border:2px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);height:12px"><div class="bfill" style="height:100%;background:#00FF66;--w:100%"></div></div>
+        </div>
+        <div style="border-top:2px solid rgba(255,255,255,.1);padding-top:16px;margin-top:8px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="background:#FF6B00;padding:12px">
+              <div style="font-size:.55rem;color:rgba(255,255,255,.7);margin-bottom:4px">SEMANAS DATA</div>
+              <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:1.8rem;color:#fff">12</div>
+            </div>
+            <div style="background:#001F3F;padding:12px">
+              <div style="font-size:.55rem;color:rgba(255,255,255,.5);margin-bottom:4px">EMPRESAS</div>
+              <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:1.8rem;color:#00FF66">3</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:.55rem;color:#555;display:flex;justify-content:space-between">
+          <span>12 SEMANAS DE DATA</span><span class="pdot" style="color:#00FF66">● LIVE</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 10 ROADMAP                                  -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s10" style="background:#E5E5E5;border-top:4px solid #1A1A1A;padding:96px 0">
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>10 // ROADMAP</span><span style="flex:1;max-width:60px;height:2px;background:#1A1A1A;display:inline-block"></span>
+    </div>
+    <h2 class="a-left tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(2rem,5vw,4rem);line-height:.92;text-transform:uppercase;margin:0 0 48px">
+      4 FASES<br>A <span style="color:#FF6B00">$24M ARR</span>
+    </h2>
+    <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:48px">
+      <div class="a-up d1" style="border:4px solid #1A1A1A;background:#fff;padding:20px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px;gap:16px">
+          <div>
+            <span style="background:#E5E5E5;border:2px solid #1A1A1A;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:6px">FASE 0 // PROTOTIPO</span>
+            <div style="font-size:.8rem;font-weight:700">&gt; 2–3 SEMANAS · $0–2K USD</div>
+          </div>
+          <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:1.5rem;color:#888">AHORA</div>
+        </div>
+        <div style="border:2px solid #1A1A1A;background:#E5E5E5;height:16px"><div class="bfill" style="height:100%;background:#888;--w:100%"></div></div>
+        <div style="font-size:.6rem;color:#9ca3af;margin-top:8px">Demostrador funcional, validación técnica, pitch seed. ← AQUÍ ESTAMOS</div>
+      </div>
+      <div class="a-up d2" style="border:4px solid #1A1A1A;background:#fff;padding:20px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px;gap:16px">
+          <div>
+            <span style="background:#FF6B00;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:6px">FASE 1 // MVP</span>
+            <div style="font-size:.8rem;font-weight:700">&gt; 8–12 SEMANAS · $5–15K USD</div>
+          </div>
+          <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:1.5rem;color:#FF6B00">$1.2M ARR</div>
+        </div>
+        <div style="border:2px solid #1A1A1A;background:#E5E5E5;height:16px"><div class="bfill" style="height:100%;background:#FF6B00;--w:78%"></div></div>
+        <div style="font-size:.6rem;color:#9ca3af;margin-top:8px">Biométrico + REPSE + Nómina CFDI 4.0 · 120 clientes piloto CDMX</div>
+      </div>
+      <div class="a-up d3" style="border:4px solid #1A1A1A;background:#fff;padding:20px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px;gap:16px">
+          <div>
+            <span style="background:#001F3F;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:6px">FASE 2 // COMPLIANCE + FINTECH</span>
+            <div style="font-size:.8rem;font-weight:700">&gt; 3–4 MESES · $20–50K USD</div>
+          </div>
+          <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:1.5rem">$6.5M ARR</div>
+        </div>
+        <div style="border:2px solid #1A1A1A;background:#E5E5E5;height:16px"><div class="bfill" style="height:100%;background:#001F3F;--w:55%"></div></div>
+        <div style="font-size:.6rem;color:#9ca3af;margin-top:8px">Anticipo nómina + API data layer + expansión nacional 680 clientes</div>
+      </div>
+      <div class="a-up d4" style="border:4px solid #1A1A1A;background:#1A1A1A;color:#fff;padding:20px">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px;gap:16px">
+          <div>
+            <span style="background:#00FF66;color:#1A1A1A;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:6px">FASE 3 // MONOPOLIO</span>
+            <div style="font-size:.8rem;font-weight:700">&gt; 6–12 MESES · $100K+ USD</div>
+          </div>
+          <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:1.5rem;color:#00FF66">$24M ARR</div>
+        </div>
+        <div style="border:2px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);height:16px"><div class="bfill" style="height:100%;background:#00FF66;--w:35%"></div></div>
+        <div style="font-size:.6rem;color:#555;margin-top:8px">Data layer LATAM · Series B · 2,500 empresas · expansión regional</div>
+      </div>
+    </div>
+    <div style="border:4px solid #1A1A1A;background:#1A1A1A;padding:24px" class="a-up d2">
+      <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:16px">PROYECCIÓN ARR ($M USD) — 36 MESES</div>
+      <canvas id="arrChart" height="180"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 11 ASK / PRÓXIMOS PASOS                     -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s11" style="background:#FF6B00;border-top:4px solid #1A1A1A;padding:96px 0;position:relative;overflow:hidden">
+  <div class="gd" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-weight:900;letter-spacing:-0.06em;color:rgba(0,0,0,.07);font-size:clamp(8rem,25vw,20rem);user-select:none;z-index:0;line-height:1">FO</div>
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px;position:relative;z-index:2;color:#1A1A1A">
+    <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:40px;display:flex;align-items:center;gap:12px">
+      <span>11 // ASK / PRÓXIMOS PASOS</span><span style="flex:1;max-width:60px;height:2px;background:#1A1A1A;display:inline-block"></span>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start">
+      <div class="a-left">
+        <h2 class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:clamp(2.5rem,6vw,5rem);line-height:.92;text-transform:uppercase;margin:0 0 24px">
+          ÚNETE AL<br>PROGRAMA<br>PILOTO
+        </h2>
+        <p style="font-size:.85rem;color:rgba(0,0,0,.65);line-height:1.7;max-width:420px;margin:0 0 28px">
+          Estamos abriendo 12 lugares en el programa piloto Q2 2026. Sin costo el primer mes. Implementación en 5 días hábiles.
+        </p>
+        <div style="border:4px solid #1A1A1A;background:#1A1A1A;color:#fff;padding:20px;margin-bottom:16px">
+          <div style="font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#FF6B00;margin-bottom:8px">INVESTMENT ASK</div>
+          <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:3rem;color:#fff;line-height:1">$X USD<br><span style="font-size:.4em;color:#9ca3af">SEED ROUND</span></div>
+        </div>
+        <div style="border:4px solid #1A1A1A;background:#fff;padding:20px">
+          <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px">USO DE FONDOS</div>
+          <div style="font-size:.65rem;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #E5E5E5;padding-bottom:8px"><span>Producto &amp; Ingeniería</span><span style="font-weight:700">45%</span></div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #E5E5E5;padding-bottom:8px"><span>Ventas &amp; Marketing</span><span style="font-weight:700">30%</span></div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #E5E5E5;padding-bottom:8px"><span>Operaciones &amp; Compliance</span><span style="font-weight:700">15%</span></div>
+            <div style="display:flex;justify-content:space-between"><span>Hardware &amp; Infra</span><span style="font-weight:700">10%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="a-right d1">
+        <div style="background:#1A1A1A;color:#fff;border:4px solid #1A1A1A;padding:20px;margin-bottom:16px">
+          <div style="font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#FF6B00;margin-bottom:12px">DISPONIBILIDAD</div>
+          <div class="tb" style="font-family:Inter,sans-serif;font-weight:900;font-size:2.5rem;color:#00FF66">12</div>
+          <div style="font-size:.7rem;color:#9ca3af">lugares en programa piloto Q2 2026</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div style="border:4px solid #1A1A1A;background:#fff;padding:20px;border-bottom:none">
+            <div style="background:#1A1A1A;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:10px">SEMANA 1</div>
+            <div style="font-size:.8rem;font-weight:700;margin-bottom:6px">&gt; Onboarding &amp; configuración</div>
+            <div style="font-size:.6rem;color:#6b7280;line-height:1.5">Alta de trabajadores, integración nómina existente, instalación biométrico.</div>
+          </div>
+          <div style="border:4px solid #1A1A1A;background:#E5E5E5;padding:20px;border-bottom:none">
+            <div style="background:#FF6B00;color:#fff;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:10px">SEMANA 2–3</div>
+            <div style="font-size:.8rem;font-weight:700;margin-bottom:6px">&gt; Primera nómina digital</div>
+            <div style="font-size:.6rem;color:#6b7280;line-height:1.5">Dispersión + CFDI 4.0 + compliance REPSE activo. Dashboard ejecutivo.</div>
+          </div>
+          <div style="border:4px solid #1A1A1A;background:#1A1A1A;color:#fff;padding:20px">
+            <div style="background:#00FF66;color:#1A1A1A;font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;margin-bottom:10px">SEMANA 4+</div>
+            <div style="font-size:.8rem;font-weight:700;margin-bottom:6px">&gt; Fintech activada</div>
+            <div style="font-size:.6rem;color:#9ca3af;line-height:1.5">Anticipo de nómina para trabajadores. Scoring sin buró, en 24h.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE 2 -->
+<div style="overflow:hidden;border-top:4px solid #1A1A1A;border-bottom:4px solid #1A1A1A;padding:12px 0;background:#1A1A1A">
+  <div class="mq-inner" style="color:#FF6B00;font-weight:700;font-size:.6rem;letter-spacing:.15em;text-transform:uppercase">
+    <span style="padding:0 32px">$850K MXN/AÑO EN MULTAS EVITADAS // 18 HRS/SEM RECUPERADAS // 72% OBREROS SIN BANCO → INCLUIDOS // 847 TRABAJADORES PILOTO // 0 MULTAS IMSS // 9.2/10 SATISFACCIÓN // $2.1M MXN ANTICIPO COLOCADO // </span>
+    <span style="padding:0 32px">$850K MXN/AÑO EN MULTAS EVITADAS // 18 HRS/SEM RECUPERADAS // 72% OBREROS SIN BANCO → INCLUIDOS // 847 TRABAJADORES PILOTO // 0 MULTAS IMSS // 9.2/10 SATISFACCIÓN // $2.1M MXN ANTICIPO COLOCADO // </span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- 12 GRACIAS / CONTACTO                       -->
+<!-- ═══════════════════════════════════════════ -->
+<section id="s12" style="background:#1A1A1A;color:#fff;border-top:4px solid #1A1A1A;padding:96px 0;position:relative;overflow:hidden;min-height:70vh;display:flex;align-items:center">
+  <canvas id="nc2" style="position:absolute;inset:0;opacity:.03;pointer-events:none;z-index:0;width:100%;height:100%"></canvas>
+  <div class="scanline"></div>
+  <div style="max-width:1152px;margin:0 auto;padding:0 48px;position:relative;z-index:2;width:100%">
+    <div style="text-align:center;margin-bottom:64px">
+      <div class="a-up" style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:#FF6B00;text-transform:uppercase;margin-bottom:24px">12 // GRACIAS</div>
+      <h2 class="a-scale tb" style="font-family:Inter,sans-serif;font-weight:900;font-style:italic;font-size:clamp(6rem,20vw,13rem);line-height:.9;text-transform:uppercase;margin:0">
+        FIN<span style="color:#FF6B00">OBRA</span><span style="color:#FF6B00;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.3em;vertical-align:middle">//</span>
+      </h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:4px solid rgba(255,255,255,.15)" class="a-up d2">
+      <div style="padding:24px;border-right:4px solid rgba(255,255,255,.1)">
+        <div style="font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#FF6B00;margin-bottom:8px">CONTACTO</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:4px">hola@finobra.mx</div>
+        <div style="font-size:.7rem;color:#888">+52 (55) 0000-0000</div>
+      </div>
+      <div style="padding:24px;border-right:4px solid rgba(255,255,255,.1);text-align:center">
+        <div style="font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#FF6B00;margin-bottom:8px">SISTEMA</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:4px">CENTRAL REGISTRY</div>
+        <div style="font-size:.7rem;color:#888">SYS_V.26 // 2026</div>
+      </div>
+      <div style="padding:24px;text-align:right">
+        <div style="font-size:.55rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#FF6B00;margin-bottom:8px">WEB</div>
+        <div style="font-size:.8rem;font-weight:700;margin-bottom:4px">finobra.mx</div>
+        <div style="font-size:.7rem;color:#888">github.com/finobra</div>
+      </div>
+    </div>
+    <div style="margin-top:32px;text-align:center" class="a-up d3">
+      <div style="font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#333">
+        PLATAFORMA REGULATORIA + FINTECH · CONSTRUCCIÓN MÉXICO · 2026
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#1A1A1A;border-top:4px solid #FF6B00">
+  <div style="max-width:1152px;margin:0 auto;padding:20px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <span style="font-family:Inter,sans-serif;font-weight:900;font-style:italic;font-size:.9rem;letter-spacing:-0.06em;color:#fff;text-transform:uppercase">FINOBRA<span style="color:#FF6B00;font-style:normal;font-family:'JetBrains Mono';font-size:.75rem;margin-left:4px">//</span></span>
+    <span style="font-size:.55rem;font-weight:700;letter-spacing:.12em;color:#555;text-transform:uppercase">PRESENTACIÓN INVERSIONISTAS // 2026</span>
+    <span style="font-size:.55rem;font-weight:700;letter-spacing:.12em;color:#555;text-transform:uppercase">CENTRAL REGISTRY // SYS_V.26</span>
+  </div>
+</footer>
+
+</body>
+</html>
