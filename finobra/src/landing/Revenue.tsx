@@ -64,10 +64,9 @@ export default function Revenue() {
     const io = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting && !triggered.current) {
         triggered.current = true;
-        // Small delay so the section is visible before bars grow
-        setTimeout(() => setData(REAL_DATA), 200);
+        setTimeout(() => setData(REAL_DATA), 150);
       }
-    }, { threshold: 0.2 });
+    }, { threshold: 0.1 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
