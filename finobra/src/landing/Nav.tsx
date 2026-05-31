@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 
-const links = [
-  ['#problema', 'Problema'],
-  ['#solucion', 'Solución'],
-  ['#como-funciona', 'Cómo funciona'],
-  ['#metricas', 'Métricas'],
+const LINKS = [
+  ['#dolor',        'Problema'],
+  ['#revenue',      'Ingresos'],
+  ['#alcance',      'Alcance'],
+  ['#como-funciona','Cómo funciona'],
 ];
 
 export default function Nav() {
@@ -24,8 +24,8 @@ export default function Nav() {
       right: 0,
       zIndex: 100,
       borderBottom: `2px solid ${scrolled ? 'var(--border2)' : 'transparent'}`,
-      background: scrolled ? 'rgba(2,12,27,0.96)' : 'transparent',
-      backdropFilter: scrolled ? 'blur(12px)' : 'none',
+      background: scrolled ? 'rgba(0,31,63,0.96)' : 'transparent',
+      backdropFilter: scrolled ? 'blur(14px)' : 'none',
       transition: 'background 220ms ease-out, border-color 220ms ease-out',
       padding: '0.875rem 1.5rem',
       display: 'flex',
@@ -46,14 +46,15 @@ export default function Nav() {
       </a>
 
       <div style={{ display: 'flex', gap: '2rem', alignItems: 'center' }}>
-        <div style={{ display: 'none', gap: '1.75rem' }} className="nav-links">
-          {links.map(([href, label]) => (
+        <div className="nav-links" style={{ display: 'none', gap: '1.75rem' }}>
+          {LINKS.map(([href, label]) => (
             <a key={href} href={href} style={{
               color: 'var(--muted)',
               fontSize: '0.68rem',
               letterSpacing: '0.14em',
               textTransform: 'uppercase',
               textDecoration: 'none',
+              fontFamily: "'JetBrains Mono', monospace",
               transition: 'color 180ms ease-out',
             }}
             onMouseEnter={e => (e.currentTarget.style.color = 'var(--orange)')}

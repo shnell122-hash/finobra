@@ -1,18 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,900&family=JetBrains+Mono:wght@400;700&display=swap');
 
 /* ── TOKENS ─────────────────────────────────────────────── */
 :root {
-  --void:    #020C1B;
-  --blue:    #001F3F;
-  --mid:     #0A1628;
-  --cream:   #F7F4EF;
-  --muted:   #6B7C93;
-  --orange:  #FF6B00;
-  --gold:    #C9933A;
-  --green:   #00FF66;
-  --red:     #FF3B30;
-  --border:  #1A3050;
-  --border2: #2A4A70;
+  --void:       #020C1B;
+  --blue:       #001F3F;
+  --mid:        #0A1628;
+  --cream:      #F7F4EF;
+  --concrete:   #E5E5E5;
+  --muted:      #6B7C93;
+  --orange:     #FF6B00;
+  --gold:       #C9933A;
+  --green:      #00FF66;
+  --red:        #FF3B30;
+  --border:     #1A3050;
+  --border2:    #2A4A70;
+  --dark-text:  #1A1A1A;
 }
 
 /* ── RESET ───────────────────────────────────────────────── */
@@ -54,6 +56,15 @@ body {
   text-transform: uppercase;
   color: var(--orange);
 }
+.t-label-dark {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--dark-text);
+  opacity: 0.5;
+}
 
 .t-display {
   font-family: 'Inter Tight', sans-serif;
@@ -64,13 +75,23 @@ body {
 }
 
 .t-section {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 700;
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
   font-style: italic;
-  letter-spacing: -0.01em;
-  line-height: 1;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
   color: var(--cream);
+}
+
+.t-section-dark {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  color: var(--dark-text);
 }
 
 .t-mono { font-family: 'JetBrains Mono', monospace; }
@@ -90,6 +111,7 @@ body {
 .tag-orange { border-color: var(--orange); color: var(--orange); }
 .tag-green  { border-color: var(--green);  color: var(--green); }
 .tag-red    { border-color: var(--red);    color: var(--red); }
+.tag-dark   { border-color: var(--dark-text); color: var(--dark-text); opacity: 0.5; }
 
 /* ── BUTTONS ─────────────────────────────────────────────── */
 .btn-primary {
@@ -105,10 +127,10 @@ body {
   padding: 0.8rem 1.75rem;
   cursor: pointer;
   text-decoration: none;
-  transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
+  transition: background 120ms ease-out, color 120ms ease-out;
   user-select: none;
 }
-.btn-primary:hover { background: var(--void); color: var(--orange); }
+.btn-primary:hover  { background: var(--void); color: var(--orange); }
 .btn-primary:active { transform: scale(0.97); transition: transform 80ms ease-out; }
 
 .btn-outline {
@@ -128,6 +150,25 @@ body {
 }
 .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
 
+.btn-dark {
+  display: inline-block;
+  border: 3px solid var(--dark-text);
+  background: var(--dark-text);
+  color: var(--concrete);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.75rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 120ms ease-out, color 120ms ease-out;
+  user-select: none;
+}
+.btn-dark:hover  { background: var(--orange); border-color: var(--orange); color: var(--dark-text); }
+.btn-dark:active { transform: scale(0.97); transition: transform 80ms ease-out; }
+
 /* ── LAYOUT ──────────────────────────────────────────────── */
 .section-wrap {
   max-width: 1280px;
@@ -137,75 +178,57 @@ body {
 
 .section-pad { padding: 6rem 0; }
 
+/* ── SECTION VARIANTS ────────────────────────────────────── */
+.section-dark  { background: var(--blue);     }
+.section-light { background: var(--concrete); color: var(--dark-text); }
+.section-void  { background: var(--void);     }
+.section-mid   { background: var(--mid);      }
+.section-orange { background: var(--orange); color: var(--void); }
+
 /* ── CARDS ───────────────────────────────────────────────── */
-.card      { border: 2px solid var(--border2); background: var(--mid); padding: 1.5rem; }
-.card-dark { border: 2px solid var(--border2); background: var(--blue); padding: 1.5rem; }
-.card-orange { border: 2px solid var(--orange); background: var(--orange); color: var(--void); padding: 1.5rem; }
-.card-void { border: 2px solid var(--border); background: var(--void); padding: 1.5rem; }
+.card        { border: 2px solid var(--border2); background: var(--mid);   padding: 1.75rem; }
+.card-dark   { border: 2px solid var(--border2); background: var(--blue);  padding: 1.75rem; }
+.card-orange { border: 3px solid var(--orange);  background: var(--orange); color: var(--void); padding: 1.75rem; }
+.card-void   { border: 2px solid var(--border);  background: var(--void);  padding: 1.75rem; }
+.card-concrete { border: 3px solid var(--dark-text); background: #fff; padding: 1.75rem; color: var(--dark-text); }
+.card-concrete-dark { border: 3px solid var(--dark-text); background: var(--dark-text); padding: 1.75rem; color: var(--concrete); }
 
 /* ── HERO ────────────────────────────────────────────────── */
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 3.5rem;
-  align-items: center;
-  min-height: calc(100vh - 80px);
-  padding: 4rem 0 3rem;
-}
-@media (min-width: 1024px) {
-  .hero-grid { grid-template-columns: 56% 1fr; padding: 0; }
-}
-
-.kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--border);
-  border: 2px solid var(--border2);
-}
-.kpi-cell {
-  background: var(--mid);
-  padding: 1rem 1.25rem;
+.hero-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--blue);
+  border-bottom: 3px solid var(--border2);
 }
 
 /* ── SECTION GRID ────────────────────────────────────────── */
-.grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
-.grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr; gap: 1px; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 1px; }
+.grid-4 { display: grid; grid-template-columns: 1fr; gap: 1px; }
 @media (min-width: 768px) {
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
   .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* ── MARQUEE ─────────────────────────────────────────────── */
 @keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.mq-wrap { overflow: hidden; border-top: 2px solid var(--border2); border-bottom: 2px solid var(--border2); background: var(--orange); }
+.mq-wrap  { overflow: hidden; border-top: 3px solid var(--dark-text); border-bottom: 3px solid var(--dark-text); background: var(--orange); }
 .mq-inner { display: flex; animation: mq 30s linear infinite; white-space: nowrap; }
 
 /* ── SCANLINE ────────────────────────────────────────────── */
 @keyframes scan { 0% { transform: translateY(-100%); } 100% { transform: translateY(110vh); } }
 .scanline-overlay { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
-.scanline-line { position: absolute; left: 0; right: 0; height: 1px; background: rgba(0,255,102,0.06); animation: scan 5s linear infinite; }
+.scanline-line { position: absolute; left: 0; right: 0; height: 1px; background: rgba(0,255,102,0.05); animation: scan 5s linear infinite; }
 
 /* ── BLINK ───────────────────────────────────────────────── */
 @keyframes blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
 .blink { animation: blink 1s step-end infinite; }
-
-/* ── CHAOS FLICKER ───────────────────────────────────────── */
-@keyframes chaos { 0%,100%{opacity:1;transform:none} 20%{opacity:0.3;transform:translateX(2px)} 50%{opacity:0.7;} 75%{opacity:0.4;transform:translateX(-1px)} }
-.chaos { animation: chaos 0.5s ease-in-out infinite; }
-
-/* ── STAMP IN ────────────────────────────────────────────── */
-@keyframes stamp-in { 0%{transform:scale(0.85) rotate(-3deg);opacity:0} 100%{transform:scale(1) rotate(0deg);opacity:1} }
-.stamp-in { animation: stamp-in 200ms ease-out forwards; }
-
-/* ── SEMAPHORE ───────────────────────────────────────────── */
-.semaph-dot { transition: background 400ms ease-out, box-shadow 400ms ease-out; }
-.semaph-red.active    { background: var(--red)!important; box-shadow: 0 0 16px var(--red); }
-.semaph-yellow.active { background: var(--gold)!important; box-shadow: 0 0 16px var(--gold); }
-.semaph-green.active  { background: var(--green)!important; box-shadow: 0 0 24px var(--green); }
-
-/* ── PACKET BLINK ────────────────────────────────────────── */
-@keyframes pkt-blink { 0%,100%{r:5} 50%{r:7} }
 
 /* ── FORM ────────────────────────────────────────────────── */
 .form-input {
@@ -233,16 +256,6 @@ body {
   margin-bottom: 0.4rem;
 }
 
-/* ── HOW IT WORKS STEPS ──────────────────────────────────── */
-.step-num {
-  font-family: 'Inter Tight', sans-serif;
-  font-weight: 900;
-  font-size: 3rem;
-  color: var(--orange);
-  opacity: 0.25;
-  line-height: 1;
-}
-
 /* ── COMPLIANCE BADGE ────────────────────────────────────── */
 .comp-badge {
   display: inline-flex;
@@ -257,9 +270,19 @@ body {
   text-transform: uppercase;
   color: var(--green);
 }
-
-/* ── SEPARATOR ───────────────────────────────────────────── */
-.sep { height: 2px; background: var(--border); }
+.comp-badge-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 2px solid var(--dark-text);
+  padding: 0.35rem 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dark-text);
+}
 
 /* ── METRIC BIG ──────────────────────────────────────────── */
 .metric-big {
@@ -268,6 +291,30 @@ body {
   font-size: clamp(2rem, 5vw, 3.5rem);
   letter-spacing: -0.02em;
   line-height: 1;
+}
+
+/* ── SEPARATOR ───────────────────────────────────────────── */
+.sep { height: 3px; background: var(--border); }
+.sep-dark { height: 3px; background: var(--dark-text); }
+.sep-orange { height: 3px; background: var(--orange); }
+
+/* ── PHASE CARD ACTIVE ───────────────────────────────────── */
+.phase-active {
+  border-color: var(--orange) !important;
+  background: var(--orange) !important;
+  color: var(--dark-text) !important;
+}
+
+/* ── PAIN METRIC ─────────────────────────────────────────── */
+.pain-num {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(5rem, 14vw, 10rem);
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: var(--dark-text);
+  opacity: 0.12;
 }
 
 /* ── REDUCED MOTION ──────────────────────────────────────── */

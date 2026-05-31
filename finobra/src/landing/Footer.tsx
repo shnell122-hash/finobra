@@ -1,29 +1,27 @@
 import React from 'react';
 
 const NAV = [
-  ['#problema',     'Problema'],
-  ['#solucion',     'Solución'],
+  ['#dolor',        'Problema'],
+  ['#revenue',      'Ingresos'],
+  ['#alcance',      'Alcance'],
   ['#como-funciona','Cómo funciona'],
-  ['#metricas',     'Métricas'],
   ['#cta',          'Demo'],
-];
-
-const LEGAL = [
-  'Aviso de Privacidad',
-  'Términos de Uso',
-  'REPSE Certificado',
 ];
 
 export default function Footer() {
   return (
     <footer style={{
       background: 'var(--void)',
-      borderTop: '2px solid var(--border)',
+      borderTop: '3px solid var(--border2)',
       padding: '3rem 1.5rem 2rem',
     }}>
       <div className="section-wrap">
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2.5rem', marginBottom: '3rem' }}>
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: '1fr',
+          gap: '2.5rem',
+          marginBottom: '3rem',
+        }}>
 
           {/* Brand */}
           <div>
@@ -38,8 +36,15 @@ export default function Footer() {
             }}>
               FIN<span style={{ color: 'var(--orange)' }}>//</span>OBRA
             </div>
-            <p style={{ fontSize: '0.78rem', color: 'var(--muted)', lineHeight: 1.65, maxWidth: '300px' }}>
-              Plataforma edge-first para control biométrico, nómina y compliance REPSE/SIROC/IMSS en obras de construcción en México.
+            <p style={{
+              fontFamily: "'JetBrains Mono', monospace",
+              fontSize: '0.78rem',
+              color: 'var(--muted)',
+              lineHeight: 1.65,
+              maxWidth: 300,
+            }}>
+              Plataforma edge-first para control biométrico, nómina y compliance
+              REPSE/SIROC/IMSS en obras de construcción en México.
             </p>
             <div style={{ marginTop: '1.25rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               {['REPSE', 'SIROC', 'IMSS'].map(b => (
@@ -59,6 +64,7 @@ export default function Footer() {
                   textDecoration: 'none',
                   letterSpacing: '0.06em',
                   transition: 'color 180ms ease-out',
+                  fontFamily: "'JetBrains Mono', monospace",
                 }}
                 onMouseEnter={e => (e.currentTarget.style.color = 'var(--orange)')}
                 onMouseLeave={e => (e.currentTarget.style.color = 'var(--muted)')}>
@@ -72,21 +78,40 @@ export default function Footer() {
           <div>
             <div className="t-label" style={{ marginBottom: '1rem' }}>CONTACTO</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-              <a href="mailto:demo@finobra.mx" style={{ color: 'var(--orange)', fontSize: '0.8rem', textDecoration: 'none' }}>
+              <a href="mailto:demo@finobra.mx" style={{
+                color: 'var(--orange)',
+                fontSize: '0.8rem',
+                textDecoration: 'none',
+                fontFamily: "'JetBrains Mono', monospace",
+              }}>
                 demo@finobra.mx
               </a>
-              <span style={{ color: 'var(--muted)', fontSize: '0.78rem' }}>
+              <span style={{
+                color: 'var(--muted)',
+                fontSize: '0.78rem',
+                fontFamily: "'JetBrains Mono', monospace",
+              }}>
                 Ciudad de México · Monterrey · Guadalajara
               </span>
-              <div style={{ marginTop: '0.5rem' }}>
-                <a href="/finobra/estudio" style={{ color: 'var(--muted)', fontSize: '0.75rem', textDecoration: 'none', borderBottom: '1px solid var(--border)' }}>
-                  Ver Estudio de Mercado →
-                </a>
-              </div>
-              <div style={{ marginTop: '0.25rem' }}>
-                <a href="/finobra/presentacion" style={{ color: 'var(--muted)', fontSize: '0.75rem', textDecoration: 'none', borderBottom: '1px solid var(--border)' }}>
-                  Ver Deck de Presentación →
-                </a>
+              <div style={{ marginTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+                <a href="/finobra/estudio" style={{
+                  color: 'var(--muted)',
+                  fontSize: '0.72rem',
+                  textDecoration: 'none',
+                  borderBottom: '1px solid var(--border)',
+                  paddingBottom: '0.1em',
+                  fontFamily: "'JetBrains Mono', monospace",
+                  display: 'inline-block',
+                }}>Ver Estudio de Mercado →</a>
+                <a href="/finobra/presentacion" style={{
+                  color: 'var(--muted)',
+                  fontSize: '0.72rem',
+                  textDecoration: 'none',
+                  borderBottom: '1px solid var(--border)',
+                  paddingBottom: '0.1em',
+                  fontFamily: "'JetBrains Mono', monospace",
+                  display: 'inline-block',
+                }}>Ver Deck de Presentación →</a>
               </div>
             </div>
           </div>
@@ -100,21 +125,29 @@ export default function Footer() {
           }
         `}</style>
 
-        {/* Bottom bar */}
-        <div style={{ borderTop: '1px solid var(--border)', paddingTop: '1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-          <div style={{ fontSize: '0.65rem', color: 'var(--muted)', letterSpacing: '0.1em' }}>
+        <div style={{
+          borderTop: '2px solid var(--border)',
+          paddingTop: '1.5rem',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '1rem',
+        }}>
+          <div style={{
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: '0.62rem',
+            color: 'var(--muted)',
+            letterSpacing: '0.1em',
+          }}>
             © 2026 FinObra · Todos los derechos reservados
           </div>
-
-          <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-            {LEGAL.map(l => (
-              <span key={l} style={{ fontSize: '0.65rem', color: 'var(--muted)', letterSpacing: '0.08em', cursor: 'pointer' }}>
-                {l}
-              </span>
-            ))}
-          </div>
-
-          <div style={{ fontSize: '0.65rem', color: 'var(--muted)', letterSpacing: '0.1em' }}>
+          <div style={{
+            fontFamily: "'JetBrains Mono', monospace",
+            fontSize: '0.62rem',
+            color: 'var(--muted)',
+            letterSpacing: '0.1em',
+          }}>
             SISTEMA ACTIVO <span className="blink" style={{ color: 'var(--green)' }}>■</span>
           </div>
         </div>
