@@ -457,55 +457,36 @@ export default function Session2() {
   const progress = useAutoProgress(18);
 
   return (
-    <div style={{ flex:1, display:'flex', flexDirection:'column', background:C.void, color:C.cream, fontFamily:"'JetBrains Mono',monospace" }}>
-      {/* Header */}
-      <div style={{ borderBottom:`2px solid ${C.blue}`, padding:'0.85rem 1.5rem', display:'flex', alignItems:'center', justifyContent:'space-between', flexWrap:'wrap', gap:'0.5rem' }}>
-        <div>
-          <div style={{ fontFamily:"'Inter Tight',sans-serif", fontWeight:900, fontStyle:'italic', fontSize:'1.2rem', letterSpacing:'-0.02em' }}>
-            FIN<span style={{ color:C.orange }}>//</span>OBRA
-          </div>
-          <div style={{ fontSize:'0.56rem', letterSpacing:'0.2em', color:C.muted, marginTop:'0.1rem' }}>
-            SESIÓN 2 · SISTEMA COMPLETO
-          </div>
+    <div style={{ flex:1, display:'flex', flexDirection:'column', minHeight:0, background:C.void, color:C.cream, fontFamily:"'JetBrains Mono',monospace" }}>
+      {/* Compact single-row header */}
+      <div style={{
+        borderBottom:`1px solid ${C.blue}`,
+        padding:'0.4rem 1rem',
+        display:'flex',
+        alignItems:'center',
+        gap:'0.6rem',
+        flexShrink:0,
+        background:'#010A18',
+      }}>
+        <div style={{ fontFamily:"'Inter Tight',sans-serif", fontWeight:900, fontStyle:'italic', fontSize:'0.9rem', letterSpacing:'-0.02em', whiteSpace:'nowrap' }}>
+          FIN<span style={{ color:C.orange }}>//</span>OBRA
         </div>
-        <div style={{ fontSize:'0.56rem', color:C.muted, letterSpacing:'0.1em' }}>
-          <span style={{ color:'rgba(255,107,0,0.7)' }}>SIN PUNTOS CIEGOS</span>
-        </div>
-      </div>
-
-      {/* Tab header — single tab */}
-      <div style={{ borderBottom:`2px solid ${C.blue}`, background:'#001428', padding:'0.7rem 1.5rem', display:'flex', gap:'0.5rem', alignItems:'center' }}>
-        <div style={{ borderBottom:`3px solid ${C.orange}`, paddingBottom:'0.1rem', color:C.cream, fontWeight:700, fontSize:'0.65rem', letterSpacing:'0.1em' }}>
+        <div style={{ width:1, height:12, background:C.blue, flexShrink:0 }} />
+        <div style={{ fontSize:'0.54rem', letterSpacing:'0.14em', color:C.orange, flex:1, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
           05 · SIN PUNTOS CIEGOS
         </div>
-        <div style={{ marginLeft:'auto', fontSize:'0.56rem', color:C.muted, letterSpacing:'0.08em' }}>
-          AUTO-DEMO · 18s LOOP
-        </div>
+        <div style={{ fontSize:'0.48rem', color:C.muted, letterSpacing:'0.08em', whiteSpace:'nowrap' }}>AUTO · 18s</div>
       </div>
 
-      {/* Description */}
-      <div style={{ padding:'0.5rem 1.5rem', fontSize:'0.6rem', color:C.muted, letterSpacing:'0.06em', borderBottom:`1px solid ${C.blue}`, background:'#010A15' }}>
-        4 fases unificadas: Obra → Sensores RF → Conexiones → Vigilancia Total
-        <span style={{ float:'right', color:`rgba(255,107,0,0.5)` }}>GSAP SCROLL TRIGGER</span>
-      </div>
-
-      {/* Main viewport */}
-      <div style={{ flex:1, position:'relative', minHeight:440 }}>
+      {/* Main 3D viewport — fills all remaining space */}
+      <div style={{ flex:1, position:'relative', minHeight:0, overflow:'hidden' }}>
         <S2Scene progress={progress} />
         <S2Metrics progress={progress} />
         <ProgressBar progress={progress} />
       </div>
 
-      {/* Phase indicator strip */}
+      {/* Phase indicator */}
       <PhaseIndicator progress={progress} />
-
-      {/* Footer */}
-      <div style={{ borderTop:`2px solid ${C.blue}`, padding:'0.5rem 1.5rem', display:'flex', gap:'1.5rem', flexWrap:'wrap', fontSize:'0.54rem', color:C.muted, letterSpacing:'0.08em', alignItems:'center' }}>
-        <span>TODA LA INFORMACIÓN · TODO EL TIEMPO · SIN EXCEPCIÓN</span>
-        <span style={{ marginLeft:'auto' }}>
-          <a href="/finobra/landing.html" style={{ color:C.orange, textDecoration:'none' }}>→ LANDING</a>
-        </span>
-      </div>
     </div>
   );
 }

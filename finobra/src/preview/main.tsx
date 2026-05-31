@@ -14,7 +14,7 @@ function PreviewApp() {
   const [session, setSession] = useState(0);
 
   return (
-    <div style={{ minHeight:'100vh', background:'#020C1B', display:'flex', flexDirection:'column' }}>
+    <div style={{ height:'100dvh', background:'#020C1B', display:'flex', flexDirection:'column', overflow:'hidden' }}>
       {/* Session selector — thin top bar */}
       <div style={{
         background:'#010810',
@@ -58,7 +58,7 @@ function PreviewApp() {
       </div>
 
       {/* Session content */}
-      <div style={{ flex:1, display:'flex', flexDirection:'column' }}>
+      <div style={{ flex:1, display:'flex', flexDirection:'column', minHeight:0 }}>
         {session === 0 ? <AnimationPreview /> : session === 1 ? <Session1 /> : <Session2 />}
       </div>
     </div>
