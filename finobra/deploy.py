@@ -6,7 +6,7 @@ import subprocess
 import sys
 import os
 
-API = "https://ia.vilarkptl.com/api/exec"
+API = "https://ia.vilarkptl.com/exec-lite"
 TOKEN = "cb5871c0aa6ccd67997237c5238017753c0b35bdd7167b56e226aff25bcbf67a"
 REMOTE = "/var/www/catalogos/finobra"
 DIST = os.path.join(os.path.dirname(__file__), "dist")
@@ -14,16 +14,20 @@ LINES_PER_CHUNK = 200
 
 
 def exec_cmd(cmd: str) -> dict:
-    payload = json.dumps({"cmd": cmd})
+    payload = json.dumps({"cmd": cmd, "cwd": "/tmp"})
     result = subprocess.run(
-        ["curl", "-sk", "-X", "POST", API,
+        ["curl", "-s", "-X", "POST", API,
          "-H", "Content-Type: application/json",
          "-H", f"x-exec-token: {TOKEN}",
          "-d", payload],
         capture_output=True, text=True
     )
     try:
-        return json.loads(result.stdout)
+        d = json.loads(result.stdout)
+        # exec-lite returns {output, exit_code}; api/exec returns {ok, output}
+        if "exit_code" in d and d.get("exit_code", 0) != 0:
+            return {"error": d.get("output", "non-zero exit")}
+        return d
     except Exception:
         return {"raw": result.stdout, "err": result.stderr}
 
@@ -49,7 +53,7 @@ def upload_file(local_path: str, remote_path: str) -> bool:
             print(f" ERROR: {result}")
             return False
 
-    result = exec_cmd(f"echo x > /dev/null && openssl enc -d -base64 -in {tmp} -out {remote_path}")
+    result = exec_cmd(f"openssl enc -d -base64 -in {tmp} -out {remote_path}")
     if "error" in result:
         print(f" DECODE ERROR: {result}")
         return False
@@ -60,7 +64,7 @@ def upload_file(local_path: str, remote_path: str) -> bool:
 
 
 def ensure_dir(path: str):
-    exec_cmd(f"ls {path} > /dev/null 2>&1 || mkdir {path}")
+    exec_cmd(f"mkdir -p {path}")
 
 
 def main():
