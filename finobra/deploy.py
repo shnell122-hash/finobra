@@ -74,7 +74,7 @@ def main():
 
     # Upload HTML files
     print("HTML files:")
-    for html in ["finobra-estudio.html", "finobra-presentacion.html", "roadmap.html", "landing.html", "preview.html"]:
+    for html in ["estudio.html", "presentacion.html", "roadmap.html", "landing.html", "preview.html"]:
         local = os.path.join(DIST, html)
         if os.path.exists(local):
             upload_file(local, f"{REMOTE}/{html}")
