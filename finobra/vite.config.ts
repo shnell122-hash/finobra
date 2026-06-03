@@ -13,6 +13,7 @@ export default defineConfig({
         roadmap: resolve(__dirname, 'roadmap.html'),
         landing: resolve(__dirname, 'landing.html'),
         preview: resolve(__dirname, 'preview.html'),
+        propuesta: resolve(__dirname, 'propuesta.html'),
       },
     },
   },

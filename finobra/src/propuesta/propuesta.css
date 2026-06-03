@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:ital,wght@0,900;1,900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+:root {
+  --void: #020C1B;
+  --blue: #001F3F;
+  --mid: #0A1628;
+  --cream: #F7F4EF;
+  --muted: #6B7C93;
+  --orange: #FF6B00;
+  --gold: #C9933A;
+  --green: #00FF66;
+  --red: #FF3B30;
+  --border: #1A3050;
+  --border2: #2A4A70;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --title: 'Inter', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--void);
+  color: var(--cream);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Progress bar */
+#pbar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--orange);
+  z-index: 9999;
+  transition: width 0.08s linear;
+}
+
+/* Print */
+@media print {
+  #pbar, nav { display: none !important; }
+  body { background: white; color: #1A1A1A; }
+  .page-break { page-break-before: always; }
+}

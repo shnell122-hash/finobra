@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FinObra — Propuesta de Proyecto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:ital,wght@0,900;1,900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+:root{
+  --void:#020C1B;--blue:#001F3F;--mid:#0A1628;--cream:#F7F4EF;
+  --muted:#6B7C93;--orange:#FF6B00;--gold:#C9933A;--green:#00FF66;
+  --border:#1A3050;--border2:#2A4A70;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --title:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--void);color:var(--cream);font-family:var(--mono);font-size:.875rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+#pbar{position:fixed;top:0;left:0;height:2px;width:0;background:var(--orange);z-index:9999;transition:width .08s linear}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:100;background:var(--blue);border-bottom:1px solid var(--border);padding:.6rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.1rem;letter-spacing:-.06em;color:var(--cream)}
+.logo span{color:var(--orange)}
+.nav-right{display:flex;align-items:center;gap:2rem}
+.nav-label{font-family:var(--mono);font-size:.52rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.nav-tag{font-family:var(--mono);font-size:.52rem;font-weight:700;letter-spacing:.15em;color:var(--orange);border:1px solid var(--orange);padding:.2rem .6rem;text-transform:uppercase}
+
+/* Section */
+.section{max-width:900px;margin:0 auto;padding:4rem 2rem;border-bottom:1px solid var(--border)}
+.section-accent{background:var(--mid)}
+.section-wrap{border-bottom:1px solid var(--border)}
+
+/* Labels & Typography */
+.lbl{font-family:var(--mono);font-weight:700;font-size:.58rem;letter-spacing:.25em;color:var(--orange);text-transform:uppercase;margin-bottom:.6rem}
+.lbl-green{color:var(--green)}
+.lbl-muted{color:var(--muted)}
+.lbl-cream{color:var(--cream)}
+.muted-txt{font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.section-title{font-family:var(--serif);font-weight:700;font-style:italic;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.02em;line-height:1;color:var(--cream);margin-bottom:1.25rem}
+.section-title span{color:var(--orange)}
+.body-txt{font-family:var(--mono);font-size:.82rem;color:#8FA3BD;line-height:1.7;max-width:66ch}
+
+/* Tag chip */
+.tag{font-family:var(--mono);font-weight:700;font-size:.58rem;letter-spacing:.18em;color:var(--void);background:var(--orange);padding:.2rem .65rem;text-transform:uppercase;display:inline-block}
+.tag-gold{background:var(--gold)}
+.tag-muted{background:var(--muted)}
+
+/* Card */
+.card{background:var(--mid);border:1px solid var(--border);padding:1.5rem}
+
+/* Hero */
+.hero{background:var(--blue);border-bottom:1px solid var(--border);padding:5rem 2rem 4rem}
+.hero-inner{max-width:900px;margin:0 auto}
+.hero-h1{font-family:var(--serif);font-weight:700;font-style:italic;font-size:clamp(3rem,8vw,6rem);letter-spacing:-.03em;line-height:.9;color:var(--cream);margin-bottom:1.5rem}
+.hero-h1 span{color:var(--orange)}
+.hero-meta{font-family:var(--mono);font-size:.82rem;color:#8FA3BD;line-height:1.7;margin-bottom:2.5rem}
+.hero-meta b{color:var(--cream);font-weight:700}
+.hero-meta .dot{color:var(--border2);margin:0 .75rem}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.metric-cell{background:var(--void);padding:1.25rem 1.5rem}
+.metric-val{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.7rem;letter-spacing:-.04em;color:var(--green);line-height:1}
+.metric-lab{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-top:.3rem}
+
+/* Check list */
+.check-list{list-style:none}
+.check-item{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:.8rem;color:#8FA3BD}
+.check-item.dim{color:var(--muted)}
+.check-arrow{color:var(--green);font-weight:700;flex-shrink:0}
+.check-item.dim .check-arrow{color:var(--muted)}
+
+/* Objective grid */
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.obj-cell{background:var(--mid);padding:1.25rem}
+.obj-title{font-family:var(--serif);font-weight:700;font-style:italic;font-size:1rem;color:var(--cream);margin-bottom:.4rem}
+.obj-body{font-family:var(--mono);font-size:.72rem;color:var(--muted);line-height:1.5}
+
+/* Scope grid */
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+@media(max-width:600px){.scope-grid{grid-template-columns:1fr}}
+.scope-col-light{background:var(--mid);padding:1.5rem}
+.scope-col-dark{background:var(--void);padding:1.5rem}
+.scope-note{margin-top:1.5rem;padding:1rem;background:var(--mid);border:1px solid var(--border2)}
+
+/* Method steps */
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:2rem}
+.method-cell{background:var(--mid);padding:1.5rem;border-left:3px solid var(--orange)}
+.method-num{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.5rem;color:var(--orange);margin-bottom:.5rem;letter-spacing:-.04em}
+.method-title{font-family:var(--serif);font-weight:700;font-style:italic;font-size:1rem;color:var(--cream);margin-bottom:.4rem}
+.method-body{font-family:var(--mono);font-size:.72rem;color:var(--muted);line-height:1.6}
+.principle{padding:1.25rem 1.5rem;background:var(--blue);border:1px solid var(--border2)}
+.principle p{font-family:var(--mono);font-size:.78rem;color:#8FA3BD;line-height:1.7}
+.principle b{color:var(--orange);font-weight:700}
+
+/* Phase cards */
+.phase-card{background:var(--mid);border:1px solid var(--border);padding:1.5rem;border-left:3px solid var(--orange);margin-bottom:1px}
+.phase-card.internal{border-left-color:var(--muted)}
+.phase-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.phase-num{font-family:var(--mono);font-size:.65rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-bottom:.3rem}
+.phase-title{font-family:var(--serif);font-weight:700;font-style:italic;font-size:1.5rem;letter-spacing:-.02em;color:var(--cream);line-height:1}
+.phase-title.dim{color:var(--muted)}
+.phase-sub{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:.25rem}
+.phase-badges{display:flex;flex-direction:column;align-items:flex-end;gap:.4rem}
+.no-cost{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;color:var(--green);border:1px solid var(--green);padding:.15rem .5rem;text-transform:uppercase}
+.divider{height:1px;background:var(--border)}
+
+/* Cost section */
+.cost-table{width:100%;border-collapse:collapse;border:1px solid var(--border)}
+.cost-table th{font-family:var(--mono);font-weight:700;font-size:.58rem;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;padding:.6rem 1rem;text-align:left;background:var(--blue);border-bottom:1px solid var(--border)}
+.cost-table th.green{color:var(--green)}
+.cost-table td{font-family:var(--mono);font-size:.8rem;padding:.65rem 1rem;border-bottom:1px solid var(--border);vertical-align:top}
+.td-month{color:var(--cream);font-weight:700}
+.td-hon{color:#8FA3BD}
+.td-gas{color:var(--muted)}
+.td-sub{color:var(--cream)}
+.td-iva{color:var(--green);font-weight:700}
+.even{background:var(--void)}
+.odd{background:var(--mid)}
+.total-row{background:var(--blue);border-top:2px solid var(--border2)}
+.total-row td{color:var(--cream);font-weight:700}
+.total-row td:first-child{color:var(--orange);font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.65rem}
+.total-row .total-iva{color:var(--green);font-family:var(--title);font-size:1.1rem;font-style:italic;letter-spacing:-.02em}
+.footnote-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;background:var(--blue);border:1px solid var(--border);padding:1.5rem;margin-top:1px}
+@media(max-width:600px){.footnote-grid{grid-template-columns:1fr}}
+.fn-item{font-family:var(--mono);font-size:.75rem;color:#8FA3BD;padding:.2rem 0;border-bottom:1px solid var(--border)}
+.fn-item .arr{margin-right:.5rem}
+.fase0-banner{background:var(--blue);border:1px solid var(--border);border-left:3px solid var(--green);padding:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.fase0-val{font-family:var(--title);font-weight:900;font-style:italic;font-size:2rem;letter-spacing:-.04em;color:var(--green)}
+.fase0-sub{font-family:var(--serif);font-weight:700;font-style:italic;font-size:1.1rem;color:var(--cream)}
+.payment-notes{background:var(--mid);border:1px solid var(--border);border-left:3px solid var(--border2);padding:1.5rem;margin-top:1px}
+
+/* Benefits */
+.benefit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border)}
+.benefit-cell{background:var(--mid);border:1px solid var(--border);border-left:3px solid var(--orange);padding:1.5rem}
+.benefit-num{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.8rem;letter-spacing:-.04em;color:var(--orange);line-height:1;margin-bottom:.5rem}
+.benefit-title{font-family:var(--serif);font-weight:700;font-style:italic;font-size:1.1rem;color:var(--cream);margin-bottom:.5rem}
+.benefit-body{font-family:var(--mono);font-size:.75rem;color:var(--muted);line-height:1.6}
+
+/* Steps */
+.step{display:flex;gap:1.25rem;align-items:flex-start;padding:1.25rem 0;border-bottom:1px solid var(--border)}
+.step-num{font-family:var(--title);font-weight:900;font-style:italic;font-size:2rem;color:var(--orange);letter-spacing:-.04em;line-height:1;min-width:2.5rem;flex-shrink:0}
+.step-title{font-family:var(--serif);font-weight:700;font-style:italic;font-size:1rem;color:var(--cream);margin-bottom:.25rem}
+.step-body{font-family:var(--mono);font-size:.75rem;color:var(--muted);line-height:1.6}
+
+/* CTA */
+.cta{margin-top:3rem;padding:2.5rem;background:var(--orange);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem}
+.cta-title{font-family:var(--serif);font-weight:700;font-style:italic;font-size:1.5rem;color:var(--void);line-height:1;margin-bottom:.4rem}
+.cta-sub{font-family:var(--mono);font-size:.75rem;color:var(--void);opacity:.8}
+.cta-tag{font-family:var(--mono);font-weight:700;font-size:.72rem;letter-spacing:.15em;color:var(--void);text-transform:uppercase;border:2px solid var(--void);padding:.75rem 1.5rem}
+
+/* Footer */
+footer{border-top:1px solid var(--border);padding:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:var(--title);font-weight:900;font-style:italic;font-size:.9rem;letter-spacing:-.05em;color:var(--cream)}
+.footer-logo span{color:var(--orange)}
+.footer-copy{font-family:var(--mono);font-size:.58rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+
+/* Print */
+@media print{
+  #pbar,nav{display:none!important}
+  body{background:white;color:#1A1A1A}
+  .page-break{page-break-before:always}
+}
+</style>
+</head>
+<body>
+
+<div id="pbar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">FIN<span>//</span>OBRA</div>
+  <div class="nav-right">
+    <span class="nav-label">Propuesta Confidencial</span>
+    <span class="nav-tag">Junio 2026</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="lbl" style="margin-bottom:1rem">// Propuesta de servicios · Confidencial</div>
+    <h1 class="hero-h1">Sistema Integral<br><span>FinObra</span></h1>
+    <p class="hero-meta">
+      Presentado a: <b>Flor Ramírez</b>
+      <span class="dot">·</span>
+      Por: <b>Ethos</b>
+      <span class="dot">·</span>
+      Junio 2026
+    </p>
+    <div class="metrics-grid">
+      <div class="metric-cell">
+        <div class="metric-val">2 Fases</div>
+        <div class="metric-lab">antes de hardware</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">6 Meses</div>
+        <div class="metric-lab">Fase 1 completa</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">≤ 300</div>
+        <div class="metric-lab">empleados cubiertos</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">100%</div>
+        <div class="metric-lab">compliance laboral</div>
+      </div>
+      <div class="metric-cell">
+        <div class="metric-val">$0</div>
+        <div class="metric-lab">Fase 0 para usted</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 RESUMEN EJECUTIVO -->
+<div class="section-wrap">
+<div class="section" id="resumen">
+  <div class="lbl">// 01</div>
+  <h2 class="section-title">Resumen<br><span>Ejecutivo</span></h2>
+  <p class="body-txt" style="margin-bottom:1.25rem">
+    FinObra es una plataforma digital diseñada específicamente para empresas constructoras.
+    Le permitirá tener control total sobre el cumplimiento laboral y fiscal (IMSS, SAT, SIROC, REPSE),
+    asistencia de su personal, nómina y rentabilidad de sus obras — desde un solo sistema, accesible
+    en cualquier momento y desde cualquier dispositivo.
+  </p>
+  <p class="body-txt" style="margin-bottom:1.25rem">
+    El proyecto se desarrollará de manera <span style="color:var(--cream);font-weight:700">cuidadosa y progresiva</span>.
+    Primero probaremos y perfeccionaremos todo el sistema en nuestras propias instalaciones. Solo cuando
+    todo esté funcionando de forma estable y verificada comenzaremos a trabajar con su información.
+  </p>
+  <p class="body-txt">
+    No instalaremos hardware en sus obras hasta que usted haya revisado el sistema, aprobado los
+    dashboards y esté conforme con los resultados. La calidad del sistema es más importante que
+    la velocidad de entrega.
+  </p>
+</div>
+</div>
+
+<!-- 02 SITUACIÓN ACTUAL -->
+<div class="section-wrap section-accent">
+<div class="section" id="situacion">
+  <div class="lbl">// 02</div>
+  <h2 class="section-title">Situación<br><span>Actual</span></h2>
+  <p class="body-txt" style="margin-bottom:1.5rem">
+    Usted opera con 2 a 3 obras simultáneas y hasta 300 empleados, con una estructura fiscal
+    activa que incluye sueldos y excedentes. Sus principales retos operativos son:
+  </p>
+  <ul class="check-list">
+    <li class="check-item"><span class="check-arrow">›</span><span>Seguimiento manual del compliance laboral y fiscal, que exige tiempo y atención constante para evitar sanciones</span></li>
+    <li class="check-item"><span class="check-arrow">›</span><span>Expedientes de empleados en papel o en sistemas dispersos, difíciles de consultar en una auditoría</span></li>
+    <li class="check-item"><span class="check-arrow">›</span><span>Sin visibilidad en tiempo real sobre la asistencia, los costos y la rentabilidad de cada obra</span></li>
+    <li class="check-item"><span class="check-arrow">›</span><span>Procesos administrativos repetitivos que consumen tiempo valioso de su equipo</span></li>
+    <li class="check-item"><span class="check-arrow">›</span><span>Riesgo permanente de incumplimiento ante las obligaciones de IMSS, SAT, REPSE y SIROC</span></li>
+  </ul>
+</div>
+</div>
+
+<!-- 03 OBJETIVO -->
+<div class="section-wrap">
+<div class="section" id="objetivo">
+  <div class="lbl">// 03</div>
+  <h2 class="section-title">Objetivo del<br><span>Proyecto</span></h2>
+  <p class="body-txt" style="margin-bottom:1.5rem">
+    Implementar un sistema digital completo que centralice y automatice la operación de sus obras,
+    eliminando el riesgo de incumplimiento y dándole información precisa para tomar mejores decisiones.
+  </p>
+  <div class="obj-grid">
+    <div class="obj-cell">
+      <div class="obj-title">Compliance automático</div>
+      <p class="obj-body">IMSS · SAT · SIROC · REPSE · SATIC con alertas en tiempo real</p>
+    </div>
+    <div class="obj-cell">
+      <div class="obj-title">Expedientes digitales</div>
+      <p class="obj-body">Acceso inmediato con retención mínima de 5 años</p>
+    </div>
+    <div class="obj-cell">
+      <div class="obj-title">Control de asistencia</div>
+      <p class="obj-body">Biometría en obra con respaldo offline</p>
+    </div>
+    <div class="obj-cell">
+      <div class="obj-title">Nómina digital</div>
+      <p class="obj-body">Cálculo automático con estrategia fiscal integrada</p>
+    </div>
+    <div class="obj-cell">
+      <div class="obj-title">Dashboards por obra</div>
+      <p class="obj-body">Rentabilidad y KPIs en tiempo real desde cualquier dispositivo</p>
+    </div>
+    <div class="obj-cell">
+      <div class="obj-title">Alertas inteligentes</div>
+      <p class="obj-body">Notificaciones automáticas ante riesgos de incumplimiento</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 04 ALCANCE -->
+<div class="section-wrap section-accent">
+<div class="section" id="alcance">
+  <div class="lbl">// 04</div>
+  <h2 class="section-title">Alcance del<br><span>Proyecto</span></h2>
+  <div class="scope-grid">
+    <div class="scope-col-light">
+      <div class="lbl lbl-green" style="margin-bottom:.75rem">Incluido</div>
+      <ul class="check-list">
+        <li class="check-item"><span class="check-arrow">›</span><span>Digitalización y gestión de expedientes de todos sus empleados</span></li>
+        <li class="check-item"><span class="check-arrow">›</span><span>Sistema de compliance IMSS / SAT / SIROC / REPSE / SATIC</span></li>
+        <li class="check-item"><span class="check-arrow">›</span><span>Prima de riesgo y seguimiento de cierres de obra</span></li>
+        <li class="check-item"><span class="check-arrow">›</span><span>Control de asistencia con biometría (hardware al momento de instalación)</span></li>
+        <li class="check-item"><span class="check-arrow">›</span><span>Dashboard de rentabilidad por obra</span></li>
+        <li class="check-item"><span class="check-arrow">›</span><span>Nómina digital clase 5 con cálculo automático</span></li>
+        <li class="check-item"><span class="check-arrow">›</span><span>Automatizaciones de tareas administrativas</span></li>
+        <li class="check-item"><span class="check-arrow">›</span><span>Capacitación de su equipo en el sistema</span></li>
+        <li class="check-item"><span class="check-arrow">›</span><span>Soporte técnico durante todo el proyecto</span></li>
+      </ul>
+    </div>
+    <div class="scope-col-dark">
+      <div class="lbl lbl-muted" style="margin-bottom:.75rem">No incluido en esta etapa</div>
+      <ul class="check-list">
+        <li class="check-item dim"><span class="check-arrow">–</span><span>Integración con sistemas externos de terceros no mencionados en esta propuesta</span></li>
+        <li class="check-item dim"><span class="check-arrow">–</span><span>Cambios de alcance no acordados durante el proyecto</span></li>
+      </ul>
+      <div class="scope-note">
+        <div class="lbl" style="margin-bottom:.5rem">Nota importante</div>
+        <p style="font-family:var(--mono);font-size:.75rem;color:var(--muted);line-height:1.6">
+          Cualquier ajuste al alcance se acordará previamente y se reflejará en una adenda al contrato.
+          El alcance de esta propuesta está diseñado específicamente para sus 2–3 obras actuales.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 05 METODOLOGÍA -->
+<div class="section-wrap">
+<div class="section" id="metodologia">
+  <div class="lbl">// 05</div>
+  <h2 class="section-title">Metodología y<br><span>Ritmo de Trabajo</span></h2>
+  <p class="body-txt" style="margin-bottom:2rem">
+    Trabajamos de forma progresiva y controlada. Avanzamos a la siguiente etapa solo cuando
+    la anterior está probada y aprobada. El objetivo es que usted siempre tenga claridad
+    sobre lo que está instalado, funcionando y validado.
+  </p>
+  <div class="method-grid">
+    <div class="method-cell">
+      <div class="method-num">01</div>
+      <div class="method-title">Primero, probamos internamente</div>
+      <p class="method-body">Todo el sistema se valida en nuestras instalaciones con datos propios antes de tocar su información.</p>
+    </div>
+    <div class="method-cell">
+      <div class="method-num">02</div>
+      <div class="method-title">Después, trabajamos con su información</div>
+      <p class="method-body">Solo cuando el sistema está estable, comenzamos a integrarlo con sus datos — sin hardware en sus obras todavía.</p>
+    </div>
+    <div class="method-cell">
+      <div class="method-num">03</div>
+      <div class="method-title">Finalmente, instalamos en obra</div>
+      <p class="method-body">El hardware se instala en su obra solo cuando usted ha aprobado el sistema y está conforme con los resultados.</p>
+    </div>
+  </div>
+  <div class="principle">
+    <p><b>Principio rector: </b>Priorizamos la calidad sobre la velocidad. No avanzamos a la siguiente etapa hasta que la anterior esté funcionando correctamente y usted esté satisfecha con los resultados.</p>
+  </div>
+</div>
+</div>
+
+<!-- 06 FASES -->
+<div class="section-wrap section-accent">
+<div class="section" id="fases">
+  <div class="lbl">// 06</div>
+  <h2 class="section-title">Fases del<br><span>Proyecto</span></h2>
+
+  <!-- Fase 0 -->
+  <div class="phase-card internal">
+    <div class="phase-header">
+      <div>
+        <div class="phase-num">Fase 0</div>
+        <div class="phase-title dim">Validación Interna</div>
+        <div class="phase-sub">Instalaciones de Ethos · Sin costo para Flor</div>
+      </div>
+      <div class="phase-badges">
+        <span class="tag tag-muted">Interna</span>
+        <span class="no-cost">Sin costo para usted</span>
+      </div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item"><span class="check-arrow">›</span><span>Instalamos nuestro propio hardware (Raspberry Pi + lectores biométricos) en las oficinas de Ethos</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Usamos nuestra propia nómina para probar y validar todos los flujos del sistema</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Probamos compliance completo: IMSS, SAT, SIROC, REPSE, SATIC</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Validamos base de datos, sincronización, control de asistencia y biometría</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Probamos dashboards, reportes y automatizaciones administrativas</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Solo avanzamos a la Fase 1 cuando todo esté funcionando de forma estable</span></li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Fase 1 -->
+  <div class="phase-card">
+    <div class="phase-header">
+      <div>
+        <div class="phase-num">Fase 1</div>
+        <div class="phase-title">Integración con su Información</div>
+        <div class="phase-sub">Sin instalación de hardware en sus instalaciones</div>
+      </div>
+      <div class="phase-badges">
+        <span class="tag">6 meses</span>
+      </div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item"><span class="check-arrow">›</span><span>Comenzamos a trabajar con sus datos y empleados de prueba — sin tocar sus instalaciones físicas</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Registramos empleados de su nómina clase 5 en el sistema</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Configuramos el sistema con la estructura real de sus obras y empresa</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Probamos flujos completos de compliance con su información: SATIC, SIROC, REPSE, IMSS, SAT</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Usted revisa y aprueba los dashboards y reportes en cada etapa</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Realizamos los ajustes necesarios hasta que el sistema funcione exactamente como usted lo necesita</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Solo cuando usted apruebe los dashboards y el compliance esté estable, evaluamos la instalación del hardware</span></li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Fase 2 -->
+  <div class="phase-card" style="border-left-color:var(--gold)">
+    <div class="phase-header">
+      <div>
+        <div class="phase-num">Fase 2</div>
+        <div class="phase-title">Instalación en Primera Obra</div>
+        <div class="phase-sub">Condicionada a su aprobación de la Fase 1</div>
+      </div>
+      <div class="phase-badges">
+        <span class="tag tag-gold">A acordar</span>
+      </div>
+    </div>
+    <ul class="check-list">
+      <li class="check-item"><span class="check-arrow">›</span><span>Instalación física del hardware biométrico en su primera obra</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Capacitación del personal de obra en el uso del sistema</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Puesta en marcha del sistema completo en condiciones reales</span></li>
+      <li class="check-item"><span class="check-arrow">›</span><span>Monitoreo cercano y ajustes durante las primeras semanas</span></li>
+      <li class="check-item dim"><span class="check-arrow">–</span><span>El costo de hardware e instalación de la Fase 2 se cotizará de forma independiente cuando lleguemos a esta etapa</span></li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- 07 INVERSIONES -->
+<div class="section-wrap">
+<div class="section" id="inversiones">
+  <div class="lbl">// 07</div>
+  <h2 class="section-title">Inversión y<br><span>Costos</span></h2>
+
+  <!-- Fase 0 banner -->
+  <div class="fase0-banner">
+    <div>
+      <div class="muted-txt" style="margin-bottom:.25rem">Fase 0 — Validación Interna</div>
+      <div class="fase0-sub">Esta fase la realizamos en nuestras instalaciones. Sin costo para usted.</div>
+    </div>
+    <div class="fase0-val">$0 MXN</div>
+  </div>
+
+  <div class="lbl lbl-cream" style="margin-bottom:1rem">Fase 1 — Inversión mensual detallada</div>
+
+  <!-- Cost table -->
+  <div style="overflow-x:auto">
+    <table class="cost-table">
+      <thead>
+        <tr>
+          <th>Mes</th>
+          <th>Honorarios</th>
+          <th>Gastos estimados</th>
+          <th>Subtotal</th>
+          <th class="green">Total + IVA (16%)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="even"><td class="td-month">Mes 1</td><td class="td-hon">$28,000</td><td class="td-gas">$4,200</td><td class="td-sub">$32,200</td><td class="td-iva">$37,352</td></tr>
+        <tr class="odd"><td class="td-month">Mes 2</td><td class="td-hon">$30,000</td><td class="td-gas">$4,200</td><td class="td-sub">$34,200</td><td class="td-iva">$39,672</td></tr>
+        <tr class="even"><td class="td-month">Mes 3</td><td class="td-hon">$32,000</td><td class="td-gas">$4,500</td><td class="td-sub">$36,500</td><td class="td-iva">$42,340</td></tr>
+        <tr class="odd"><td class="td-month">Mes 4</td><td class="td-hon">$34,000</td><td class="td-gas">$4,500</td><td class="td-sub">$38,500</td><td class="td-iva">$44,660</td></tr>
+        <tr class="even"><td class="td-month">Mes 5</td><td class="td-hon">$36,000</td><td class="td-gas">$4,500</td><td class="td-sub">$40,500</td><td class="td-iva">$46,980</td></tr>
+        <tr class="odd"><td class="td-month">Mes 6</td><td class="td-hon">$38,000</td><td class="td-gas">$4,800</td><td class="td-sub">$42,800</td><td class="td-iva">$49,648</td></tr>
+        <tr class="total-row">
+          <td>Total Fase 1</td>
+          <td>$198,000</td>
+          <td>$26,700</td>
+          <td>$224,700</td>
+          <td class="total-iva">$260,652</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Footnote -->
+    <div class="footnote-grid">
+      <div>
+        <div class="lbl" style="margin-bottom:.5rem">Honorarios incluyen</div>
+        <ul style="list-style:none">
+          <li class="fn-item"><span class="arr" style="color:var(--orange)">›</span>Desarrollo del sistema</li>
+          <li class="fn-item"><span class="arr" style="color:var(--orange)">›</span>Configuración y parametrización</li>
+          <li class="fn-item"><span class="arr" style="color:var(--orange)">›</span>Soporte técnico continuo</li>
+          <li class="fn-item"><span class="arr" style="color:var(--orange)">›</span>Ajustes y mejoras durante la fase</li>
+        </ul>
+      </div>
+      <div>
+        <div class="lbl lbl-muted" style="margin-bottom:.5rem">Gastos incluyen</div>
+        <ul style="list-style:none">
+          <li class="fn-item"><span class="arr" style="color:var(--muted)">›</span>Servidores y almacenamiento en nube</li>
+          <li class="fn-item"><span class="arr" style="color:var(--muted)">›</span>Acceso a plataformas SAT / IMSS / REPSE</li>
+          <li class="fn-item"><span class="arr" style="color:var(--muted)">›</span>Licencias de software y APIs</li>
+          <li class="fn-item"><span class="arr" style="color:var(--muted)">›</span>Todos los gastos con comprobante fiscal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment notes -->
+  <div class="payment-notes">
+    <div class="lbl" style="margin-bottom:.75rem">Condiciones de pago</div>
+    <ul style="list-style:none">
+      <li style="font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:.35rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--orange);margin-right:.5rem">›</span>Honorarios: pago mensual, factura emitida al inicio de cada mes</li>
+      <li style="font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:.35rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--orange);margin-right:.5rem">›</span>Gastos: cobrados al costo real con comprobante fiscal incluido</li>
+      <li style="font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:.35rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--orange);margin-right:.5rem">›</span>Todos los precios expresados en MXN</li>
+      <li style="font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:.35rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--orange);margin-right:.5rem">›</span>IVA del 16% aplicable sobre honorarios y gastos</li>
+      <li style="font-family:var(--mono);font-size:.75rem;color:var(--muted);padding:.35rem 0;border-bottom:1px solid var(--border)"><span style="color:var(--orange);margin-right:.5rem">›</span>Fase 2: cotización independiente una vez aprobada la Fase 1</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- 08 BENEFICIOS -->
+<div class="section-wrap section-accent">
+<div class="section" id="beneficios">
+  <div class="lbl">// 08</div>
+  <h2 class="section-title">Beneficios<br><span>Esperados</span></h2>
+  <p class="body-txt" style="margin-bottom:2rem">
+    Al finalizar el proyecto, su empresa contará con un sistema que trabaja de manera continua
+    para proteger su cumplimiento, reducir errores y darle información precisa para tomar mejores decisiones.
+  </p>
+  <div class="benefit-grid">
+    <div class="benefit-cell">
+      <div class="benefit-num">01</div>
+      <div class="benefit-title">Control total de compliance</div>
+      <p class="benefit-body">Menor riesgo de multas, cancelaciones de REPSE y observaciones del IMSS. El sistema monitorea sus obligaciones en tiempo real.</p>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-num">02</div>
+      <div class="benefit-title">Tranquilidad ante auditorías</div>
+      <p class="benefit-body">Expedientes digitales completos, organizados y disponibles en segundos. Sin búsquedas en archiveros ni documentos extraviados.</p>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-num">03</div>
+      <div class="benefit-title">Asistencia precisa y sin fricción</div>
+      <p class="benefit-body">Registro biométrico en obra con respaldo offline. Sin hojas de asistencia manuales ni errores de captura.</p>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-num">04</div>
+      <div class="benefit-title">Decisiones basadas en datos</div>
+      <p class="benefit-body">Dashboards en tiempo real con rentabilidad por obra, costos de nómina y alertas de desviaciones.</p>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-num">05</div>
+      <div class="benefit-title">Menos trabajo administrativo</div>
+      <p class="benefit-body">Automatización de tareas repetitivas. Su equipo invierte tiempo en lo que realmente importa.</p>
+    </div>
+    <div class="benefit-cell">
+      <div class="benefit-num">06</div>
+      <div class="benefit-title">Nómina digital y ordenada</div>
+      <p class="benefit-body">Cálculo automático de nómina clase 5, con su estrategia fiscal integrada desde el inicio.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 09 PRÓXIMOS PASOS -->
+<div class="section-wrap">
+<div class="section" id="pasos">
+  <div class="lbl">// 09</div>
+  <h2 class="section-title">Próximos<br><span>Pasos</span></h2>
+
+  <div class="step">
+    <div class="step-num">01</div>
+    <div>
+      <div class="step-title">Revisión de esta propuesta</div>
+      <p class="step-body">Tome el tiempo que necesite para revisar cada sección. Estamos disponibles para resolver cualquier duda.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">02</div>
+    <div>
+      <div class="step-title">Reunión de aclaración</div>
+      <p class="step-body">Una reunión para revisar juntos la propuesta, ajustar detalles y asegurarnos de que el alcance refleja exactamente sus necesidades.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">03</div>
+    <div>
+      <div class="step-title">Firma del contrato de servicios</div>
+      <p class="step-body">Contrato claro que define el alcance, los entregables, las condiciones de pago y la propiedad del sistema.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">04</div>
+    <div>
+      <div class="step-title">Inicio de la Fase 0</div>
+      <p class="step-body">Comenzamos la validación interna en nuestras instalaciones. Usted no necesita hacer nada en esta etapa.</p>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">05</div>
+    <div>
+      <div class="step-title">Inicio de la Fase 1 con su información</div>
+      <p class="step-body">Una vez validado el sistema internamente, le informamos y comenzamos a integrarlo con sus datos.</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div>
+      <div class="cta-title">¿Alguna duda sobre la propuesta?</div>
+      <p class="cta-sub">Estamos disponibles para una llamada o reunión en el momento que usted prefiera.</p>
+    </div>
+    <div class="cta-tag">Ethos · Junio 2026</div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FIN<span>//</span>OBRA</div>
+  <p class="footer-copy">Documento confidencial · Propuesta para Flor Ramírez · Junio 2026 · Ethos</p>
+</footer>
+
+<script>
+(function(){
+  var pbar = document.getElementById('pbar');
+  window.addEventListener('scroll', function(){
+    var el = document.documentElement;
+    var pct = el.scrollTop / (el.scrollHeight - el.clientHeight) * 100;
+    pbar.style.width = pct + '%';
+  }, {passive: true});
+})();
+</script>
+</body>
+</html>
