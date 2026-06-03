@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ESTRATEGIA ETHOS × FINOBRA — Plan Flor 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,900;1,900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+:root{
+  --void:#020C1B;--blue:#001F3F;--mid:#0A1628;
+  --cream:#F7F4EF;--muted:#6B7C93;--orange:#FF6B00;
+  --gold:#C9933A;--green:#00FF66;--red:#FF3B30;
+  --border:#1A3050;--border2:#2A4A70;
+  --mono:'JetBrains Mono',monospace;
+  --title:'Inter',sans-serif;
+}
+body{background:var(--void);color:var(--cream);font-family:var(--mono);font-size:0.85rem;line-height:1.6}
+a{color:var(--orange);text-decoration:none}
+#pbar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--orange);z-index:9999;transition:width .08s linear}
+nav{position:sticky;top:0;z-index:100;background:var(--blue);border-bottom:1px solid var(--border);padding:.6rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.1rem;letter-spacing:-.06em;color:var(--cream)}
+.logo span{color:var(--orange)}
+.nav-tag{font-size:.55rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+
+.hero{background:var(--blue);border-bottom:1px solid var(--border);padding:4rem 2rem 3rem;max-width:1000px;margin:0 auto}
+.label{font-size:.58rem;font-weight:700;letter-spacing:.25em;color:var(--orange);text-transform:uppercase;margin-bottom:.75rem}
+.label-muted{font-size:.58rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--title);font-weight:900;font-style:italic;font-size:clamp(2.5rem,7vw,5rem);letter-spacing:-.04em;line-height:.95;color:var(--cream);margin-bottom:1.5rem}
+h1 span{color:var(--orange)}
+.hero-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin-top:2.5rem}
+.meta-cell{background:var(--void);padding:1rem 1.2rem}
+.meta-val{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.8rem;letter-spacing:-.04em;color:var(--green)}
+.meta-lab{font-size:.58rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;margin-top:.2rem}
+
+main{max-width:1000px;margin:0 auto;padding:3rem 2rem 6rem}
+section{margin-bottom:4rem}
+h2{font-family:var(--title);font-weight:900;font-style:italic;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.04em;line-height:1;color:var(--cream);margin-bottom:1.5rem}
+h2 span{color:var(--orange)}
+h3{font-size:.7rem;font-weight:700;letter-spacing:.2em;color:var(--orange);text-transform:uppercase;margin-bottom:.75rem;margin-top:1.5rem}
+
+p{color:#A8B8CC;margin-bottom:1rem;max-width:68ch}
+strong{color:var(--cream);font-weight:700}
+
+.verdict{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem 1rem;border:1px solid var(--green);font-size:.6rem;font-weight:700;letter-spacing:.18em;color:var(--green);text-transform:uppercase;margin-bottom:2rem}
+.verdict-no{border-color:var(--red);color:var(--red)}
+.verdict-warn{border-color:var(--gold);color:var(--gold)}
+
+/* ── Tables ── */
+.tbl{width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:.78rem}
+.tbl th{background:var(--blue);color:var(--orange);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;padding:.6rem 1rem;text-align:left;border-bottom:1px solid var(--border)}
+.tbl td{padding:.6rem 1rem;border-bottom:1px solid var(--border);color:#A8B8CC;vertical-align:top}
+.tbl tr:hover td{background:rgba(255,107,0,.04)}
+.tbl .num{font-family:var(--title);font-weight:900;font-style:italic;color:var(--cream);letter-spacing:-.02em}
+.tbl .tag-g{color:var(--green);font-weight:700}
+.tbl .tag-o{color:var(--orange);font-weight:700}
+.tbl .tag-m{color:var(--muted)}
+.tbl .tag-r{color:var(--red);font-weight:700}
+.tbl .total-row td{background:var(--mid);color:var(--cream);font-weight:700;border-top:1px solid var(--border2)}
+
+/* ── Phase cards ── */
+.phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);margin:1.5rem 0}
+@media(max-width:640px){.phase-grid{grid-template-columns:1fr}}
+.phase-card{background:var(--mid);padding:1.5rem}
+.phase-card.partida-a{border-left:3px solid var(--orange)}
+.phase-card.partida-b{border-left:3px solid var(--blue);border-left-color:#2A4A70}
+.phase-card .ph-label{font-size:.55rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-bottom:.4rem}
+.phase-card .ph-title{font-size:.7rem;font-weight:700;color:var(--orange);margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.1em}
+.phase-card.partida-b .ph-title{color:var(--muted)}
+.phase-card .ph-items{list-style:none}
+.phase-card .ph-items li{font-size:.75rem;color:#8A9BB0;padding:.25rem 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:1rem}
+.phase-card .ph-items li:last-child{border-bottom:none}
+.phase-card .ph-items li span{color:var(--cream);font-weight:700;white-space:nowrap}
+.phase-total{background:var(--blue);border-top:1px solid var(--border);padding:.5rem 1.5rem;display:flex;justify-content:space-between;align-items:center}
+.phase-total .pt-lab{font-size:.58rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.phase-total .pt-val{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.3rem;letter-spacing:-.02em;color:var(--green)}
+
+/* ── Phase header bar ── */
+.phase-hdr{background:var(--blue);border:1px solid var(--border);padding:1rem 1.5rem;margin-top:2.5rem;margin-bottom:.25rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.phase-hdr-title{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.4rem;letter-spacing:-.04em;color:var(--cream)}
+.phase-hdr-title span{color:var(--orange)}
+.phase-hdr-meta{font-size:.58rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+
+/* ── Recs ── */
+.rec-list{list-style:none;margin:1rem 0}
+.rec-list li{display:flex;gap:.75rem;padding:.75rem 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.rec-list li:last-child{border-bottom:none}
+.rec-num{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.1rem;color:var(--orange);min-width:1.8rem;line-height:1}
+.rec-body{font-size:.78rem;color:#A8B8CC}
+.rec-body strong{color:var(--cream)}
+
+/* ── Stack pills ── */
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);margin:1rem 0}
+.stack-item{background:var(--mid);padding:.9rem 1rem}
+.stack-item .si-role{font-size:.55rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;margin-bottom:.3rem}
+.stack-item .si-name{font-size:.78rem;font-weight:700;color:var(--cream)}
+.stack-item .si-cost{font-size:.65rem;color:var(--green);margin-top:.2rem}
+
+/* ── Summary card ── */
+.summary-box{background:var(--mid);border:1px solid var(--border2);padding:2rem;margin-top:2rem}
+.summary-row{display:flex;justify-content:space-between;align-items:baseline;padding:.5rem 0;border-bottom:1px solid var(--border)}
+.summary-row:last-child{border-bottom:none;padding-top:1rem;margin-top:.5rem}
+.summary-row .sr-lab{font-size:.65rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+.summary-row .sr-val{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.4rem;letter-spacing:-.03em;color:var(--cream)}
+.summary-row.highlight .sr-val{color:var(--green)}
+.summary-row.highlight .sr-lab{color:var(--orange)}
+
+footer{border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:.58rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+</style>
+</head>
+<body>
+<div id="pbar"></div>
+
+<nav>
+  <div class="logo">FIN<span>//</span>OBRA</div>
+  <div class="nav-tag">Estrategia Ethos × Flor 2026 — Confidencial</div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="label">// Documento estratégico · Junio 2026 · Confidencial</div>
+  <h1>PLAN<br><span>ETHOS</span><br>× FLOR</h1>
+  <p style="color:#6B7C93;max-width:56ch;margin-top:1rem">Propuesta de desarrollo FinObra para 2–3 obras, ≤300 empleados. Dos partidas separadas por fase: honorarios + gastos. Equipo de dos personas.</p>
+  <div class="hero-meta">
+    <div class="meta-cell">
+      <div class="meta-val">2</div>
+      <div class="meta-lab">Personas en el equipo</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-val">24</div>
+      <div class="meta-lab">Meses de plan</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-val">4</div>
+      <div class="meta-lab">Fases (S0–S3)</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-val">100%</div>
+      <div class="meta-lab">IP Ethos</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-val">≤300</div>
+      <div class="meta-lab">Empleados Flor</div>
+    </div>
+    <div class="meta-cell">
+      <div class="meta-val">S2+</div>
+      <div class="meta-lab">Revenue share activo</div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- ── VIABILIDAD ── -->
+<section>
+  <div class="label">// 01 · Veredicto</div>
+  <h2>¿Es <span>viable</span><br>con 2 personas?</h2>
+  <div class="verdict">✓ Sí — con alcance disciplinado por fase</div>
+  <p>Con honorarios separados de gastos, el modelo cierra. A <strong>$14,000–19,000 MXN/persona/mes</strong> estás por debajo del mercado senior (~20–30%), lo cual es el costo real que absorbes como inversión en el producto. El proyecto funciona si cada fase tiene entregables concretos y el alcance no crece sin ajustar precio.</p>
+  <p>El riesgo real no es financiero: es de <strong>alcance vs tiempo</strong>. S0 en 3 meses con 2 personas es agresivo si se incluyen integraciones IMSS/SAT reales. S1 es manejable porque la base de animaciones y edge ya está construida.</p>
+
+  <table class="tbl" style="margin-top:1.5rem">
+    <thead><tr><th>Factor</th><th>Evaluación</th><th>Nota</th></tr></thead>
+    <tbody>
+      <tr><td>Costo/persona</td><td class="tag-g">✓ Sostenible</td><td>$14K–19K/mes vs mercado $20K–30K</td></tr>
+      <tr><td>Alcance S0 (3 meses)</td><td class="tag-m">⚡ Ajustado</td><td>Definir MVP mínimo para ese período</td></tr>
+      <tr><td>Alcance S1 (5 meses)</td><td class="tag-g">✓ Viable</td><td>Animaciones ya construidas reducen riesgo</td></tr>
+      <tr><td>Alcance S2 (7 meses)</td><td class="tag-g">✓ Viable</td><td>Multi-agente simple, no complejo</td></tr>
+      <tr><td>Alcance S3 (9 meses)</td><td class="tag-g">✓ Holgado</td><td>Fase de estabilización + nuevos clientes</td></tr>
+      <tr><td>IP del producto</td><td class="tag-g">✓ 100% Ethos</td><td>Condición no negociable desde contrato</td></tr>
+      <tr><td>Dependencia de un cliente</td><td class="tag-m">⚠ Riesgo</td><td>Mitigar incorporando cliente 2 en S2</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ── STACK ── -->
+<section>
+  <div class="label">// 02 · Stack tecnológico</div>
+  <h2>Stack para<br><span>2–3 obras</span>,<br>≤300 empleados</h2>
+  <p>No necesita infraestructura de escala hasta S2+. Este stack resuelve todos los dolores actuales de Flor y es la misma base que escala a cientos de obras sin reescritura.</p>
+
+  <h3>Hardware por obra (cargo único, partida B)</h3>
+  <div class="stack-grid">
+    <div class="stack-item"><div class="si-role">Edge node</div><div class="si-name">Raspberry Pi 5 (4GB)</div><div class="si-cost">~$2,800 MXN c/u</div></div>
+    <div class="stack-item"><div class="si-role">Biométrico</div><div class="si-name">ZKTeco V5L</div><div class="si-cost">~$4,500 MXN c/u</div></div>
+    <div class="stack-item"><div class="si-role">Presencia / WiFi CSI</div><div class="si-name">ESP32 × 3/obra</div><div class="si-cost">~$900 MXN total/obra</div></div>
+    <div class="stack-item"><div class="si-role">Red local</div><div class="si-name">Switch PoE + AP</div><div class="si-cost">~$2,200 MXN/obra</div></div>
+  </div>
+  <p style="font-size:.72rem;color:var(--muted)">Costo hardware estimado 3 obras: <strong style="color:var(--cream)">$31,200–40,000 MXN</strong> — instalación aparte o incluida según acuerdo.</p>
+
+  <h3>Backend / nube (mensual, partida B)</h3>
+  <div class="stack-grid">
+    <div class="stack-item"><div class="si-role">Servidor + BD</div><div class="si-name">DigitalOcean Droplet + Managed PG</div><div class="si-cost">$800–1,200 MXN/mes</div></div>
+    <div class="stack-item"><div class="si-role">IA compliance</div><div class="si-name">Claude Haiku (Anthropic)</div><div class="si-cost">$500–1,500 MXN/mes</div></div>
+    <div class="stack-item"><div class="si-role">OCR / documentos</div><div class="si-name">Gemini Flash</div><div class="si-cost">$300–800 MXN/mes</div></div>
+    <div class="stack-item"><div class="si-role">Emails / notif.</div><div class="si-name">Resend + Twilio</div><div class="si-cost">$400–800 MXN/mes</div></div>
+    <div class="stack-item"><div class="si-role">Storage expedientes</div><div class="si-name">Spaces / S3-compatible</div><div class="si-cost">$200–500 MXN/mes</div></div>
+    <div class="stack-item"><div class="si-role">Monitoreo</div><div class="si-name">Sentry + Uptime</div><div class="si-cost">$200–400 MXN/mes</div></div>
+  </div>
+  <p style="font-size:.72rem;color:var(--muted)">Total infra mensual: <strong style="color:var(--cream)">$2,400–5,200 MXN/mes</strong>. Crece con el uso, no con el tiempo.</p>
+
+  <h3>Lo que NO necesita hasta S2+</h3>
+  <p style="font-size:.78rem;color:var(--muted)">Red masiva de sensores WiFi mesh · Multi-agente complejo (>4 agentes) · pgvector / Neo4j · Infraestructura multi-tenant · Licencia fintech CNBV.</p>
+</section>
+
+<!-- ── FASES ── -->
+<section>
+  <div class="label">// 03 · Plan por fase</div>
+  <h2>Dos partidas<br>por <span>fase</span></h2>
+  <p><strong>Partida A — Honorarios:</strong> tarifa mensual fija por los dos desarrolladores. Se factura por mes vencido.<br>
+  <strong>Partida B — Gastos:</strong> hardware, infra, APIs, licencias. Se factura a costo con comprobante. No incluye utilidad.</p>
+
+  <!-- S0 -->
+  <div class="phase-hdr">
+    <div>
+      <div class="label-muted">Fase S0</div>
+      <div class="phase-hdr-title">CIMIENTOS <span>·</span> 3 meses</div>
+    </div>
+    <div class="phase-hdr-meta">Meses 1–3 · Entregables mínimos viables</div>
+  </div>
+  <div class="phase-grid">
+    <div class="phase-card partida-a">
+      <div class="ph-label">Partida A</div>
+      <div class="ph-title">Honorarios</div>
+      <ul class="ph-items">
+        <li>2 desarrolladores × 3 meses<span>$28,000–32,000/mes</span></li>
+        <li>Total honorarios S0<span class="tag-o">$84,000–96,000</span></li>
+      </ul>
+    </div>
+    <div class="phase-card partida-b">
+      <div class="ph-label">Partida B</div>
+      <div class="ph-title">Gastos (costo directo)</div>
+      <ul class="ph-items">
+        <li>Hardware 1 obra (Pi + ZKTeco + ESP32)<span>$10,400–12,000</span></li>
+        <li>Setup infra + dominio + SSL<span>$4,500–7,000</span></li>
+        <li>IA + APIs mes 1–3<span>$4,200–9,600</span></li>
+        <li>Total gastos S0<span class="tag-m">$19,100–28,600</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="phase-total">
+    <span class="pt-lab">Total S0 (sin IVA)</span>
+    <span class="pt-val">$103,100–124,600 MXN</span>
+  </div>
+
+  <p style="font-size:.72rem;color:var(--muted);margin-top:.75rem;margin-bottom:0">
+    <strong style="color:var(--cream)">Entregables S0:</strong> Expedientes digitales operativos · Semáforo compliance IMSS/REPSE · Biometría funcionando en obra 1 · Dashboard básico KPIs · SUA y CFDI nómina generados.
+  </p>
+
+  <!-- S1 -->
+  <div class="phase-hdr">
+    <div>
+      <div class="label-muted">Fase S1</div>
+      <div class="phase-hdr-title">INMERSIVO <span>·</span> 5 meses</div>
+    </div>
+    <div class="phase-hdr-meta">Meses 4–8 · Animaciones + Edge completo</div>
+  </div>
+  <div class="phase-grid">
+    <div class="phase-card partida-a">
+      <div class="ph-label">Partida A</div>
+      <div class="ph-title">Honorarios</div>
+      <ul class="ph-items">
+        <li>2 desarrolladores × 5 meses<span>$30,000–36,000/mes</span></li>
+        <li>Total honorarios S1<span class="tag-o">$150,000–180,000</span></li>
+      </ul>
+    </div>
+    <div class="phase-card partida-b">
+      <div class="ph-label">Partida B</div>
+      <div class="ph-title">Gastos (costo directo)</div>
+      <ul class="ph-items">
+        <li>Hardware obras 2 y 3<span>$20,800–24,000</span></li>
+        <li>Infra mensual × 5<span>$12,000–26,000</span></li>
+        <li>APIs IA + compliance × 5<span>$7,000–15,000</span></li>
+        <li>Total gastos S1<span class="tag-m">$39,800–65,000</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="phase-total">
+    <span class="pt-lab">Total S1 (sin IVA)</span>
+    <span class="pt-val">$189,800–245,000 MXN</span>
+  </div>
+  <p style="font-size:.72rem;color:var(--muted);margin-top:.75rem;margin-bottom:0">
+    <strong style="color:var(--cream)">Entregables S1:</strong> Animaciones 3D y visualizaciones vivas (nómina, asistencia, rentabilidad) · WiFi sensing activo en 3 obras · Dashboard móvil · Primer agente IA para alertas compliance.
+  </p>
+
+  <!-- S2 -->
+  <div class="phase-hdr">
+    <div>
+      <div class="label-muted">Fase S2</div>
+      <div class="phase-hdr-title">SISTEMA <span>·</span> 7 meses</div>
+    </div>
+    <div class="phase-hdr-meta">Meses 9–15 · Interconexión + Fintech</div>
+  </div>
+  <div class="phase-grid">
+    <div class="phase-card partida-a">
+      <div class="ph-label">Partida A</div>
+      <div class="ph-title">Honorarios</div>
+      <ul class="ph-items">
+        <li>2 desarrolladores × 7 meses<span>$32,000–40,000/mes</span></li>
+        <li>Total honorarios S2<span class="tag-o">$224,000–280,000</span></li>
+      </ul>
+    </div>
+    <div class="phase-card partida-b">
+      <div class="ph-label">Partida B</div>
+      <div class="ph-title">Gastos (costo directo)</div>
+      <ul class="ph-items">
+        <li>Infra escalada × 7 meses<span>$21,000–43,400</span></li>
+        <li>APIs IMSS/SAT/SIROC integración<span>$8,000–15,000</span></li>
+        <li>IA agentes multi × 7<span>$9,800–19,600</span></li>
+        <li>Total gastos S2<span class="tag-m">$38,800–78,000</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="phase-total">
+    <span class="pt-lab">Total S2 (sin IVA)</span>
+    <span class="pt-val">$262,800–358,000 MXN</span>
+  </div>
+  <p style="font-size:.72rem;color:var(--muted);margin-top:.75rem;margin-bottom:0">
+    <strong style="color:var(--cream)">Entregables S2:</strong> Interconexión IMSS–SAT–SIROC activa · Nómina digital con dispersión SPEI · Anticipos a trabajadores (rieles fintech) · Multi-agente básico (4 agentes especializados) · <strong style="color:var(--orange)">Revenue share activo (1.5–2.5% sobre anticipos dispersados)</strong>.
+  </p>
+
+  <!-- S3 -->
+  <div class="phase-hdr">
+    <div>
+      <div class="label-muted">Fase S3</div>
+      <div class="phase-hdr-title">PREMIUM <span>·</span> 9 meses</div>
+    </div>
+    <div class="phase-hdr-meta">Meses 16–24 · Escala + Nuevos clientes</div>
+  </div>
+  <div class="phase-grid">
+    <div class="phase-card partida-a">
+      <div class="ph-label">Partida A</div>
+      <div class="ph-title">Honorarios</div>
+      <ul class="ph-items">
+        <li>2 desarrolladores × 9 meses<span>$30,000–36,000/mes</span></li>
+        <li>Total honorarios S3<span class="tag-o">$270,000–324,000</span></li>
+      </ul>
+    </div>
+    <div class="phase-card partida-b">
+      <div class="ph-label">Partida B</div>
+      <div class="ph-title">Gastos (costo directo)</div>
+      <ul class="ph-items">
+        <li>Infra + mantenimiento × 9<span>$27,000–54,000</span></li>
+        <li>IA + APIs optimizados × 9<span>$12,600–27,000</span></li>
+        <li>Onboarding clientes 2–3 (hardware)<span>$20,000–40,000</span></li>
+        <li>Total gastos S3<span class="tag-m">$59,600–121,000</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="phase-total">
+    <span class="pt-lab">Total S3 (sin IVA)</span>
+    <span class="pt-val">$329,600–445,000 MXN</span>
+  </div>
+  <p style="font-size:.72rem;color:var(--muted);margin-top:.75rem;margin-bottom:0">
+    <strong style="color:var(--cream)">Entregables S3:</strong> Automatización total de obligaciones periódicas · Onboarding clientes 2 y 3 · Fee de auditoría para GC grandes · Revenue share consolidado · Plataforma lista para SaaS multi-tenant.
+  </p>
+</section>
+
+<!-- ── RESUMEN TOTAL ── -->
+<section>
+  <div class="label">// 04 · Resumen financiero total</div>
+  <h2><span>Totales</span><br>24 meses</h2>
+
+  <table class="tbl">
+    <thead>
+      <tr>
+        <th>Fase</th>
+        <th>Duración</th>
+        <th>Honorarios (A)</th>
+        <th>Gastos (B)</th>
+        <th>Total s/IVA</th>
+        <th>Mensual promedio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="tag-o">S0 Cimientos</td>
+        <td>3 meses</td>
+        <td class="num">$84K–96K</td>
+        <td class="num">$19K–29K</td>
+        <td class="num">$103K–125K</td>
+        <td class="num">$34K–42K</td>
+      </tr>
+      <tr>
+        <td class="tag-o">S1 Inmersivo</td>
+        <td>5 meses</td>
+        <td class="num">$150K–180K</td>
+        <td class="num">$40K–65K</td>
+        <td class="num">$190K–245K</td>
+        <td class="num">$38K–49K</td>
+      </tr>
+      <tr>
+        <td class="tag-o">S2 Sistema</td>
+        <td>7 meses</td>
+        <td class="num">$224K–280K</td>
+        <td class="num">$39K–78K</td>
+        <td class="num">$263K–358K</td>
+        <td class="num">$38K–51K</td>
+      </tr>
+      <tr>
+        <td class="tag-o">S3 Premium</td>
+        <td>9 meses</td>
+        <td class="num">$270K–324K</td>
+        <td class="num">$60K–121K</td>
+        <td class="num">$330K–445K</td>
+        <td class="num">$37K–49K</td>
+      </tr>
+      <tr class="total-row">
+        <td>TOTAL</td>
+        <td>24 meses</td>
+        <td class="num">$728K–880K</td>
+        <td class="num">$158K–293K</td>
+        <td class="num tag-g">$886K–1,173K</td>
+        <td class="num tag-g">$37K–49K / mes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="summary-box">
+    <div class="summary-row"><span class="sr-lab">Total honorarios 24 meses</span><span class="sr-val">$728,000 – $880,000 MXN</span></div>
+    <div class="summary-row"><span class="sr-lab">Total gastos 24 meses (pass-through)</span><span class="sr-val">$158,000 – $293,000 MXN</span></div>
+    <div class="summary-row"><span class="sr-lab">Mensual promedio Flor paga (todo)</span><span class="sr-val">$37,000 – $49,000 MXN + IVA</span></div>
+    <div class="summary-row"><span class="sr-lab">Costo por persona por mes (honorarios)</span><span class="sr-val">$15,200 – $18,300 MXN</span></div>
+    <div class="summary-row highlight"><span class="sr-lab">Descuento implícito sobre mercado senior</span><span class="sr-val">~20–30% · Tu inversión en el producto</span></div>
+  </div>
+</section>
+
+<!-- ── REVENUE SHARE ── -->
+<section>
+  <div class="label">// 05 · Revenue Share</div>
+  <h2>Cuándo y<br><span>cómo</span></h2>
+  <p>El revenue share correcto <strong>no es un porcentaje de los ahorros de Flor</strong>. Es el spread fintech de los rieles que tú construyes. Ella no te da una tajada de su negocio — tú cobras por el servicio financiero que operas sobre su nómina.</p>
+
+  <table class="tbl">
+    <thead><tr><th>Mecanismo</th><th>Activación</th><th>Tasa</th><th>Ejemplo (300 empleados)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="tag-g">Anticipo a trabajador vía SPEI</td>
+        <td>S2 activo (mes ~13)</td>
+        <td class="num">1.5–2.5%</td>
+        <td>$100K dispersado → $1,500–2,500/evento</td>
+      </tr>
+      <tr>
+        <td>Fee por dispersión SPEI</td>
+        <td>S2 activo</td>
+        <td class="num">$15 MXN/tx</td>
+        <td>200 tx/quincena → $3,000/mes</td>
+      </tr>
+      <tr>
+        <td class="tag-m">Factoraje inverso (S3+)</td>
+        <td>S3 activo (mes ~18)</td>
+        <td class="num">1.2–2% spread</td>
+        <td>Solo si hay subcontratistas grandes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top:1rem">Esto <strong>no modifica la mensualidad de Flor</strong>. Es un ingreso adicional tuyo sobre transacciones que de todas formas ocurren. No necesitas pedirle permiso explícito si está en contrato desde S0.</p>
+</section>
+
+<!-- ── RUTA PARTNER ── -->
+<section>
+  <div class="label">// 06 · Ruta partner (opcional)</div>
+  <h2>Si Flor<br>quiere <span>más</span></h2>
+  <p>Una vez terminado S2 (mes ~15), si el sistema está generando valor medible (multas evitadas, compliance verde, nómina digital funcionando), hay una ventana para una conversación diferente.</p>
+
+  <table class="tbl">
+    <thead><tr><th>Figura</th><th>Qué aporta Flor</th><th>Qué recibe</th><th>Qué conservas tú</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="tag-g">Canal / referidor activo</td>
+        <td>Introduce a su red CMIC · Testimonial · Logo</td>
+        <td>10–15% comisión sobre clientes que cierre</td>
+        <td>100% IP · 100% empresa</td>
+      </tr>
+      <tr>
+        <td>Design partner extendido</td>
+        <td>Retroalimentación del roadmap · Acceso a datos</td>
+        <td>Founder pricing de por vida en SaaS</td>
+        <td>100% IP · 100% empresa</td>
+      </tr>
+      <tr>
+        <td class="tag-m">Inversionista angel</td>
+        <td><strong>Capital real</strong> ($200K–500K MXN mínimo)</td>
+        <td>5–15% equity con acuerdo formal · SAFENote o SPA</td>
+        <td>Control operativo · IP</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="color:var(--red);font-size:.75rem;margin-top:.75rem"><strong style="color:var(--cream)">Regla inflexible:</strong> equity solo si hay capital nuevo real. "Pagar su propio despliegue" no es inversión. Si no hay cheque nuevo, no hay equity.</p>
+</section>
+
+<!-- ── RECOMENDACIONES ── -->
+<section>
+  <div class="label">// 07 · Recomendaciones</div>
+  <h2>Qué <span>hacer</span><br>primero</h2>
+
+  <ul class="rec-list">
+    <li>
+      <span class="rec-num">01</span>
+      <div class="rec-body"><strong>Dos contratos desde el inicio.</strong> Uno de servicios profesionales (honorarios, Partida A) y uno de suministro y gastos (Partida B, pass-through). Esto protege la relación fiscal de ambos y clarifica qué tiene utilidad y qué no.</div>
+    </li>
+    <li>
+      <span class="rec-num">02</span>
+      <div class="rec-body"><strong>Define entregables S0 antes de firmar.</strong> "Expedientes digitales operativos + biometría 1 obra + semáforo compliance" en el mes 3 es concreto. "Sistema robusto" no lo es. Los entregables concretos te protegen a ti y le dan certeza a ella.</div>
+    </li>
+    <li>
+      <span class="rec-num">03</span>
+      <div class="rec-body"><strong>IP 100% Ethos desde el contrato S0.</strong> No en una cláusula al fondo — en el objeto del contrato. Ella recibe una licencia de uso, no co-propiedad. Esto es lo más crítico de todo el documento.</div>
+    </li>
+    <li>
+      <span class="rec-num">04</span>
+      <div class="rec-body"><strong>No presentes la tabla de "valor regalado".</strong> El branding y el estudio de mercado son tu inversión en tu producto, no un regalo a ella. Presentarlo así infla artificialmente el valor y un cliente sofisticado con fiscal strategy lo va a detectar.</div>
+    </li>
+    <li>
+      <span class="rec-num">05</span>
+      <div class="rec-body"><strong>Revenue share en el contrato S0, activo en S2.</strong> Incluye el mecanismo desde el inicio (1.5–2.5% sobre anticipos dispersados), con fecha de activación condicionada a que los rieles fintech estén operativos. No es una sorpresa para ella, y no depende de renegociación.</div>
+    </li>
+    <li>
+      <span class="rec-num">06</span>
+      <div class="rec-body"><strong>Incorpora cliente 2 antes del mes 18.</strong> Un proyecto de 2 personas dependiente de un solo cliente es frágil. El objetivo del ROADMAP es 30 obras al mes 6 — usa el caso de Flor para conseguir el segundo cliente en S2, no esperando hasta S3.</div>
+    </li>
+    <li>
+      <span class="rec-num">07</span>
+      <div class="rec-body"><strong>La conversación de partner solo después de ROI demostrado.</strong> No antes del mes 15 y solo si Flor lo trae a la mesa. Si la introduces tú antes de tiempo, diluyes tu posición negociadora.</div>
+    </li>
+  </ul>
+</section>
+
+<!-- ── NOTA SOBRE PRECIOS PREVIOS ── -->
+<section>
+  <div class="label">// 08 · Correcciones al documento previo</div>
+  <h2>Lo que se<br><span>corrige</span></h2>
+  <table class="tbl">
+    <thead><tr><th>Ítem</th><th>Versión anterior</th><th>Versión corregida</th></tr></thead>
+    <tbody>
+      <tr><td>Margen S2</td><td class="tag-r">1% (costo ≈ precio)</td><td class="tag-g">Honorarios separados → margen real</td></tr>
+      <tr><td>Precios de mercado comparados</td><td class="tag-r">Sin fuente verificable</td><td class="tag-m">Eliminados de la propuesta a Flor</td></tr>
+      <tr><td>"Valor regalado" (branding, estudio)</td><td class="tag-r">Framing incorrecto</td><td class="tag-g">Reencuadrado como inversión de Ethos</td></tr>
+      <tr><td>Revenue share sobre "ahorros"</td><td class="tag-r">Doble cobro implícito</td><td class="tag-g">Spread fintech sobre anticipos (S2+)</td></tr>
+      <tr><td>Equity para Flor por "pagar su despliegue"</td><td class="tag-r">No tiene lógica</td><td class="tag-g">Solo con capital nuevo real</td></tr>
+      <tr><td>IA: DeepSeek V4 Pro</td><td class="tag-r">No existe ese modelo</td><td class="tag-g">Claude Haiku + Gemini Flash (ROADMAP)</td></tr>
+      <tr><td>Números de mes por fase desalineados</td><td class="tag-r">S1 "mes 12–15" = centro S2</td><td class="tag-g">S0: 1–3 · S1: 4–8 · S2: 9–15 · S3: 16–24</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+<footer>FinObra × Ethos — Documento confidencial — Junio 2026 — IP 100% Ethos — No distribuir sin autorización</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('pbar').style.width = pct + '%';
+});
+</script>
+</body>
+</html>
