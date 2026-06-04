@@ -1,4 +1,4 @@
-import type { CostMonth, PhaseCostSummary } from '../types';
+import type { CostMonth, PhaseCostSummary, CostLineItem } from '../types';
 
 export const PHASE1_MONTHS: CostMonth[] = [
   { mes: 'Mes 3', honorarios: 28000, gastos: 4200 },
@@ -9,12 +9,43 @@ export const PHASE1_MONTHS: CostMonth[] = [
   { mes: 'Mes 8', honorarios: 38000, gastos: 4800 },
 ];
 
+export const PHASE0_BUDGET: CostLineItem[] = [
+  {
+    concepto: 'Kit biométrico #1 + WiFi sensing (instalado en Ethos)',
+    monto: '$15,000–$20,000',
+    pagador: 'CR',
+    tipo: 'hardware',
+    nota: 'CR lo adquiere y lo prueba en Ethos. Queda en propiedad de CR al terminar la fase.',
+  },
+  {
+    concepto: 'Desarrollo del sistema (meses 1–3)',
+    monto: 'Sin cargo',
+    pagador: 'Ethos',
+    tipo: 'honorarios',
+    nota: 'Inversión de Ethos. No se factura a CR en esta fase.',
+  },
+  {
+    concepto: 'Mesas de trabajo (1–2 por mes)',
+    monto: 'Sin cargo',
+    pagador: 'Ethos',
+    tipo: 'honorarios',
+    nota: 'Incluido en la inversión de Ethos.',
+  },
+  {
+    concepto: 'Kit biométrico #2 + WiFi sensing (para oficinas administrativas CR)',
+    monto: '$18,000–$24,000',
+    pagador: 'Ethos',
+    tipo: 'hardware',
+    nota: 'Ethos lo adquiere para instalarlo en oficinas de Flor en Fase 1. Absorbido en el proyecto.',
+  },
+];
+
 export const PHASE_SUMMARIES: PhaseCostSummary[] = [
   {
     phase: 'Fase 0',
     period: 'Meses 1–3 (flexible)',
-    honorariosRange: '$0',
-    gastosNote: 'Sin costo para CR',
+    honorariosRange: '$0 honorarios',
+    gastosNote: 'CR: kit hardware ~$15K–$20K · Ethos absorbe desarrollo',
     status: 'free',
   },
   {

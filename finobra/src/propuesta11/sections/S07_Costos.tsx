@@ -1,6 +1,8 @@
 import React from 'react';
 import SectionWrapper from '../components/SectionWrapper';
 import CostTable from '../components/CostTable';
+import PayerTable from '../components/PayerTable';
+import { PHASE0_BUDGET } from '../data/costs';
 import { C, F, st } from '../tokens';
 
 export default function S07_Costos() {
@@ -9,31 +11,46 @@ export default function S07_Costos() {
       <div style={st.label}>// 07</div>
       <h2 style={st.sectionTitle}>Inversión y<br /><span style={{ color: C.orange }}>Costos</span></h2>
 
-      {/* Fase 0 free banner */}
+      {/* Fase 0 header */}
       <div style={{
+        padding: '1rem 1.25rem',
         background: C.blue, border: `1px solid ${C.border}`,
         borderLeft: `3px solid ${C.green}`,
-        padding: '1.5rem', marginBottom: '1.5rem',
+        marginBottom: '1rem',
         display: 'flex', justifyContent: 'space-between',
         alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem',
       }}>
         <div>
-          <div style={{ ...st.muted, marginBottom: '0.25rem' }}>Fase 0 — Validación Interna en Ethos</div>
-          <div style={{
-            fontFamily: F.serif, fontWeight: 700, fontStyle: 'italic',
-            fontSize: '1.1rem', color: C.cream,
-          }}>
-            Esta fase la realizamos en nuestras instalaciones. Sin costo de honorarios para CR.
+          <div style={{ ...st.muted, marginBottom: '0.2rem' }}>Fase 0 — Validación Interna en Ethos</div>
+          <div style={{ fontFamily: F.serif, fontWeight: 700, fontStyle: 'italic', fontSize: '1rem', color: C.cream }}>
+            Sin honorarios para CR. El desarrollo y las mesas las absorbe Ethos.
           </div>
-          <p style={{ fontFamily: F.mono, fontSize: '0.7rem', color: C.muted, marginTop: '0.25rem' }}>
-            CR adquiere el primer kit (biométrico + WiFi sensing). Ethos cubre el desarrollo.
-          </p>
         </div>
+        <div style={{ textAlign: 'right' }}>
+          <div style={{ fontFamily: F.title, fontWeight: 900, fontStyle: 'italic', fontSize: '1.8rem', letterSpacing: '-0.04em', color: C.green, lineHeight: 1 }}>
+            $0 / mes
+          </div>
+          <div style={{ fontFamily: F.mono, fontSize: '0.58rem', color: C.muted, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+            honorarios
+          </div>
+        </div>
+      </div>
+
+      {/* Payer breakdown */}
+      <div style={{ marginBottom: '2rem' }}>
+        <PayerTable items={PHASE0_BUDGET} />
         <div style={{
-          fontFamily: F.title, fontWeight: 900, fontStyle: 'italic',
-          fontSize: '2rem', letterSpacing: '-0.04em', color: C.green,
+          padding: '0.75rem 1rem',
+          background: 'rgba(201,147,58,0.05)',
+          border: `1px solid ${C.border}`,
+          borderTop: 'none',
         }}>
-          $0 / mes
+          <p style={{ fontFamily: F.mono, fontSize: '0.68rem', color: C.muted, lineHeight: 1.6 }}>
+            <span style={{ color: C.gold }}>Nota sobre hardware: </span>
+            Los kits de biometría y WiFi sensing son inversiones de capital, no gastos mensuales.
+            El kit que adquiere CR en Fase 0 queda en su propiedad. El kit que adquiere Ethos para
+            oficinas CR queda incluido en el proyecto — sin cargo separado.
+          </p>
         </div>
       </div>
 
