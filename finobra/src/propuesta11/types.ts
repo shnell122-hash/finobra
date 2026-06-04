@@ -54,13 +54,3 @@ export interface NextStep {
   title: string;
   body: string;
 }
-
-export type Payer = 'CR' | 'Ethos';
-
-export interface CostLineItem {
-  concepto: string;
-  monto: string;
-  pagador: Payer;
-  tipo: 'hardware' | 'honorarios' | 'gastos';
-  nota?: string;
-}

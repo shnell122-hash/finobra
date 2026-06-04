@@ -6,7 +6,7 @@ const METRICS = [
   { val: '18–26', lab: 'meses estimados' },
   { val: '≤ 300', lab: 'empleados' },
   { val: '3 Obras', lab: 'al completar' },
-  { val: '$0/mes', lab: 'honorarios Fase 0' },
+  { val: '$0', lab: 'Fase 0 para CR' },
 ];
 
 export default function Hero() {

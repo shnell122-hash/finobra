@@ -15,6 +15,7 @@ export default defineConfig({
         preview: resolve(__dirname, 'preview.html'),
         propuesta: resolve(__dirname, 'propuesta.html'),
         propuesta11: resolve(__dirname, 'propuesta1.1.html'),
+        propuesta12: resolve(__dirname, 'propuesta1.2.html'),
       },
     },
   },
