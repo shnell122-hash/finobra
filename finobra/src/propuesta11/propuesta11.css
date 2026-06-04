@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:ital,wght@0,900;1,900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border-radius: 0 !important;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #020C1B;
+  color: #F7F4EF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  #pbar, nav { display: none !important; }
+  body { background: white; color: #1A1A1A; }
+  .page-break { page-break-before: always; }
+}
