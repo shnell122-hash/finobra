@@ -20,6 +20,7 @@ export default defineConfig({
         propuesta14: resolve(__dirname, 'propuesta1.4.html'),
         propuesta15: resolve(__dirname, 'propuesta1.5.html'),
         propuesta16: resolve(__dirname, 'propuesta1.6.html'),
+        contrato: resolve(__dirname, 'contrato.html'),
       },
     },
   },

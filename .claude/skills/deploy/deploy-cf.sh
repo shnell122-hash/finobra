@@ -40,7 +40,7 @@ cd "$APP_DIR"
 echo ">> Build (base=/)…"
 npx vite build --base=/
 
-echo ">> Deploy a Cloudflare Pages: proyecto=$PROJECT rama=$PROD_BRANCH…"
+echo ">> Deploy a Cloudflare Pages: proyecto=${PROJECT} rama=${PROD_BRANCH} ..."
 npx --yes wrangler@latest pages deploy dist \
   --project-name="$PROJECT" --branch="$PROD_BRANCH" --commit-dirty=true
 
