@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
-<title>FinObra — Contrato de Prestación de Servicios v1.6</title>
+<title>FinObra — Contrato de Prestación de Servicios v1.7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:ital,wght@0,900;1,900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -24,7 +24,7 @@
   .bar{height:2px;background:var(--orange);}
   header.nav{position:sticky;top:0;z-index:10;background:var(--blue);border-bottom:1px solid var(--border);
     padding:0.7rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;}
-  .logo{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.1rem;letter-spacing:-0.06em;color:var(--cream);}
+  .logo{font-family:var(--title);font-weight:900;font-style:italic;font-size:1.1rem;letter-spacing:-0.06em;color:var(--cream);text-decoration:none;}
   .logo .s{color:var(--orange);}
   .navtag{font-family:var(--mono);font-size:0.52rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
     color:var(--orange);border:1px solid var(--orange);padding:0.2rem 0.6rem;}
@@ -39,6 +39,7 @@
   .parties>div{background:var(--void);padding:1.1rem 1.25rem;}
   .parties .role{font-family:var(--mono);font-size:0.55rem;font-weight:700;letter-spacing:0.2em;color:var(--muted);text-transform:uppercase;margin-bottom:0.35rem;}
   .parties .who{font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.15rem;color:var(--cream);}
+  .parties .sub{font-family:var(--mono);font-size:0.62rem;color:var(--muted);margin-top:0.25rem;}
 
   main{padding:3rem 2rem 1rem;}
   section{margin-bottom:2.75rem;}
@@ -59,13 +60,16 @@
   td{color:var(--body);}
   tbody tr:nth-child(even){background:var(--mid);}
   .total td{background:rgba(0,255,102,0.06);color:var(--green);font-weight:700;border-top:2px solid var(--border2);}
+  .incl td{color:var(--gold);}
   .ph{color:var(--gold);font-weight:500;}
 
   .callout{border:1px solid var(--border2);border-left:3px solid var(--orange);background:rgba(255,107,0,0.05);padding:1rem 1.25rem;margin:1.25rem 0;}
   .callout.data{border-left-color:var(--red);background:rgba(255,59,48,0.05);}
+  .callout.ok{border-left-color:var(--green);background:rgba(0,255,102,0.05);}
   .callout p{margin:0;}
   .callout .k{color:var(--orange);font-weight:700;}
   .callout.data .k{color:var(--red);}
+  .callout.ok .k{color:var(--green);}
 
   .sign{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin:2.5rem 0 1rem;}
   .sign .line{border-top:1px solid var(--border2);margin-top:3.5rem;padding-top:0.5rem;}
@@ -79,9 +83,10 @@
   footer{border-top:1px solid var(--border);padding:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
   footer .fine{font-family:var(--mono);font-size:0.55rem;letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;}
 
-  .toolbar{max-width:820px;margin:1.5rem auto 0;padding:0 2rem;}
+  .toolbar{max-width:820px;margin:1.5rem auto 0;padding:0 2rem;display:flex;gap:0.75rem;flex-wrap:wrap;}
   .btn{font-family:var(--mono);font-size:0.62rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--void);
-    background:var(--orange);border:none;padding:0.5rem 1rem;cursor:pointer;}
+    background:var(--orange);border:none;padding:0.5rem 1rem;cursor:pointer;text-decoration:none;display:inline-block;}
+  .btn.ghost{background:transparent;color:var(--orange);border:1px solid var(--orange);}
   .btn:focus-visible{outline:2px solid var(--cream);outline-offset:2px;}
 
   @media(max-width:640px){.parties,.sign{grid-template-columns:1fr;} .sign{gap:1rem;}}
@@ -105,23 +110,26 @@
 <body>
 <div class="bar"></div>
 <header class="nav">
-  <div class="logo">FIN<span class="s">//</span>OBRA</div>
-  <span class="navtag">Contrato · v1.6 · Confidencial</span>
+  <a class="logo" href="/propuesta1.6">FIN<span class="s">//</span>OBRA</a>
+  <span class="navtag">Contrato · v1.7 · Confidencial</span>
 </header>
 
 <div class="hero">
   <div class="wrap">
     <div class="eyebrow">// Contrato de prestación de servicios</div>
     <h1>Sistema Integral<br /><span class="s">FinObra</span></h1>
-    <p class="lede">Contrato que celebran <strong>Ethos</strong> (el Prestador) y <strong>Construcciones Ramírez</strong> (el Cliente), representada por la <strong>C. Flor Ramírez</strong>, al tenor de las declaraciones y cláusulas siguientes. Los campos marcados <span class="ph">[•]</span> deben completarse antes de la firma.</p>
+    <p class="lede">Contrato que celebran <strong>Vilar Kptl</strong> (el Prestador) y <strong>Construcciones Ramírez</strong> (el Cliente), representada por la <strong>C. Flor Ramírez</strong>, al tenor de las declaraciones y cláusulas siguientes. Los campos marcados <span class="ph">[•]</span> se completan con los documentos legales de las Partes.</p>
     <div class="parties">
-      <div><div class="role">El Prestador</div><div class="who">Ethos</div></div>
-      <div><div class="role">El Cliente</div><div class="who">Construcciones Ramírez</div></div>
+      <div><div class="role">El Prestador</div><div class="who">Vilar Kptl</div><div class="sub">Generales: <span class="ph">[• conforme a documentos]</span></div></div>
+      <div><div class="role">El Cliente</div><div class="who">Construcciones Ramírez</div><div class="sub">Rep.: C. Flor Ramírez</div></div>
     </div>
   </div>
 </div>
 
-<div class="toolbar"><button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button></div>
+<div class="toolbar">
+  <button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+  <a class="btn ghost" href="/propuesta1.6">Ver propuesta v1.6</a>
+</div>
 
 <main class="wrap">
 
@@ -129,18 +137,19 @@
     <div class="sectlabel">// Declaraciones</div>
     <h2>Declaraciones</h2>
 
-    <h3>I. Declara el Prestador</h3>
+    <h3>I. Declara el Prestador — Vilar Kptl</h3>
     <ol>
-      <li>Que es <span class="ph">[• persona física / moral]</span> con capacidad legal para obligarse, con RFC <strong><span class="ph">[• RFC del Prestador]</span></strong> y domicilio en <span class="ph">[• domicilio del Prestador]</span>.</li>
-      <li>Que cuenta con la organización, personal técnico, experiencia y medios para prestar los servicios de desarrollo, implementación y operación del sistema <strong>FinObra</strong>.</li>
-      <li>Que su representante cuenta con facultades suficientes, no revocadas ni limitadas.</li>
+      <li>Que es <span class="ph">[• denominación / persona física o moral]</span>, con capacidad legal para obligarse, con Registro Federal de Contribuyentes <strong><span class="ph">[• RFC de Vilar Kptl]</span></strong> y domicilio en <span class="ph">[• domicilio de Vilar Kptl]</span>.</li>
+      <li>Que su objeto y actividad comprenden el desarrollo, implementación y operación de sistemas de cómputo, automatización, compliance y servicios de tecnología, contando con la organización, el personal técnico, la experiencia y los medios para prestar los Servicios del sistema <strong>FinObra</strong>.</li>
+      <li>Que su representante, <span class="ph">[• nombre del representante]</span>, cuenta con facultades suficientes, mismas que no le han sido revocadas ni limitadas.</li>
+      <li>Que los datos generales, poderes e identificaciones que sustentan esta declaración se integran conforme a los documentos legales del Prestador que se acompañan como parte de los antecedentes del Contrato.</li>
     </ol>
 
-    <h3>II. Declara el Cliente</h3>
+    <h3>II. Declara el Cliente — Construcciones Ramírez</h3>
     <ol>
       <li>Que es <span class="ph">[• persona física / moral]</span> dedicada a la construcción, con RFC <strong><span class="ph">[• RFC del Cliente]</span></strong> y domicilio en <span class="ph">[• domicilio del Cliente]</span>.</li>
-      <li>Que requiere los servicios del Prestador para el cumplimiento de sus obligaciones laborales, fiscales y de seguridad social, gestión de nómina, control de asistencia y rentabilidad de obras.</li>
-      <li>Que su representante cuenta con facultades suficientes para obligarse.</li>
+      <li>Que requiere los Servicios para el cumplimiento de sus obligaciones laborales, fiscales y de seguridad social, gestión de nómina, control de asistencia y rentabilidad de obras.</li>
+      <li>Que su representante, la <strong>C. Flor Ramírez</strong>, cuenta con facultades suficientes para obligarse.</li>
     </ol>
 
     <h3>III. Declaran ambas Partes</h3>
@@ -170,16 +179,17 @@
 
     <h3>Segunda — Metodología por fases y aprobaciones</h3>
     <ol>
-      <li>Los Servicios se desarrollan en fases (<strong>Anexo "B"</strong>). El <strong>Periodo de Arranque</strong> comprende las <strong>Fases 0, 1 y 2</strong>.</li>
+      <li>Los Servicios se desarrollan en fases (<strong>Anexo "B"</strong>). El <strong>periodo inicial</strong> comprende las <strong>Fases 0, 1 y 2</strong>.</li>
       <li>El avance entre fases y cualquier despliegue de hardware requiere <strong>aprobación previa y por escrito</strong> del Cliente (basta correo de la C. Flor Ramírez o quien designe).</li>
-      <li>Los plazos son <strong>estimados</strong>; el Prestador se obliga a una prestación diligente y de medios. Si un entregable no cumple, lo rehará antes de avanzar, sin cargo adicional de honorarios.</li>
+      <li>Los plazos son <strong>estimados</strong>; el Prestador se obliga a una prestación diligente y de medios, con entrega de trabajos y resultados demostrables.</li>
     </ol>
 
-    <h3>Tercera — Vigencia</h3>
+    <h3>Tercera — Vigencia, flexibilidad y revisión semestral</h3>
     <ol>
-      <li><strong>Periodo de Arranque (firme):</strong> inicia el <span class="ph">[• fecha de inicio]</span> con <strong>duración inicial forzosa de 6 (seis) meses</strong> (Fases 0, 1 y 2), por ser la etapa determinante del proyecto. Durante este periodo ninguna Parte podrá terminarlo anticipadamente, salvo incumplimiento (Cláusula Décima Tercera).</li>
-      <li><strong>Prórroga por tiempo indefinido:</strong> concluido el arranque, y salvo aviso en contrario, el Contrato <strong>se prorroga automáticamente por tiempo indefinido</strong>, rigiéndose <strong>mes con mes</strong>.</li>
-      <li><strong>Terminación en la prórroga:</strong> cualquiera de las Partes podrá terminarlo sin responsabilidad, con <strong>aviso por escrito de al menos 30 (treinta) días naturales</strong>, sin perjuicio del pago de lo devengado.</li>
+      <li><strong>Periodo inicial:</strong> el Contrato inicia el <span class="ph">[• fecha de inicio]</span> con una <strong>duración de 6 (seis) meses</strong> (Fases 0, 1 y 2), por ser la etapa determinante del proyecto. Durante este periodo ninguna Parte podrá terminarlo anticipadamente, salvo incumplimiento (Cláusula Décima Cuarta).</li>
+      <li><strong>Flexibilidad hasta 12 meses:</strong> el proyecto podrá extenderse de manera flexible hasta un máximo de <strong>12 (doce) meses</strong>, en función de las <strong>metas actualmente definidas</strong> en el Anexo "B".</li>
+      <li><strong>Revisión semestral:</strong> <strong>cada 6 (seis) meses</strong> las Partes revisarán el avance frente a las metas y <strong>decidirán por escrito la prórroga y continuación</strong> del Contrato, incluyendo el alcance, las metas y las condiciones del siguiente periodo.</li>
+      <li>De no acordarse la continuación en una revisión semestral, el Contrato concluye al término del periodo en curso, sin responsabilidad, pagándose lo devengado.</li>
     </ol>
 
     <h3>Cuarta — Contraprestación</h3>
@@ -187,122 +197,140 @@
     <table>
       <thead><tr><th>Concepto</th><th>Importe mensual</th><th>Nota</th></tr></thead>
       <tbody>
-        <tr><td>Iguala de honorarios</td><td><strong>$23,000.00 MXN</strong></td><td>IVA incluido</td></tr>
+        <tr><td>Iguala de honorarios (tiempo promedio de dedicación)</td><td><strong>$23,000.00 MXN</strong></td><td>IVA incluido</td></tr>
         <tr><td>Servicios de IA / modelos de lenguaje (LLM)</td><td><strong>USD $200.00 = $3,500.00 MXN</strong></td><td>Tipo de cambio pactado $17.50 MXN/USD</td></tr>
         <tr class="total"><td>Total mensual</td><td>$26,500.00 MXN</td><td>IVA incluido</td></tr>
+        <tr class="incl"><td>VPS dedicado (Hetzner — WireGuard gateway <em>wg-gw</em>)</td><td>Incluido · valor de mercado ≈ <span class="ph">$170 MXN [• a confirmar]</span></td><td>Sin cargo adicional — desglosado como valor incluido</td></tr>
       </tbody>
     </table>
-    <p>Los importes incluyen IVA. El Prestador emitirá el CFDI por cada mensualidad. El pago se hará dentro de los primeros <span class="ph">[• 5 / 10]</span> días de cada mes por transferencia electrónica.</p>
+    <p>Los importes incluyen IVA. El Prestador emitirá el CFDI por cada mensualidad. El pago se hará dentro de los primeros <span class="ph">[• 5 / 10]</span> días de cada mes por transferencia electrónica. El <strong>VPS dedicado</strong> al proyecto (servidor Hetzner que opera como <em>gateway</em> de red segura WireGuard) queda <strong>incluido en la iguala, sin cargo adicional</strong>, y se desglosa a su valor de mercado únicamente para transparencia del valor entregado.</p>
 
-    <h3>Quinta — Componente en dólares y ajuste cambiario</h3>
+    <h3>Quinta — Tiempo dedicado y ajuste por tiempo adicional</h3>
+    <div class="callout"><p><span class="k">Principio:</span> el Cliente <strong>siempre paga por el tiempo efectivamente dedicado</strong> al proyecto.</p></div>
+    <ol>
+      <li>La iguala mensual retribuye un <strong>tiempo promedio de dedicación</strong> del Prestador. Dicho promedio se mide y documenta desde el primer mes mediante bitácoras, registros de sesiones de IA y despliegues en repositorios.</li>
+      <li><strong>Umbral del 15%:</strong> si en un mes la dedicación efectiva excede en <strong>más del 15%</strong> el tiempo promedio, el excedente se facturará como <strong>gasto variable de "tiempo adicional"</strong>, a la tarifa de <span class="ph">$[• tarifa]</span> por hora (IVA incluido), previa notificación al Cliente y con soporte documental del tiempo excedente.</li>
+      <li><strong>Retrabajo:</strong> los trabajos que no resulten a satisfacción del Cliente se <strong>rehacerán</strong>; dicho retrabajo <strong>se cobra conforme transcurre el tiempo</strong>, siempre y cuando el Prestador <strong>entregue trabajos y nuevos resultados demostrados</strong>. El Prestador no cobrará tiempo que no se traduzca en avance o resultado verificable.</li>
+    </ol>
+
+    <h3>Sexta — Componente en dólares y ajuste cambiario</h3>
     <ol>
       <li>El componente de IA/LLM se pacta en <strong>USD $200.00</strong> mensuales, facturado en pesos al tipo de cambio de referencia de <strong>$17.50 MXN/USD</strong>.</li>
       <li>Si el tipo de cambio FIX de Banxico del último día hábil del mes varía <strong>más de 10%</strong> respecto del pactado, las Partes ajustarán de común acuerdo y por escrito dicho componente para el mes siguiente. En tanto no haya acuerdo, se mantiene el tipo pactado.</li>
     </ol>
 
-    <h3>Sexta — Gastos variables y hardware</h3>
+    <h3>Séptima — Gastos variables y hardware</h3>
     <ol>
-      <li>El Cliente cubrirá los <strong>gastos variables</strong>, principalmente de <strong>hardware</strong>: <strong>Raspberry Pi 5</strong>, <strong>acelerador de IA</strong> y <strong>dispositivos biométricos (ZKTeco)</strong>, y servicios de terceros (servidores, APIs, licencias, timbrado).</li>
-      <li>Se cotizan y adquieren <strong>por fase</strong>, se facturan <strong>al costo real con comprobante</strong>, y el <strong>hardware es propiedad del Cliente</strong>.</li>
+      <li>Además de la iguala, el Cliente cubrirá los <strong>gastos variables</strong>: (a) <strong>hardware</strong> —<strong>Raspberry Pi 5</strong>, <strong>acelerador de IA</strong> y <strong>dispositivos biométricos (ZKTeco)</strong>—; (b) servicios de terceros (servidores adicionales, APIs, licencias, timbrado); y (c) el <strong>tiempo adicional</strong> que exceda el umbral de la Cláusula Quinta.</li>
+      <li>Los gastos se cotizan y adquieren <strong>por fase</strong>, se facturan <strong>al costo real con comprobante</strong>, y el <strong>hardware es propiedad del Cliente</strong>.</li>
+      <li>El <strong>VPS dedicado Hetzner (wg-gw)</strong> señalado en la Cláusula Cuarta queda <strong>incluido</strong> en la iguala y no constituye gasto variable.</li>
       <li>El hardware sigue la progresión: instalaciones del Prestador → oficinas del Cliente → primera obra, previa aprobación por escrito.</li>
     </ol>
 
-    <h3>Séptima — Obligaciones del Prestador</h3>
+    <h3>Octava — Obligaciones del Prestador</h3>
     <ul>
       <li>Prestar los Servicios con diligencia, calidad técnica y mejores prácticas.</li>
       <li>Sostener <strong>1 a 2 mesas de trabajo mensuales</strong>.</li>
-      <li>Guardar confidencialidad y aplicar las medidas de seguridad de la Cláusula Décima.</li>
-      <li>Documentar de forma fehaciente el trabajo (registros de IA, despliegues en repositorios, bitácoras) para trazabilidad de honorarios.</li>
-      <li>Rehacer sin costo adicional de honorarios los entregables que no cumplan.</li>
+      <li>Guardar confidencialidad y aplicar las medidas de seguridad de la Cláusula Décima Primera.</li>
+      <li>Documentar de forma fehaciente el tiempo y el trabajo realizado (bitácoras, registros de IA, despliegues) para trazabilidad de la iguala y del tiempo adicional.</li>
+      <li>Rehacer los entregables que no cumplan a satisfacción del Cliente, cobrando el tiempo únicamente cuando se traduzca en trabajos y resultados demostrados (Cláusula Quinta).</li>
     </ul>
 
-    <h3>Octava — Obligaciones del Cliente</h3>
+    <h3>Novena — Obligaciones del Cliente</h3>
     <ul>
-      <li>Proporcionar información veraz, completa y oportuna (RFC, nómina, estrategia fiscal, documentos de trabajadores).</li>
+      <li>Proporcionar información veraz, completa y oportuna (RFC, nómina, estrategia fiscal, documentos de trabajadores) y <strong>entregar la documentación requerida por los medios que el Prestador habilite (incluida la carga en la plataforma)</strong>.</li>
       <li>Otorgar accesos físicos y lógicos.</li>
       <li>Designar contacto operativo y emitir las aprobaciones por escrito.</li>
-      <li>Pagar puntualmente la contraprestación y los gastos variables.</li>
-      <li>Recabar y mantener vigentes los avisos de privacidad y consentimientos de los trabajadores (Cláusula Novena).</li>
+      <li>Pagar puntualmente la iguala, el tiempo adicional y los gastos variables.</li>
+      <li>Recabar y mantener vigentes los avisos de privacidad y consentimientos de los trabajadores (Cláusula Décima).</li>
     </ul>
 
-    <h3>Novena — Protección de datos personales</h3>
+    <h3>Décima — Protección de datos personales</h3>
     <div class="callout data"><p><span class="k">Datos sensibles:</span> el tratamiento incluye <strong>datos biométricos</strong> de los trabajadores, considerados <strong>datos personales sensibles</strong> bajo la LFPDPPP, con protección reforzada.</p></div>
     <ol>
       <li>Para la <strong>LFPDPPP</strong>, su Reglamento y normativa aplicable, el <strong>Cliente es el Responsable</strong> y el <strong>Prestador actúa como Encargado</strong>, tratando los datos solo por cuenta y conforme a instrucciones del Cliente.</li>
       <li>Los datos incluyen datos de trabajadores y, de manera relevante, <strong>datos sensibles biométricos</strong> (reconocimiento facial, huella y/o presencia).</li>
       <li><strong>Finalidades:</strong> limitadas a la prestación de los Servicios (compliance, nómina, COP, código postal y control de acceso); no se tratarán para fines distintos.</li>
-      <li><strong>Obligaciones del Encargado:</strong> (i) tratar los datos solo conforme a instrucciones; (ii) confidencialidad; (iii) medidas de seguridad administrativas, técnicas y físicas; (iv) no transferir salvo lo previsto en la Cláusula Décima; (v) suprimir o devolver los datos al término, salvo obligación legal de conservación; y (vi) permitir verificaciones de cumplimiento.</li>
+      <li><strong>Obligaciones del Encargado:</strong> (i) tratar los datos solo conforme a instrucciones; (ii) confidencialidad; (iii) medidas de seguridad administrativas, técnicas y físicas; (iv) no transferir salvo lo previsto en la Cláusula Décima Primera; (v) suprimir o devolver los datos al término, salvo obligación legal de conservación; y (vi) permitir verificaciones de cumplimiento.</li>
       <li><strong>Consentimiento de titulares:</strong> corresponde al Cliente obtenerlo —<strong>expreso y por escrito</strong> para datos sensibles biométricos— y poner a disposición los avisos de privacidad.</li>
     </ol>
 
-    <h3>Décima — Transmisión de datos y seguridad</h3>
+    <h3>Décima Primera — Transmisión de datos y seguridad</h3>
     <ol>
-      <li><strong>Remisiones y transferencias necesarias.</strong> El Cliente autoriza al Prestador a remitir/transferir datos a los terceros estrictamente necesarios: (a) <strong>SAT</strong> y <strong>PAC / Pakey</strong> (timbrado); (b) <strong>IMSS</strong> y autoridades; (c) proveedores de <strong>infraestructura y alojamiento</strong>; y (d) proveedores de <strong>modelos de IA / LLM</strong> para la ingesta documental.</li>
-      <li><strong>Transferencias internacionales.</strong> El Cliente <strong>autoriza</strong> que algunos proveedores (infraestructura o IA/LLM) puedan estar <strong>fuera del territorio nacional</strong>; el Prestador procurará que asuman obligaciones no menores a las de este Contrato y la LFPDPPP.</li>
+      <li><strong>Remisiones y transferencias necesarias.</strong> El Cliente autoriza al Prestador a remitir/transferir datos a los terceros estrictamente necesarios: (a) <strong>SAT</strong> y <strong>PAC / Pakey</strong> (timbrado); (b) <strong>IMSS</strong> y autoridades; (c) proveedores de <strong>infraestructura y alojamiento</strong> (incluidos el <strong>VPS dedicado Hetzner</strong> y el <strong>almacenamiento de objetos en Cloudflare</strong> para la recepción y resguardo de documentos); y (d) proveedores de <strong>modelos de IA / LLM</strong> para la ingesta documental.</li>
+      <li><strong>Transferencias internacionales.</strong> El Cliente <strong>autoriza</strong> que algunos proveedores (infraestructura, almacenamiento o IA/LLM) puedan estar <strong>fuera del territorio nacional</strong>; el Prestador procurará que asuman obligaciones no menores a las de este Contrato y la LFPDPPP.</li>
       <li><strong>Medidas de seguridad:</strong> <strong>cifrado en tránsito y en reposo</strong>, control de acceso por roles, bitácoras y respaldo; acceso limitado al personal necesario.</li>
       <li><strong>Vulneraciones:</strong> el Prestador notificará al Cliente <strong>sin demora injustificada y a más tardar en 72 horas</strong> desde que tenga conocimiento de una brecha significativa.</li>
       <li><strong>Minimización:</strong> se tratarán y transmitirán únicamente los datos mínimos necesarios.</li>
     </ol>
 
-    <h3>Décima Primera — Confidencialidad</h3>
+    <h3>Décima Segunda — Confidencialidad</h3>
     <ol>
       <li>Cada Parte mantendrá confidencialidad sobre la información técnica, comercial, financiera, fiscal y de negocio de la otra (la <strong>"Información Confidencial"</strong>).</li>
       <li>La obligación subsiste durante la vigencia y por <strong>3 años</strong> posteriores. No es confidencial la información de dominio público, la exigida por autoridad, o la ya poseída lícitamente.</li>
     </ol>
 
-    <h3>Décima Segunda — Propiedad intelectual</h3>
+    <h3>Décima Tercera — Propiedad intelectual</h3>
     <ol>
       <li>El <strong>sistema, plataforma, software, código, metodologías y herramientas FinObra</strong> son propiedad exclusiva del Prestador, quien otorga al Cliente una <strong>licencia de uso</strong> no exclusiva e intransferible durante y para los fines de la vigencia.</li>
       <li>Los <strong>datos y contenidos</strong> del Cliente son y seguirán siendo de su propiedad; a la terminación, el Prestador los pondrá a su disposición en formato de uso común.</li>
     </ol>
 
-    <h3>Décima Tercera — Terminación e incumplimiento</h3>
+    <h3>Décima Cuarta — Terminación e incumplimiento</h3>
     <ol>
-      <li>Causas de terminación: (a) vencimiento sin prórroga; (b) aviso con 30 días en el régimen indefinido; (c) <strong>incumplimiento</strong> de obligación esencial no subsanado en <strong>15 días naturales</strong> tras requerimiento escrito; y (d) mutuo acuerdo.</li>
-      <li>Efectos: el Prestador entregará los datos y los suprimirá conforme a la Cláusula Novena; el Cliente pagará honorarios y gastos devengados a la fecha.</li>
+      <li>Causas de terminación: (a) conclusión de un periodo semestral sin acuerdo de continuación; (b) <strong>incumplimiento</strong> de obligación esencial no subsanado en <strong>15 días naturales</strong> tras requerimiento escrito; y (c) mutuo acuerdo.</li>
+      <li>Efectos: el Prestador entregará los datos y los suprimirá conforme a la Cláusula Décima; el Cliente pagará la iguala, el tiempo adicional y los gastos efectivamente devengados a la fecha.</li>
     </ol>
 
-    <h3>Décima Cuarta — Responsabilidad y límites</h3>
+    <h3>Décima Quinta — Responsabilidad y límites</h3>
     <ol>
       <li>El Prestador responde por daños directos causados por dolo o negligencia grave.</li>
       <li><strong>Límite:</strong> la responsabilidad acumulada del Prestador no excederá la contraprestación pagada en los <strong>3 meses</strong> previos al hecho. Ninguna Parte responde por <strong>daños indirectos, incidentales o lucro cesante</strong>.</li>
       <li>El Prestador <strong>no responde</strong> por multas o sanciones derivadas de (a) información incorrecta o extemporánea del Cliente, o (b) fallas o cambios de las plataformas de autoridades (SAT, IMSS).</li>
     </ol>
 
-    <h3>Décima Quinta — Relación entre las Partes (independencia)</h3>
+    <h3>Décima Sexta — Relación entre las Partes (independencia)</h3>
     <ol>
       <li>El Prestador actúa con <strong>plena autonomía técnica y sin subordinación</strong>. Nada crea relación laboral, mandato, sociedad o asociación.</li>
       <li>Cada Parte responde de su propio personal. El manejo de nómina por el Prestador <strong>no le confiere el carácter de patrón</strong> de los trabajadores del Cliente.</li>
     </ol>
 
-    <h3>Décima Sexta — Caso fortuito o fuerza mayor</h3>
+    <h3>Décima Séptima — Caso fortuito o fuerza mayor</h3>
     <p>Ninguna Parte será responsable por incumplimiento derivado de caso fortuito o fuerza mayor (fallas generalizadas de telecomunicaciones, actos de autoridad, desastres). La Parte afectada notificará y reanudará el cumplimiento al cesar la causa.</p>
 
-    <h3>Décima Séptima — Cesión</h3>
+    <h3>Décima Octava — Cesión</h3>
     <p>Ninguna Parte podrá ceder sus derechos u obligaciones sin el <strong>consentimiento previo y por escrito</strong> de la otra.</p>
 
-    <h3>Décima Octava — Uso lícito</h3>
+    <h3>Décima Novena — Uso lícito</h3>
     <p>El Cliente usará los Servicios y la información conforme a la ley. El Prestador podrá suspender los Servicios ante un uso ilícito, previa notificación.</p>
 
-    <h3>Décima Novena — Notificaciones</h3>
+    <h3>Vigésima — Firma electrónica y validez equivalente a la autógrafa</h3>
+    <div class="callout ok"><p><span class="k">Firma digital:</span> las Partes acuerdan que este Contrato podrá firmarse por medios electrónicos con la <strong>misma validez y efectos que la firma autógrafa</strong>.</p></div>
+    <ol>
+      <li>Las Partes consienten en celebrar y firmar el presente Contrato, sus anexos y cualquier modificación mediante <strong>firma electrónica o digital</strong> —incluida la <strong>e.firma (FIEL) del SAT</strong>, la firma electrónica avanzada, o firma a través de plataforma que garantice la <strong>integridad, autenticidad, no repudio y atribución</strong> del firmante—, la cual tendrá la <strong>misma validez y efectos jurídicos que la firma autógrafa</strong>.</li>
+      <li>Lo anterior de conformidad con los artículos <strong>1803, 1811 y 1834 Bis del Código Civil Federal</strong>, los artículos <strong>89 a 114 del Código de Comercio</strong>, la <strong>NOM-151-SCFI-2016</strong> (conservación de mensajes de datos y constancia de conservación) y demás disposiciones aplicables.</li>
+      <li>Las Partes reconocen la <strong>validez probatoria de los mensajes de datos</strong> y se obligan a conservar íntegro el documento firmado electrónicamente. El Contrato podrá firmarse en uno o varios <strong>ejemplares electrónicos</strong>, que en conjunto constituyen un solo instrumento.</li>
+    </ol>
+
+    <h3>Vigésima Primera — Notificaciones</h3>
     <p>Domicilios y correos para notificaciones: Prestador <span class="ph">[• correo]</span>; Cliente <span class="ph">[• correo]</span>. Todo cambio se avisará por escrito.</p>
 
-    <h3>Vigésima — Modificaciones</h3>
-    <p>Cualquier modificación deberá constar <strong>por escrito</strong> y firmada por ambas Partes.</p>
+    <h3>Vigésima Segunda — Modificaciones</h3>
+    <p>Cualquier modificación deberá constar <strong>por escrito</strong> (incluido medio electrónico conforme a la Cláusula Vigésima) y firmada por ambas Partes.</p>
 
-    <h3>Vigésima Primera — Legislación aplicable y jurisdicción</h3>
+    <h3>Vigésima Tercera — Legislación aplicable y jurisdicción</h3>
     <p>Las Partes se sujetan a la legislación civil aplicable en <span class="ph">[• Estado]</span> y a la jurisdicción de los tribunales competentes de <span class="ph">[• ciudad]</span>, renunciando a cualquier otro fuero.</p>
 
-    <h3>Vigésima Segunda — Anexos</h3>
-    <p>Forman parte integral: <strong>Anexo "A"</strong> (Alcance — Propuesta v1.6), <strong>Anexo "B"</strong> (Fases y aprobación) y <strong>Anexo "C"</strong> (Contraprestación y gastos).</p>
+    <h3>Vigésima Cuarta — Anexos</h3>
+    <p>Forman parte integral: <strong>Anexo "A"</strong> (Alcance — Propuesta v1.6), <strong>Anexo "B"</strong> (Fases, metas y aprobación) y <strong>Anexo "C"</strong> (Contraprestación, tiempo y gastos).</p>
   </section>
 
   <hr />
 
   <section>
-    <p>Leído por ambas Partes y enteradas de su contenido, valor y alcance legal, lo firman de conformidad por <strong>duplicado</strong> en <span class="ph">[• ciudad]</span>, a los <span class="ph">[• día]</span> días del mes de <span class="ph">[• mes]</span> de <span class="ph">[• año]</span>.</p>
+    <p>Leído por ambas Partes y enteradas de su contenido, valor y alcance legal, lo firman de conformidad —de forma autógrafa o electrónica conforme a la Cláusula Vigésima— por <strong>duplicado</strong> en <span class="ph">[• ciudad]</span>, a los <span class="ph">[• día]</span> días del mes de <span class="ph">[• mes]</span> de <span class="ph">[• año]</span>.</p>
     <div class="sign">
-      <div><div class="line"></div><div class="role">El Prestador</div><div class="who">Ethos</div><div class="by">Por: <span class="ph">[• representante]</span></div></div>
+      <div><div class="line"></div><div class="role">El Prestador</div><div class="who">Vilar Kptl</div><div class="by">Por: <span class="ph">[• representante]</span></div></div>
       <div><div class="line"></div><div class="role">El Cliente</div><div class="who">Construcciones Ramírez</div><div class="by">Por: C. Flor Ramírez</div></div>
     </div>
   </section>
@@ -314,31 +342,34 @@
     <h2>Anexo "A" — Alcance (Propuesta v1.6)</h2>
     <p>Sistema Integral FinObra para el sector construcción. Dos dolores prioritarios: <strong>(1)</strong> determinación del <strong>código postal</strong> del trabajador para el timbrado CFDI 4.0 (cruce de fuentes: APIs, scraping, padrón y documentos de obra, ligado a la Constancia de Situación Fiscal); <strong>(2)</strong> cálculo y control de <strong>COP</strong> en tiempo real. El cálculo y timbrado de nómina se apoyan en <em>Pakey</em>. Progresión física: instalaciones del Prestador → oficinas del Cliente → obras.</p>
 
-    <h2>Anexo "B" — Fases y aprobación</h2>
+    <h2>Anexo "B" — Fases, metas y aprobación</h2>
     <ul>
       <li><strong>Fase 0</strong> — Fundación y primeras conexiones (compliance, ingesta, nómina clase 1).</li>
       <li><strong>Fase 1</strong> — Consolidación de oficinas del Cliente; biometría en oficinas.</li>
       <li><strong>Fase 2</strong> — Preparación y primer despliegue en obra (Raspberry Pi 5 + acelerador de IA + biométrico), previo cálculo de COP en tiempo real.</li>
-      <li><strong>Fases 0–2 = Periodo de Arranque (6 meses).</strong> Cada avance requiere aprobación por escrito del Cliente. Los primeros seis meses concentran el acceso al IMSS, el scraping y la automatización de procesos.</li>
+      <li><strong>Fases 0–2 = periodo inicial (6 meses).</strong> El proyecto es flexible hasta 12 meses según estas metas; la prórroga y continuación se decide por escrito cada 6 meses. Los primeros seis meses concentran el acceso al IMSS, el scraping y la automatización de procesos.</li>
     </ul>
 
-    <h2>Anexo "C" — Contraprestación y gastos</h2>
+    <h2>Anexo "C" — Contraprestación, tiempo y gastos</h2>
     <table>
-      <thead><tr><th>Concepto</th><th>Importe</th><th>Periodicidad</th></tr></thead>
+      <thead><tr><th>Concepto</th><th>Importe</th><th>Periodicidad / condición</th></tr></thead>
       <tbody>
-        <tr><td>Iguala de honorarios (IVA incl.)</td><td>$23,000.00 MXN</td><td>Mensual</td></tr>
+        <tr><td>Iguala de honorarios — tiempo promedio (IVA incl.)</td><td>$23,000.00 MXN</td><td>Mensual</td></tr>
         <tr><td>Servicios de IA/LLM (USD $200 @ $17.50)</td><td>$3,500.00 MXN</td><td>Mensual</td></tr>
         <tr class="total"><td>Base mensual total (IVA incl.)</td><td>$26,500.00 MXN</td><td>Mensual</td></tr>
+        <tr class="incl"><td>VPS dedicado Hetzner (wg-gw) — <strong>incluido</strong></td><td>≈ <span class="ph">$170 MXN [•]</span> (valor de mercado)</td><td>Incluido en la iguala — sin cargo</td></tr>
+        <tr><td>Tiempo adicional (excedente &gt; 15% del promedio)</td><td><span class="ph">$[• tarifa]</span> / hora (IVA incl.)</td><td>Variable — solo con soporte documental</td></tr>
         <tr><td>Hardware (Raspberry Pi 5, acelerador IA, biométricos ZKTeco)</td><td>Variable, al costo</td><td>Por fase — lo adquiere el Cliente</td></tr>
-        <tr><td>Servicios de terceros (servidores, APIs, timbrado)</td><td>Variable, al costo con comprobante</td><td>Según consumo</td></tr>
+        <tr><td>Servicios de terceros (servidores adicionales, APIs, timbrado)</td><td>Variable, al costo con comprobante</td><td>Según consumo</td></tr>
       </tbody>
     </table>
+    <p><em>El VPS dedicado (Hetzner, gateway WireGuard <strong>wg-gw</strong>) se muestra a su valor de mercado únicamente para transparencia; está incluido en la iguala sin cargo adicional. El valor exacto se confirma según el plan Hetzner contratado.</em></p>
   </section>
 </main>
 
 <footer>
-  <div class="logo">FIN<span class="s">//</span>OBRA</div>
-  <div class="fine">Documento confidencial · Contrato v1.6 · Construcciones Ramírez · Ethos</div>
+  <a class="logo" href="/propuesta1.6">FIN<span class="s">//</span>OBRA</a>
+  <div class="fine">Documento confidencial · Contrato v1.7 · Construcciones Ramírez · Vilar Kptl</div>
 </footer>
 </body>
 </html>

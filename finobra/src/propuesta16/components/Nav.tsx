@@ -16,7 +16,7 @@ export default function Nav() {
       }}>
         FIN<span style={{ color: C.orange }}>//</span>OBRA
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '2rem' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
         <span style={{
           fontFamily: F.mono, fontSize: '0.52rem',
           letterSpacing: '0.15em', color: C.muted,
@@ -24,6 +24,14 @@ export default function Nav() {
         }}>
           Propuesta Confidencial · v1.6
         </span>
+        <a href="/contrato" style={{
+          fontFamily: F.mono, fontSize: '0.52rem', fontWeight: 700,
+          letterSpacing: '0.15em', color: C.void, background: C.orange,
+          padding: '0.25rem 0.7rem', textTransform: 'uppercase',
+          textDecoration: 'none', display: 'inline-block',
+        }}>
+          Ver contrato →
+        </a>
         <span style={{
           fontFamily: F.mono, fontSize: '0.52rem', fontWeight: 700,
           letterSpacing: '0.15em', color: C.orange,
