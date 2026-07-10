@@ -11,6 +11,7 @@ import S05_Metodologia from './sections/S05_Metodologia';
 import S06_Fases from './sections/S06_Fases';
 import S07_Costos from './sections/S07_Costos';
 import S08_Beneficios from './sections/S08_Beneficios';
+import SC_PendientesCR from './sections/SC_PendientesCR';
 import S09_ProximosPasos from './sections/S09_ProximosPasos';
 import { C, F } from './tokens';
 
@@ -48,6 +49,7 @@ export default function Propuesta16() {
       <S06_Fases />
       <S07_Costos />
       <S08_Beneficios />
+      <SC_PendientesCR />
       <S09_ProximosPasos />
 
       <footer style={{
