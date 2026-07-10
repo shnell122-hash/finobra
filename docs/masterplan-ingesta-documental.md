@@ -3,13 +3,13 @@
 > Orden no negociable: **SEGURIDAD → CALIDAD → COSTO**.
 > Objetivo: (A) ingerir los documentos de **Vilar Kptl** (Prestador) con **Gemini Flash** para completar los `[•]` del contrato; (B) **solicitar y recibir** los documentos de **Flor Ramírez / Construcciones Ramírez** por la página, almacenándolos en **Cloudflare R2**; (C) ingerir los de Flor cuando lleguen.
 
-## Estado / bloqueos conocidos
+## Estado / bloqueos conocidos (actualizado)
 
-| Bloqueo | Impacto | Dueño |
-|---|---|---|
-| `CLOUDFLARE_API_TOKEN` (klugger3.0) **sin permiso R2** (error 10000) | No se puede crear el bucket ni firmar subidas | Operador: habilitar R2 + token `Workers R2 Storage: Edit` |
-| Sin `GEMINI_API_KEY` en Infisical (solo ANTHROPIC, DEEPSEEK) | No se puede transcribir con Gemini Flash | Operador: crear key en Google AI Studio → Infisical |
-| Documentos de Vilar Kptl no adjuntos | Track A no puede iniciar la extracción | Operador: entregar documentos |
+| Item | Estado |
+|---|---|
+| **Ingesta docs Vilar Kptl (Track A)** | ✅ **HECHO** — carpeta Drive leída vía MCP (OCR/`read_file_content`); generales integrados al contrato v1.7 (RFC VKP200224M58, domicilio, constitución, rep. Germán Villar Argueta) |
+| `GEMINI_API_KEY` | ✅ Existe en Infisical **env=staging** (confirmado por operador) — el pipeline la lee en runtime; no se requiere fetch manual |
+| **R2 (Cloudflare)** | ⏳ El token klugger3.0 **sí tiene** `Workers R2 Storage: Edit`; el `error 10000` es porque **R2 no está habilitado/suscrito en la cuenta**. Falta: **Cloudflare → cuenta → R2 → Enable/Subscribe** (una vez). Con eso, el mismo token crea el bucket. |
 
 ## Tabla de tareas
 
@@ -49,8 +49,8 @@
 
 ## Pendientes del operador (solo humano)
 
-- [ ] **Habilitar R2** en la cuenta Cloudflare y emitir token con **`Workers R2 Storage: Edit`** → guardarlo en Infisical (path `/`, p. ej. `CLOUDFLARE_R2_TOKEN` + `R2_ACCESS_KEY_ID`/`R2_SECRET_ACCESS_KEY`).
-- [ ] **Crear `GEMINI_API_KEY`** (Google AI Studio) → Infisical.
-- [ ] **Entregar los documentos** de Vilar Kptl (para A1/A2).
-- [ ] **Confirmar** el valor exacto del VPS Hetzner (wg-gw) y la **tarifa/hora** de tiempo adicional para el contrato.
-- [ ] **Completar** los `[•]` del Cliente y de jurisdicción (RFC, domicilios, Estado/ciudad, correos, fecha de inicio).
+- [ ] **Habilitar R2** en la cuenta Cloudflare (**cuenta → R2 → Enable/Subscribe**). El token ya tiene permiso R2; solo falta activar la suscripción. Luego yo creo el bucket `finobra-docs`.
+- [x] ~~`GEMINI_API_KEY`~~ — ya existe en Infisical (env=staging).
+- [x] ~~Documentos de Vilar Kptl~~ — ingeridos vía Drive; generales en el contrato.
+- [ ] **Confirmar** el carácter/poder exacto de Germán Villar Argueta (representante legal / apoderado), el valor de mercado de la infraestructura (Hetzner + Pi 4) y la **tarifa/hora** de tiempo adicional.
+- [ ] **Completar** los `[•]` del Cliente y de jurisdicción (RFC y domicilio de Construcciones Ramírez, Estado/ciudad, correos, fecha de inicio, día de pago).
