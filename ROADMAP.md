@@ -1,3 +1,5 @@
+> ⚠️ **Este documento es histórico (v1.0, mayo 2026).** La versión vigente para decisiones de ejecución es [`ROADMAP-v2.md`](./ROADMAP-v2.md). Este archivo se conserva como referencia de la tesis de negocio y visión de producto de largo plazo.
+
 # FinObra — ROADMAP Técnico y de Negocio 2026–2027
 
 > **Versión:** 1.0 · **Fecha:** Mayo 2026  
